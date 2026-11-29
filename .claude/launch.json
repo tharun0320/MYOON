@@ -1,0 +1,106 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "myoon-onboarding-preview",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "node_modules/vite/bin/vite.js",
+        "--config",
+        "docs/design-previews/myoon-onboarding-fable-v1/vite.config.ts",
+        "--port",
+        "5198"
+      ],
+      "port": 5198
+    },
+    {
+      "name": "myoon-quiet-editorial",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "node_modules/vite/bin/vite.js",
+        "--config",
+        "docs/design-previews/myoon-quiet-editorial-v1/vite.config.ts"
+      ],
+      "port": 5197
+    },
+    {
+      "name": "myoon-seller-portal",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "node_modules/vite/bin/vite.js",
+        "seller_portal",
+        "--config",
+        "seller_portal/vite.config.ts",
+        "--mode",
+        "fixtures"
+      ],
+      "port": 5174
+    },
+    {
+      "name": "myoon-seller-portal-alt",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "node_modules/vite/bin/vite.js",
+        "seller_portal",
+        "--config",
+        "seller_portal/vite.config.ts",
+        "--port",
+        "5184",
+        "--strictPort",
+        "--mode",
+        "fixtures"
+      ],
+      "port": 5184
+    },
+    {
+      "name": "myoon-seller-portal-preview",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "node_modules/vite/bin/vite.js",
+        "preview",
+        "seller_portal",
+        "--config",
+        "seller_portal/vite.config.ts",
+        "--mode",
+        "fixtures",
+        "--port",
+        "5301",
+        "--strictPort"
+      ],
+      "port": 5301
+    },
+    {
+      "name": "phase12-v2-dev",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "C:/Users/Tharun/MYOON_UI_V2/node_modules/vite/bin/vite.js",
+        "C:/Users/Tharun/MYOON_UI_V2/seller_portal",
+        "--config",
+        "C:/Users/Tharun/MYOON_UI_V2/seller_portal/vite.config.ts",
+        "--mode",
+        "fixtures",
+        "--port",
+        "5302",
+        "--strictPort"
+      ],
+      "port": 5302
+    },
+    {
+      "name": "phase12-v2-preview",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "C:/Users/Tharun/MYOON_UI_V2/node_modules/vite/bin/vite.js",
+        "preview",
+        "C:/Users/Tharun/MYOON_UI_V2/seller_portal",
+        "--config",
+        "C:/Users/Tharun/MYOON_UI_V2/seller_portal/vite.config.ts",
+        "--mode",
+        "fixtures",
+        "--port",
+        "5303",
+        "--strictPort"
+      ],
+      "port": 5303
+    }
+  ]
+}

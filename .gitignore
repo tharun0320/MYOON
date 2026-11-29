@@ -1,0 +1,51 @@
+# Dependencies & build outputs
+node_modules/
+dist/
+dist-fixtures/
+build/
+.dart_tool/
+coverage/
+test-results/
+playwright-report/
+
+# Logs & OS/editor noise
+*.log
+.DS_Store
+Thumbs.db
+.idea/
+*.iml
+
+# Local secrets, environment files & signing keys (keep templates)
+.env
+.env.*
+!.env.example
+!.env.sample
+!.env.sandbox.example
+config/*.local.json
+**/local.properties
+**/key.properties
+**/google-services.json
+**/GoogleService-Info.plist
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+*.key
+*.apk
+*.aab
+
+# Local Supabase runtime state
+supabase/.temp/
+supabase/.branches/
+
+# Local-only large backup archives, demo videos, verification screenshot dumps & artifacts
+/docs/recovery/
+/docs/client-demo/
+/docs/screenshots/
+/customer_app/docs/screenshots/
+/customer_app/backups/
+/customer_app/artifacts/
+
+# Unrelated local folder (not part of MYOON)
+/tnbc/

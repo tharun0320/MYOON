@@ -1,0 +1,75 @@
+/*
+ * /onboarding/bank — Screen 5 of seller onboarding (Bank and payouts).
+ * Frame, card, inputs, section and footer come from business-tax.css; Back from
+ * store-profile.css. This file adds the IFSC width, the verification line and the account-number Show/Hide control.
+ */
+
+/* An 11-character code does not need the full card width. */
+.bk-ifsc {
+  max-width: 360px;
+}
+
+/* One quiet line: a future requirement, not a status. */
+.bk-info {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0;
+  color: var(--c-muted-strong);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+.bk-info svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--c-secondary);
+}
+
+@media (max-width: 639px) {
+  .bk-ifsc {
+    max-width: none;
+  }
+}
+
+/* Account numbers: the input keeps its width; the Show/Hide control sits inside its right edge. */
+.bk-secret {
+  position: relative;
+}
+.bk-secret .bt-input {
+  padding-right: 56px;
+}
+.bk-reveal {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--c-muted-strong);
+  cursor: pointer;
+}
+.bk-reveal:hover {
+  color: var(--c-primary);
+  background: var(--c-primary-soft);
+}
+.bk-reveal:focus-visible {
+  outline: 2px solid var(--c-primary);
+  outline-offset: 0;
+  color: var(--c-primary);
+}
+.bk-reveal:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+
+/* Step 03B (D7): bank details are collected after approval; the fields read as unavailable. */
+.bk-deferred .bt-input:disabled {
+  background-color: var(--c-bg);
+  border-color: var(--c-hairline);
+  cursor: not-allowed;
+}

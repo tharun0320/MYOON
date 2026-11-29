@@ -1,0 +1,16 @@
+{
+  "name": "myoon-web-workspace",
+  "private": true,
+  "description": "npm workspace for MYOON web apps and shared TypeScript packages. The Flutter customer_app is not part of this workspace.",
+  "workspaces": [
+    "packages/contracts",
+    "seller_portal",
+    "admin_panel"
+  ],
+  "engines": {
+    "node": ">=22.22.0"
+  },
+  "scripts": {
+    "verify:seller": "npm run verify --workspace @myoon/contracts && npm run verify --workspace @myoon/seller-portal"
+  }
+}

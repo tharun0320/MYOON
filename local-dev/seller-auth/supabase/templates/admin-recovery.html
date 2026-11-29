@@ -1,0 +1,10 @@
+{{ if eq .RedirectTo "http://localhost:5175/recover-account" }}
+<h1>Recover your MYOON Admin account</h1>
+<p>Use this link to set a new password. Afterward, sign in with the new password and follow the authenticator instructions.</p>
+<p><a href="http://localhost:5175/recover-account?token_hash={{ .TokenHash }}">Set a new password</a></p>
+<p>If you did not expect account recovery, contact your MYOON administrator.</p>
+{{ else }}
+<h1>Reset your MYOON password</h1>
+<p><a href="{{ .ConfirmationURL }}">Reset password</a></p>
+<p>If you did not request this, you can ignore this email.</p>
+{{ end }}

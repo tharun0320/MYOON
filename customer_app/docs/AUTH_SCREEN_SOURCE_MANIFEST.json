@@ -1,0 +1,170 @@
+[
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend\\lib\\features\\auth\\presentation\\screens\\login_screen.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\features\\auth\\presentation\\screens\\login_screen.dart",
+    "sourceSha256": "704e826f4a33dae437ba6fdc5113f2c25b8d3f123fcb5aa7efc667ba6dae4637",
+    "destinationSha256": "28bd1ecefda2e7f7d1be46179776a07805554a4b2acd73f1a55c4f5e47632c04",
+    "sourceUnchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend\\lib\\features\\auth\\presentation\\screens\\phone_login_screen.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\features\\auth\\presentation\\screens\\phone_login_screen.dart",
+    "sourceSha256": "d1f997bca26aaa0b353cf8d6abdcc670a4c492e1ac96dfc4a7d576eb0b3fc3d0",
+    "destinationSha256": "cefb8a528b2ec9cbe84eff0d8fc240ab46348b55d034e8693805ba55f0025713",
+    "sourceUnchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend\\lib\\features\\auth\\presentation\\screens\\email_login_screen.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\features\\auth\\presentation\\screens\\email_login_screen.dart",
+    "sourceSha256": "b9af4affc9470981348ff0cba34a77c8098ec03fefa84fa6ae6ad16da86b335c",
+    "destinationSha256": "bf4bf9ddc7a2da978c581abecd5180ba749b907307d261a271291129f050f100",
+    "sourceUnchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend\\lib\\features\\auth\\presentation\\screens\\reset_password_screen.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\features\\auth\\presentation\\screens\\reset_password_screen.dart",
+    "sourceSha256": "6925e2560dd5ad6eaa6792271ffc0b1d86fc3fbdc9f11547db55b2b240e47d43",
+    "destinationSha256": "ee9b26fe9b22d80263be7b6ef18f7a56d7ded392948846e86967ae56702052b9",
+    "sourceUnchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend\\lib\\features\\auth\\presentation\\screens\\set_new_password_screen.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\features\\auth\\presentation\\screens\\set_new_password_screen.dart",
+    "sourceSha256": "e59ed1e7065f1715581748f5119d5fd8aa87446747ea4d54232d0eacce1f5341",
+    "destinationSha256": "cd131a37b8c52273114a37922d3979fc03e203ecc79523a41dff5ad21ba8d28e",
+    "sourceUnchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend\\lib\\features\\auth\\presentation\\widgets\\app_mark.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\features\\auth\\presentation\\widgets\\app_mark.dart",
+    "sourceSha256": "c74af790c9abb30d4e8c325b2d97153e76d4586e7104b587e5a34ef3479300bc",
+    "destinationSha256": "b4207eda19c08e15b37e0ae1817274ab264c8caebdf0135e3bfecf4a59927563",
+    "sourceUnchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend\\lib\\features\\auth\\presentation\\widgets\\auth_header.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\features\\auth\\presentation\\widgets\\auth_header.dart",
+    "sourceSha256": "92b0093d313dfa0c1a7f6704e7810f4e4f4a4c4268e0a2e74b4fdf35ba009ca0",
+    "destinationSha256": "9abe9b09f095d236e3dca76326b1382d9efadfab10905859bac878e7ea9a19dd",
+    "sourceUnchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend\\lib\\features\\auth\\presentation\\widgets\\primary_auth_button.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\features\\auth\\presentation\\widgets\\primary_auth_button.dart",
+    "sourceSha256": "f44c37ad51f3a59c1555ec61aa9ef7e9d822fc4003e15eaef3893f42b04cd761",
+    "destinationSha256": "90ddfb9d32fff982660a0b17606ca47451eb0285f7c96ac76764196aa5fef617",
+    "sourceUnchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend\\lib\\features\\auth\\presentation\\widgets\\auth_divider.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\features\\auth\\presentation\\widgets\\auth_divider.dart",
+    "sourceSha256": "77355a5b1095ac04f8c06fe020b0cbe3d072b7d9e3b9d84757c099283b021cea",
+    "destinationSha256": "e323ec1c515bd7c8ed5290940ac6216b3c840b7ea629b1611173fb816d164f11",
+    "sourceUnchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend\\lib\\features\\auth\\presentation\\widgets\\social_auth_button.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\features\\auth\\presentation\\widgets\\social_auth_button.dart",
+    "sourceSha256": "df06790077f8d178a00df43fb5e8134160b72d0733210c00f213012d09f72544",
+    "destinationSha256": "333f953eb61004498262a69ea26d0524875ec59c511679b2374f87efb40bb5d7",
+    "sourceUnchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend\\lib\\features\\auth\\presentation\\widgets\\legal_text.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\features\\auth\\presentation\\widgets\\legal_text.dart",
+    "sourceSha256": "acf6fe13e996fa22042b7e7babff2fe4a9467997bebc5c03028da78a816dc5db",
+    "destinationSha256": "cc49f220df230c3937b05b7b169343d32587980ac8d484716540d7a73da2eaec",
+    "sourceUnchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend\\lib\\features\\auth\\presentation\\widgets\\animated_text_link.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\features\\auth\\presentation\\widgets\\animated_text_link.dart",
+    "sourceSha256": "2559cd9a3a51aee92ba864e69a03b075bbd344e340c4b83000f7472d989b5e51",
+    "destinationSha256": "f7112b4790c44219dd2a9b5dc10081e8afbaa2cf973f2b3010305fb1aa8cc0f1",
+    "sourceUnchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend\\lib\\features\\auth\\presentation\\widgets\\phone_field.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\features\\auth\\presentation\\widgets\\phone_field.dart",
+    "sourceSha256": "905015d261456eddda42541db54ebf34ac1d9b989da487d4ba579ed6df52be31",
+    "destinationSha256": "86d1ed9fd7b976f8435150f01bfdbbc439079bcb16c4a5f0b29bff02fc28d8c1",
+    "sourceUnchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend\\lib\\features\\auth\\presentation\\widgets\\auth_text_field.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\features\\auth\\presentation\\widgets\\auth_text_field.dart",
+    "sourceSha256": "242ca6bce2e75536edcdf31a0c292cc6140b0534b35c0bf392a61809b7de173f",
+    "destinationSha256": "d2ee3711b33b4f4eb925c448f68c91020c2745244de244f785c3bd2f1163a242",
+    "sourceUnchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend\\lib\\features\\auth\\presentation\\widgets\\password_field.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\features\\auth\\presentation\\widgets\\password_field.dart",
+    "sourceSha256": "256cd8e1561ed230466c15a0086c1a40c5a08013d58938b4a7b7f7a3ef991366",
+    "destinationSha256": "13d9dde50d197b9864c23921a101fc338a19ea5d8d51b9dd17a28111b1ad11bd",
+    "sourceUnchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend\\lib\\features\\auth\\presentation\\widgets\\otp_modal.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\features\\auth\\presentation\\widgets\\otp_modal.dart",
+    "sourceSha256": "663a2f21dc8bc92a30e93f60e187352a21242b1f9238bd62f8ec7cc5aa0d2e19",
+    "destinationSha256": "bb60e3db47e86308912949a31fa8298012f470762759a2719c66ae93b6836832",
+    "sourceUnchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend\\lib\\core\\widgets\\entrance_transition.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\shared\\widgets\\entrance_transition.dart",
+    "sourceSha256": "2e63722582daa0ff1097ae28a372cbb50e4328467b38a3681bc42bd1973aba29",
+    "destinationSha256": "2aaae707a1a84823193a894aa2b0a751a3f4e218ef5b5978eb388ed3c1a9f5f8",
+    "sourceUnchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend\\assets\\fonts\\OFL.txt",
+    "destination": "C:\\Users\\Tharun\\customer_app\\assets\\fonts\\OFL.txt",
+    "sourceSha256": "995c7199cab65954f545996326755daee7b63cc6b42b06c13da1f9502ab08a99",
+    "destinationSha256": "995c7199cab65954f545996326755daee7b63cc6b42b06c13da1f9502ab08a99",
+    "sourceUnchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend\\assets\\fonts\\PlusJakartaSans-Bold.ttf",
+    "destination": "C:\\Users\\Tharun\\customer_app\\assets\\fonts\\PlusJakartaSans-Bold.ttf",
+    "sourceSha256": "5b6d946cf820c9851ff7b4776425ee43f5cf405c6f891a4a7fcb4a74d5e32d52",
+    "destinationSha256": "5b6d946cf820c9851ff7b4776425ee43f5cf405c6f891a4a7fcb4a74d5e32d52",
+    "sourceUnchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend\\assets\\fonts\\PlusJakartaSans-ExtraBold.ttf",
+    "destination": "C:\\Users\\Tharun\\customer_app\\assets\\fonts\\PlusJakartaSans-ExtraBold.ttf",
+    "sourceSha256": "9ab901a45e6afa0c663def7606b753bbdfb60fc73bf3277e8110c167ddb6bbc3",
+    "destinationSha256": "9ab901a45e6afa0c663def7606b753bbdfb60fc73bf3277e8110c167ddb6bbc3",
+    "sourceUnchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend\\assets\\fonts\\PlusJakartaSans-Medium.ttf",
+    "destination": "C:\\Users\\Tharun\\customer_app\\assets\\fonts\\PlusJakartaSans-Medium.ttf",
+    "sourceSha256": "d4478b49f18c5b0db7bd8fbbb033595061dea8c03a86246710035d750e515130",
+    "destinationSha256": "d4478b49f18c5b0db7bd8fbbb033595061dea8c03a86246710035d750e515130",
+    "sourceUnchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend\\assets\\fonts\\PlusJakartaSans-Regular.ttf",
+    "destination": "C:\\Users\\Tharun\\customer_app\\assets\\fonts\\PlusJakartaSans-Regular.ttf",
+    "sourceSha256": "1306435ed883e4a1e6dad370e6d035955da71f4df9c07ca192833f7cb58a18d7",
+    "destinationSha256": "1306435ed883e4a1e6dad370e6d035955da71f4df9c07ca192833f7cb58a18d7",
+    "sourceUnchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend\\assets\\fonts\\PlusJakartaSans-SemiBold.ttf",
+    "destination": "C:\\Users\\Tharun\\customer_app\\assets\\fonts\\PlusJakartaSans-SemiBold.ttf",
+    "sourceSha256": "8590ab94f96850ab246d5795a9ba442e42f64036673bc329573dfe93efbc7c87",
+    "destinationSha256": "8590ab94f96850ab246d5795a9ba442e42f64036673bc329573dfe93efbc7c87",
+    "sourceUnchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend\\assets\\icons\\google_logo.svg",
+    "destination": "C:\\Users\\Tharun\\customer_app\\assets\\icons\\google_logo.svg",
+    "sourceSha256": "03e277f8c63b8d936c3fca139e5ee6b57b962514a8ebb738de05675c790f7e93",
+    "destinationSha256": "03e277f8c63b8d936c3fca139e5ee6b57b962514a8ebb738de05675c790f7e93",
+    "sourceUnchanged": true
+  }
+]

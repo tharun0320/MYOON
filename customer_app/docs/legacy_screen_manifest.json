@@ -1,0 +1,177 @@
+[
+  {
+    "class": "DemoAccountScreen",
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\core\\preview\\v2\\account_screens.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\core\\preview\\v2\\account_screens.dart"
+  },
+  {
+    "class": "DemoProfileScreen",
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\core\\preview\\v2\\account_screens.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\core\\preview\\v2\\account_screens.dart"
+  },
+  {
+    "class": "DemoAddressesScreen",
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\core\\preview\\v2\\account_screens.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\core\\preview\\v2\\account_screens.dart"
+  },
+  {
+    "class": "DemoNotificationsScreen",
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\core\\preview\\v2\\account_screens.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\core\\preview\\v2\\account_screens.dart"
+  },
+  {
+    "class": "DemoSettingsScreen",
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\core\\preview\\v2\\account_screens.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\core\\preview\\v2\\account_screens.dart"
+  },
+  {
+    "class": "DemoSupportScreen",
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\core\\preview\\v2\\account_screens.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\core\\preview\\v2\\account_screens.dart"
+  },
+  {
+    "class": "DemoCategoriesScreen",
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\core\\preview\\v2\\browse_screens.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\core\\preview\\v2\\browse_screens.dart"
+  },
+  {
+    "class": "DemoNearbyScreen",
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\core\\preview\\v2\\browse_screens.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\core\\preview\\v2\\browse_screens.dart"
+  },
+  {
+    "class": "DemoStoreScreen",
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\core\\preview\\v2\\browse_screens.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\core\\preview\\v2\\browse_screens.dart"
+  },
+  {
+    "class": "DemoWishlistScreen",
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\core\\preview\\v2\\browse_screens.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\core\\preview\\v2\\browse_screens.dart"
+  },
+  {
+    "class": "StoreCartsScreen",
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\core\\preview\\v2\\commerce_screens.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\core\\preview\\v2\\commerce_screens.dart"
+  },
+  {
+    "class": "DemoCheckoutScreen",
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\core\\preview\\v2\\commerce_screens.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\core\\preview\\v2\\commerce_screens.dart"
+  },
+  {
+    "class": "DemoPaymentScreen",
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\core\\preview\\v2\\commerce_screens.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\core\\preview\\v2\\commerce_screens.dart"
+  },
+  {
+    "class": "DemoOrderSuccessScreen",
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\core\\preview\\v2\\commerce_screens.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\core\\preview\\v2\\commerce_screens.dart"
+  },
+  {
+    "class": "DemoOrdersScreen",
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\core\\preview\\v2\\commerce_screens.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\core\\preview\\v2\\commerce_screens.dart"
+  },
+  {
+    "class": "DemoOrderDetailsScreen",
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\core\\preview\\v2\\commerce_screens.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\core\\preview\\v2\\commerce_screens.dart"
+  },
+  {
+    "class": "DemoOtpScreen",
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\core\\preview\\v2\\otp_preview_screen.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\core\\preview\\v2\\otp_preview_screen.dart"
+  },
+  {
+    "class": "DemoStylistScreen",
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\core\\preview\\v2\\stylist_screen.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\core\\preview\\v2\\stylist_screen.dart"
+  },
+  {
+    "class": "DemoVisualSearchScreen",
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\core\\preview\\v2\\stylist_screen.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\core\\preview\\v2\\stylist_screen.dart"
+  },
+  {
+    "class": "AccountScreen",
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\features\\account\\presentation\\screens\\account_screen.dart",
+    "destination": null
+  },
+  {
+    "class": "EmailLoginScreen",
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\features\\auth\\presentation\\screens\\email_login_screen.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\features\\auth\\presentation\\screens\\email_login_screen.dart"
+  },
+  {
+    "class": "LoginScreen",
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\features\\auth\\presentation\\screens\\login_screen.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\features\\auth\\presentation\\screens\\login_screen.dart"
+  },
+  {
+    "class": "PhoneLoginScreen",
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\features\\auth\\presentation\\screens\\phone_login_screen.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\features\\auth\\presentation\\screens\\phone_login_screen.dart"
+  },
+  {
+    "class": "ResetPasswordScreen",
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\features\\auth\\presentation\\screens\\reset_password_screen.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\features\\auth\\presentation\\screens\\reset_password_screen.dart"
+  },
+  {
+    "class": "SetNewPasswordScreen",
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\features\\auth\\presentation\\screens\\set_new_password_screen.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\features\\auth\\presentation\\screens\\set_new_password_screen.dart"
+  },
+  {
+    "class": "SplashScreen",
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\features\\auth\\presentation\\screens\\splash_screen.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\features\\auth\\presentation\\screens\\splash_screen.dart"
+  },
+  {
+    "class": "OtpModal",
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\features\\auth\\presentation\\widgets\\otp_modal.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\features\\auth\\presentation\\widgets\\otp_modal.dart"
+  },
+  {
+    "class": "CartScreen",
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\features\\cart\\presentation\\screens\\cart_screen.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\features\\cart\\presentation\\screens\\cart_screen.dart"
+  },
+  {
+    "class": "HomeScreen",
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\features\\home\\presentation\\screens\\home_screen.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\features\\home\\presentation\\screens\\home_screen.dart"
+  },
+  {
+    "class": "MainScreen",
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\features\\home\\presentation\\screens\\main_screen.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\features\\home\\presentation\\screens\\main_screen.dart"
+  },
+  {
+    "class": "LocationSetupScreen",
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\features\\location\\presentation\\screens\\location_setup_screen.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\features\\location\\presentation\\screens\\location_setup_screen.dart"
+  },
+  {
+    "class": "ManualLocationScreen",
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\features\\location\\presentation\\screens\\manual_location_screen.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\features\\location\\presentation\\screens\\manual_location_screen.dart"
+  },
+  {
+    "class": "ProductDetailsScreen",
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\features\\products\\presentation\\screens\\product_details_screen.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\features\\products\\presentation\\screens\\product_details_screen.dart"
+  },
+  {
+    "class": "SearchScreen",
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\features\\search\\presentation\\screens\\search_screen.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\features\\search\\presentation\\screens\\search_screen.dart"
+  },
+  {
+    "class": "SearchFilterSheet",
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\features\\search\\presentation\\widgets\\search_filter_sheet.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\features\\search\\presentation\\widgets\\search_filter_sheet.dart"
+  }
+]

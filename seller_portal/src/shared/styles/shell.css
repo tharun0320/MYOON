@@ -1,0 +1,759 @@
+/* ---------- Brand ---------- */
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--c-primary);
+  text-decoration: none;
+}
+
+.brand__word {
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  font-size: 1.02rem;
+}
+
+.brand__suffix {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 450;
+  font-size: 1.02rem;
+  color: var(--c-secondary-strong);
+}
+
+.brand--inverse {
+  color: var(--c-surface);
+}
+
+.brand--inverse .brand__suffix {
+  color: var(--c-accent);
+}
+
+/* ---------- Centered layout ---------- */
+.centered {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.centered__bar {
+  padding: var(--s-4);
+}
+
+.centered__home {
+  text-decoration: none;
+  display: inline-flex;
+}
+
+.centered__main {
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: var(--s-4) var(--s-4) var(--s-10);
+  outline: none;
+}
+
+.centered__main--wide {
+  max-width: 960px;
+}
+
+/* ---------- Store shell ---------- */
+.shell {
+  /* Wide enough that "Payments & settlements" stays on one line. */
+  --sidebar-w: 248px;
+  /* Phase 12: the store workspace is Inter throughout (owner choice). Onboarding keeps its own
+     approved type because it does not render inside .shell. */
+  --font-ui: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  /* Work area is Pearl White; the navigation rail is the tinted Icy Glaze layer. */
+  --c-page: #f0f2f8;
+  --c-rail: var(--c-bg);
+  --c-hairline: #e6eaf3;
+  --c-row-hover: #f6f7fb;
+  --r-panel: 10px;
+  --shadow-panel: none;
+  min-height: 100dvh;
+  display: grid;
+  grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  grid-template-areas:
+    'banner banner'
+    'side column';
+  font-family: var(--font-ui);
+  /* Rail colour and its edge run the full page height, even past the sticky panel. */
+  background: linear-gradient(90deg, var(--c-rail) calc(var(--sidebar-w) - 1px), var(--c-border) calc(var(--sidebar-w) - 1px) var(--sidebar-w), var(--c-page) var(--sidebar-w));
+}
+
+.shell__banner {
+  grid-area: banner;
+}
+
+/* Phase 12 browser surfaces: placeholders at 4.5:1 (the browser default #757575 is 4.3:1 on the
+   Pearl White fields), no orphaned last words in notes, balanced headings. */
+.shell ::placeholder {
+  color: var(--c-muted-strong);
+  opacity: 1;
+}
+
+.shell :is(p, li, dd) {
+  text-wrap: pretty;
+}
+
+.shell :is(h1, h2, h3) {
+  text-wrap: balance;
+}
+
+.sidebar {
+  grid-area: side;
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  color: var(--c-text);
+  font-family: 'Inter', var(--font-ui);
+  padding: 20px 12px;
+}
+
+.sidebar__brand {
+  padding: 0 8px 20px;
+}
+
+/* MYOON | Seller, as in the onboarding header, at sidebar size. The centred pages (store picker,
+   application, guard states) use the same lock-up and keep their 28px mark. */
+.sidebar .brand,
+.topbar .brand,
+.centered__bar .brand {
+  gap: 10px;
+  color: var(--c-text);
+  font-family: 'Inter', var(--font-ui);
+}
+.sidebar .brand svg,
+.topbar .brand svg {
+  width: 34px;
+  height: 34px;
+}
+.sidebar .brand__word,
+.topbar .brand__word,
+.centered__bar .brand__word {
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.sidebar .brand__suffix,
+.topbar .brand__suffix,
+.centered__bar .brand__suffix {
+  padding-left: 10px;
+  border-left: 1px solid #c8d0e0;
+  color: var(--c-muted-strong);
+  font-family: inherit;
+  font-size: 1.125rem;
+  font-style: normal;
+  font-weight: 450;
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+
+.sidebar__nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 2px;
+}
+
+.sidebar__link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  padding: 0 10px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  color: var(--c-text);
+  text-decoration: none;
+  font-size: 0.90625rem;
+  font-weight: 500;
+}
+
+.sidebar__link svg {
+  color: var(--c-muted-strong);
+  flex: none;
+}
+
+.sidebar__link:hover {
+  background: rgba(255, 255, 255, 0.6);
+  color: var(--c-text);
+}
+
+/* The current section is a white sheet lifted off the tinted rail, not a coloured pill. */
+.sidebar__link.active {
+  background: var(--c-surface-raised);
+  border-color: var(--c-border);
+  color: var(--c-primary);
+  font-weight: 600;
+}
+
+.sidebar__link.active svg {
+  color: var(--c-primary);
+}
+
+.sidebar__nav li {
+  position: relative;
+}
+
+.sidebar__group-start {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--c-border);
+}
+
+/* Orders waiting for the seller: a real count from the dashboard summary. */
+.sidebar__count {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  transform: translateY(-50%);
+  pointer-events: none;
+  min-width: 24px;
+  padding: 1px 7px;
+  border-radius: var(--r-pill);
+  background: var(--c-primary);
+  color: var(--c-surface-raised);
+  font-size: 0.75rem;
+  font-weight: 650;
+  text-align: center;
+}
+
+.sidebar__short {
+  display: none;
+}
+
+.sidebar__link:focus-visible {
+  box-shadow: 0 0 0 3px var(--c-primary), 0 0 0 5px var(--c-secondary);
+}
+
+.shell__column {
+  grid-area: column;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+  min-height: 72px;
+  padding: 14px 28px 10px;
+  background: var(--c-page);
+}
+
+.topbar__brand {
+  display: none;
+}
+
+.topbar__heading {
+  min-width: 0;
+}
+.topbar__title {
+  margin: 0;
+  color: var(--c-text);
+  font-size: 1.5rem;
+  font-weight: 650;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+.topbar__line {
+  margin: 2px 0 0;
+  color: var(--c-muted-strong);
+  font-size: 0.875rem;
+}
+.topbar__note {
+  color: var(--c-warn);
+}
+
+.topbar__end {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.topbar__account {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.topbar__avatar {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--c-primary-soft);
+  color: var(--c-primary);
+  font-size: 0.875rem;
+  font-weight: 650;
+}
+
+.topbar__icon-btn {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--c-muted-strong);
+  cursor: pointer;
+}
+.topbar__icon-btn:hover {
+  background: var(--c-surface-raised);
+  color: var(--c-primary);
+}
+
+.topbar__tag {
+  padding: 0 8px;
+  border-radius: var(--r-pill);
+  background: var(--c-secondary-soft);
+  color: var(--c-secondary-strong);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+}
+
+.shell__main {
+  width: 100%;
+  max-width: 1180px;
+  padding: var(--s-6);
+  outline: none;
+}
+
+/* The Overview uses the full width beside the sidebar. */
+.shell__main:has(> .ov) {
+  max-width: none;
+  padding: 6px 28px 24px;
+}
+
+/* ---------- Store switcher ---------- */
+.switcher {
+  position: relative;
+  min-width: 0;
+}
+
+.switcher__button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 46px;
+  max-width: 100%;
+  padding: 5px 12px 5px 7px;
+  border: 1px solid var(--c-border);
+  border-radius: 10px;
+  background: var(--c-surface-raised);
+  color: var(--c-text);
+  font-family: 'Inter', var(--font-ui);
+  cursor: pointer;
+  text-align: left;
+}
+
+.switcher__button:hover {
+  border-color: var(--c-accent);
+}
+
+.switcher__initial {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: var(--c-primary-soft);
+  color: var(--c-primary);
+  font-weight: 650;
+  font-size: 1.125rem;
+}
+
+.switcher__text {
+  display: grid;
+  min-width: 0;
+  line-height: 1.25;
+}
+
+.switcher__name {
+  font-size: 0.90625rem;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.switcher__status {
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+.switcher__status--approved {
+  color: var(--c-secondary-strong);
+}
+.switcher__status--pending,
+.switcher__status--draft {
+  color: var(--c-warn);
+}
+.switcher__status--suspended {
+  color: var(--c-danger);
+}
+
+.switcher__menu-role {
+  margin: 0;
+  padding: var(--s-2) var(--s-2) var(--s-2);
+  border-bottom: 1px solid var(--c-border);
+  color: var(--c-muted-strong);
+  font-size: var(--fs-sm);
+}
+.switcher__menu-role strong {
+  color: var(--c-text);
+}
+
+.switcher__menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  left: auto;
+  z-index: 30;
+  width: min(320px, calc(100vw - 32px));
+  padding: var(--s-2);
+  background: var(--c-surface-raised);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-control);
+  box-shadow: 0 18px 40px -20px rgba(67, 59, 136, 0.45);
+}
+
+.switcher__menu-title {
+  padding: var(--s-2) var(--s-2) var(--s-1);
+  color: var(--c-muted-strong);
+  font-size: var(--fs-sm);
+}
+
+.switcher__empty {
+  padding: var(--s-2);
+  font-size: var(--fs-sm);
+}
+
+.switcher__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.switcher__item,
+.switcher__all {
+  display: grid;
+  gap: 2px;
+  padding: var(--s-2);
+  border-radius: 6px;
+  color: var(--c-text);
+  text-decoration: none;
+}
+
+.switcher__item:hover,
+.switcher__all:hover {
+  background: var(--c-primary-soft);
+}
+
+.switcher__meta {
+  color: var(--c-muted-strong);
+  font-size: var(--fs-xs);
+}
+
+.switcher__all {
+  margin-top: var(--s-1);
+  border-top: 1px solid var(--c-border);
+  border-radius: 0 0 6px 6px;
+  color: var(--c-primary);
+  font-weight: 600;
+}
+
+/* ---------- Phone navigation ---------- */
+.mobile-nav,
+.sheet {
+  display: none;
+}
+
+/* ---------- Laptop (1024px–1439px): slightly tighter rail and margins ---------- */
+@media (min-width: 1024px) and (max-width: 1439px) {
+  /* Keep V1's 224px rail on laptops: content width matters more here (Orders and Recent orders
+     tables). The rail's own padding tightens so "Payments & settlements" still fits on one line. */
+  .shell {
+    --sidebar-w: 224px;
+  }
+
+  .sidebar {
+    padding: 20px 10px;
+  }
+
+  .sidebar__link {
+    gap: 8px;
+    padding: 0 8px;
+    font-size: 0.84375rem;
+  }
+
+  .topbar {
+    padding: 12px 24px 8px;
+  }
+
+  .shell__main:has(> .ov) {
+    padding: 4px 24px 24px;
+  }
+}
+
+/* ---------- Tablet: icon rail ---------- */
+@media (max-width: 1023px) {
+  .shell {
+    grid-template-columns: 84px minmax(0, 1fr);
+    background: linear-gradient(90deg, var(--c-rail) 83px, var(--c-border) 83px 84px, var(--c-page) 84px);
+  }
+
+  .sidebar {
+    padding: var(--s-4) var(--s-2);
+    align-items: center;
+  }
+
+  .sidebar__brand .brand__word,
+  .sidebar__brand .brand__suffix,
+  .sidebar__label,
+  .sidebar__count {
+    display: none;
+  }
+
+  .sidebar__brand {
+    padding: 0 0 20px;
+  }
+
+  .sidebar__short {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  .sidebar__link {
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+    width: 68px;
+    min-height: 58px;
+    padding: 6px 0;
+  }
+
+  .shell__main {
+    padding: var(--s-5);
+  }
+
+  .topbar {
+    padding: 12px 20px;
+  }
+
+  .shell__main:has(> .ov) {
+    padding: 4px 20px 28px;
+  }
+}
+
+/* ---------- Phone: bottom bar ---------- */
+@media (max-width: 767px) {
+  html {
+    scroll-padding-bottom: calc(var(--mobile-nav-h) + 16px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .shell {
+    grid-template-columns: minmax(0, 1fr);
+    background: var(--c-page);
+    grid-template-areas:
+      'banner'
+      'column';
+    padding-bottom: calc(var(--mobile-nav-h) + 12px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .sidebar {
+    display: none;
+  }
+
+  .topbar {
+    flex-wrap: wrap;
+    gap: var(--s-2) var(--s-3);
+    padding: var(--s-2) var(--s-4);
+  }
+
+  .topbar__brand {
+    display: flex;
+    flex: 1 1 auto;
+  }
+
+  .topbar {
+    min-height: 0;
+  }
+
+  .topbar__end {
+    display: contents;
+  }
+
+  .topbar__account {
+    margin-left: auto;
+  }
+
+  .topbar__icon-btn {
+    min-width: var(--tap);
+    min-height: var(--tap);
+  }
+
+  .topbar__heading {
+    order: 4;
+    flex: 1 1 100%;
+  }
+
+  .topbar__title {
+    font-size: 1.375rem;
+  }
+
+  .topbar .brand svg {
+    width: 30px;
+    height: 30px;
+  }
+
+  .topbar .brand__word,
+  .topbar .brand__suffix {
+    font-size: 1rem;
+  }
+
+  .switcher {
+    order: 3;
+    flex: 1 1 100%;
+  }
+
+  .switcher__menu {
+    left: 0;
+    right: 0;
+    width: auto;
+  }
+
+  .switcher__button {
+    width: 100%;
+  }
+
+  .switcher__text {
+    flex: 1;
+  }
+
+  .shell__main {
+    padding: var(--s-4);
+  }
+
+  .shell__main:has(> .ov) {
+    padding: 4px 16px 24px;
+  }
+
+  .mobile-nav {
+    display: block;
+    position: fixed;
+    inset: auto 0 0 0;
+    z-index: 40;
+    background: var(--c-surface-raised);
+    border-top: 1px solid var(--c-border);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  .mobile-nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+  }
+
+  .mobile-nav__link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    width: 100%;
+    min-height: var(--mobile-nav-h);
+    border: 0;
+    background: none;
+    color: var(--c-muted-strong);
+    font-size: 11px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .mobile-nav__link.active {
+    color: var(--c-primary);
+    box-shadow: inset 0 3px 0 var(--c-primary);
+  }
+
+  .mobile-nav__link:focus-visible {
+    outline: 2px solid var(--c-secondary);
+    outline-offset: -3px;
+    border-radius: 6px;
+    box-shadow: none;
+  }
+
+  .mobile-nav__link.active:focus-visible {
+    box-shadow: inset 0 3px 0 var(--c-primary);
+  }
+
+  .sheet {
+    display: block;
+    position: fixed;
+    inset: auto 0 calc(var(--mobile-nav-h) + env(safe-area-inset-bottom, 0px)) 0;
+    z-index: 39;
+    padding: var(--s-2) var(--s-3);
+    background: var(--c-surface-raised);
+    border-top: 1px solid var(--c-border);
+    border-radius: var(--r-panel) var(--r-panel) 0 0;
+    box-shadow: 0 -16px 40px -24px rgba(67, 59, 136, 0.5);
+  }
+
+  .sheet__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .sheet__link {
+    display: flex;
+    align-items: center;
+    gap: var(--s-3);
+    width: 100%;
+    min-height: 48px;
+    padding: 0 var(--s-2);
+    border: 0;
+    background: none;
+    color: var(--c-text);
+    font-weight: 550;
+    text-decoration: none;
+    cursor: pointer;
+    border-radius: var(--r-control);
+  }
+
+  .sheet__link.active {
+    color: var(--c-primary);
+    background: var(--c-primary-soft);
+  }
+}
+
+/* Phase 12B: guard loading states in front of a store use the workspace type and brand lock-up. */
+.centered--workspace {
+  --font-ui: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  font-family: var(--font-ui);
+}
+
+/* Phase 12B: no-photo placeholder letters use the workspace type everywhere (not the display serif). */
+.shell .thumb {
+  font-family: inherit;
+}

@@ -1,0 +1,191 @@
+{
+  "package": "orders_stage3_v1",
+  "status": "PROPOSED — NOT APPROVED FOR HOSTED DEPLOYMENT",
+  "target": "wearnow-customer-dev (existing development project) — only after separate owner approval",
+  "bundle": {
+    "file": "orders_stage3_v1.sql",
+    "bytes": 288407,
+    "sha256": "82c6387ca6499e54037c07cd5cb6902d4631baeb9f893da3bcef93bc2ce70968"
+  },
+  "emergencyRollback": {
+    "file": "orders_stage3_v1_emergency_rollback.sql",
+    "bytes": 3668,
+    "sha256": "7ff52256cc58269aae888de3db2517e87fe46fbff9f692b6bce86b0bb01e5996"
+  },
+  "requires": {
+    "postgresMajor": 17,
+    "role": "postgres",
+    "migration": "20261109122703",
+    "baselineObjects": [
+      "public.profiles",
+      "public.stores",
+      "public.products",
+      "public.product_offers",
+      "public.product_variants",
+      "public.offer_variant_stock",
+      "public.customer_carts",
+      "public.cart_lines",
+      "public.customer_addresses",
+      "public.checkout_quotes",
+      "public.checkout_quote_lines",
+      "public.hsn_rate_rules",
+      "public.store_tax_profiles"
+    ]
+  },
+  "creates": {
+    "schema": "orders_private",
+    "publicTables": [
+      "store_staff",
+      "delivery_partners",
+      "admin_users",
+      "orders",
+      "order_items",
+      "order_status_events",
+      "order_payments",
+      "order_cancellation_requests",
+      "delivery_assignments",
+      "delivery_zones",
+      "delivery_dispatch_config",
+      "rider_presence",
+      "delivery_offers",
+      "delivery_admin_escalations",
+      "fcm_device_tokens"
+    ],
+    "publicFunctions": [
+      "order_create_cod",
+      "orders_list",
+      "order_details",
+      "order_cancel",
+      "order_cancel_request",
+      "order_cancellation_review",
+      "order_cancel_by_seller",
+      "order_seller_advance_status",
+      "order_confirm",
+      "order_pack",
+      "order_ready_for_delivery",
+      "rider_update_presence",
+      "order_dispatch_create_wave",
+      "rider_get_active_offers",
+      "order_claim_delivery",
+      "rider_withdraw_delivery",
+      "order_revoke_delivery",
+      "dispatch_cron_tick",
+      "notification_outbox_process",
+      "rider_register_device_token",
+      "rider_unregister_device_token",
+      "admin_list_dispatch_escalations",
+      "admin_resolve_dispatch_escalation",
+      "rider_get_notifications",
+      "order_acknowledge_handover",
+      "rider_confirm_handover",
+      "order_create_delivery_code",
+      "order_acknowledge_cod_tendered",
+      "order_complete_cod_delivery",
+      "order_report_delivery_exception",
+      "order_get_cod_completion_result",
+      "notification_release_device_token",
+      "notification_claim_device_token",
+      "admin_list_notification_failures",
+      "admin_retry_notification"
+    ],
+    "expected": {
+      "newPublicTables": 15,
+      "newPrivateTables": 15,
+      "newPublicFunctions": 35,
+      "newPrivateFunctions": 58
+    },
+    "altersBaseline": [
+      "public.product_offers ADD COLUMN stock_quantity integer NULL (additive)"
+    ]
+  },
+  "segments": [
+    {
+      "index": "01",
+      "title": "Orders foundation",
+      "source": "supabase/proposals/011_orders_foundation.sql",
+      "sha256": "c83acba2a095f2634c389d3f978c8db02675a74addeb4b7edbcb5d85c510a806",
+      "bytes": 24251,
+      "offset": 4972
+    },
+    {
+      "index": "02",
+      "title": "Atomic COD order creation",
+      "source": "supabase/proposals/011_atomic_order_creation.sql",
+      "sha256": "afee4aeabacb8735bfb95c0193c1f8140da3d8c61df5e890b049157b92f663df",
+      "bytes": 10300,
+      "offset": 29447
+    },
+    {
+      "index": "03",
+      "title": "Order history and details",
+      "source": "supabase/proposals/012_order_history_and_details.sql",
+      "sha256": "8a93766e3509a07bf66d5994331624518086080ca29adb589b49a2dc4074a846",
+      "bytes": 10705,
+      "offset": 39975
+    },
+    {
+      "index": "04",
+      "title": "Cancellation",
+      "source": "supabase/proposals/013_order_cancellation.sql",
+      "sha256": "21c696598dc7b91578461c1afe0b25432a6d6b2a04b414f8fc9008a07e94e599",
+      "bytes": 21060,
+      "offset": 50888
+    },
+    {
+      "index": "05",
+      "title": "Seller fulfillment",
+      "source": "supabase/proposals/014_seller_fulfillment.sql",
+      "sha256": "c28db88f886e246387956db94d3a373783b40bf16f875c4264dee53705162cf8",
+      "bytes": 9406,
+      "offset": 72161
+    },
+    {
+      "index": "06",
+      "title": "Delivery dispatch",
+      "source": "supabase/proposals/015_dispatch_foundation.sql",
+      "sha256": "15665d035a7842bf45c274cd11ea0eb9644cc5e9828c161f3c4d077be86ba8c8",
+      "bytes": 22890,
+      "offset": 81781
+    },
+    {
+      "index": "07",
+      "title": "Rider assignment",
+      "source": "supabase/proposals/016_rider_acceptance.sql",
+      "sha256": "232c8f99928308daf053c586c8bd2653d0ff904e9819cedff270eb8a50b52654",
+      "bytes": 28224,
+      "offset": 104881
+    },
+    {
+      "index": "08",
+      "title": "Dispatch fallback and notification outbox",
+      "source": "supabase/proposals/017_dispatch_fallback_and_notifications.sql",
+      "sha256": "356e70801dc34b67d01d58ee458bca9dd926e5e8b0a3b25bb5d4af83ea8a324e",
+      "bytes": 44256,
+      "offset": 133359
+    },
+    {
+      "index": "09",
+      "title": "Boutique handover",
+      "source": "supabase/proposals/018_verified_boutique_handover.sql",
+      "sha256": "ac4f094d1e97b107d50fbd7cc16742956ca879a47fa23d2f043973d78f064f3a",
+      "bytes": 27880,
+      "offset": 177836
+    },
+    {
+      "index": "10",
+      "title": "Delivery completion (COD)",
+      "source": "supabase/proposals/019_verified_delivery_cod.sql",
+      "sha256": "8533edc2ef69cb7a0884b33cdbd765a184f35ec415bb0d9e5f0018fdd6d902fc",
+      "bytes": 24739,
+      "offset": 205940
+    },
+    {
+      "index": "11",
+      "title": "Security hardening",
+      "source": "supabase/proposals/020_orders_security_reliability.sql",
+      "sha256": "8ea98e571c8aa66b555133e768171bc52bc7dbd82fdf078c7c7636c6580d945a",
+      "bytes": 53177,
+      "offset": 230902
+    }
+  ]
+}

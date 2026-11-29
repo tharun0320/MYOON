@@ -1,0 +1,32 @@
+%% Which channel each kind of interaction uses (PROPOSED). Solid = synchronous, dashed = asynchronous.
+flowchart LR
+  C["Any client app"]
+  subgraph Sync["Synchronous"]
+    R1["RLS table read<br/>public catalog, own profile"]
+    R2["RPC (definer)<br/>all writes, read models"]
+    EF["Edge Function<br/>needs a secret or external call"]
+  end
+  subgraph Tx["Inside one DB transaction"]
+    ST["state change"]
+    AU["audit row"]
+    OB["outbox row"]
+  end
+  subgraph Async["Asynchronous"]
+    RELAY["cron relay"]
+    QU["pgmq queue"]
+    WRK["Edge worker<br/>idempotent per event"]
+    DLQ["dead-letter queue<br/>admin replay"]
+  end
+  PROV["Provider API"]
+  HOOK["Provider webhook"]
+  RT["Realtime broadcast<br/>ids only"]
+
+  C --> R1
+  C --> R2 --> ST --> AU --> OB
+  C --> EF -->|"verify JWT, then RPC"| R2
+  EF --> PROV
+  OB -.-> RELAY -.-> QU -.-> WRK
+  WRK -.-> PROV
+  WRK -.->|"after max retries"| DLQ
+  HOOK -->|"HMAC + timestamp + unique event id"| EF
+  ST -.-> RT -.->|"refetch via RPC"| C

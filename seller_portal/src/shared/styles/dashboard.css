@@ -1,0 +1,655 @@
+/*
+ * Store overview (/s/:storeId), approved design 2026-11-22: MYOON palette, Inter.
+ * White cards with a Silver hairline; statuses are a small dot plus plain text (no pills).
+ * Turquoise marks delivered and the selected period.
+ */
+
+/* Shared with the order list: a status and its flags side by side. */
+.status-cell {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.ov {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  color: var(--c-text);
+  font-family: 'Inter', var(--font-ui);
+}
+
+.ov-card {
+  min-width: 0;
+  background: var(--c-surface-raised);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-panel);
+}
+.ov-loading {
+  padding: 24px;
+}
+.ov-card__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 20px 0;
+}
+.ov-card__title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  line-height: 1.35;
+}
+.ov-card__sub {
+  margin: 1px 0 0;
+  color: var(--c-muted-strong);
+  font-size: 0.8125rem;
+}
+.ov-card__foot {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap; /* Phase 13: enlarged text (200%) wraps the link instead of pushing it off-screen */
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: auto;
+  padding: 10px 20px 14px;
+  font-size: 0.875rem;
+}
+.ov-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex: none;
+  color: var(--c-primary);
+  font-size: 0.90625rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.ov-link--teal {
+  color: var(--c-secondary-strong);
+}
+.ov-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.ov-muted {
+  color: var(--c-muted-strong);
+}
+.ov-strong {
+  font-weight: 600;
+}
+.ov-alert {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 5px;
+  color: var(--c-danger);
+  font-weight: 600;
+}
+.ov-alert svg {
+  flex: none;
+  margin-top: 2px;
+}
+.ov-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0;
+  color: var(--c-muted-strong);
+  font-size: 0.9375rem;
+}
+.ov-note svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--c-secondary);
+}
+.ov-updated {
+  margin: 0;
+  color: var(--c-muted-strong);
+  font-size: 0.84375rem;
+}
+
+/* ---------- KPIs: the shared .kpi-strip pattern (components.css) ---------- */
+
+/* ---------- Rows ---------- */
+.ov-row {
+  display: grid;
+  grid-template-columns: minmax(0, 2.05fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: stretch;
+}
+.ov-row--bottom {
+  grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr);
+}
+.ov-row > :only-child {
+  grid-column: 1 / -1;
+}
+.ov-row > .ov-card {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- Sales report ---------- */
+.ov-range {
+  display: inline-flex;
+  flex: none;
+  padding: 3px;
+  border: 1px solid var(--c-border);
+  border-radius: 8px;
+  background: var(--c-surface);
+}
+.ov-range__btn {
+  min-width: 76px;
+  height: 32px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--c-secondary-strong);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.ov-range__btn:hover {
+  color: var(--c-secondary-strong);
+  box-shadow: inset 0 0 0 1px var(--c-secondary);
+}
+/* Turquoise family: accessible dark teal carries white text (6.3:1); #00A8A8 would be 2.9:1. */
+.ov-range__btn[aria-pressed='true'],
+.ov-range__btn[aria-pressed='true']:hover {
+  background: var(--c-secondary-strong);
+  color: #ffffff;
+  box-shadow: none;
+}
+.ov-range__btn:focus-visible {
+  outline: 2px solid var(--c-secondary);
+  outline-offset: 2px;
+}
+.ov-unavailable {
+  margin: 0;
+  padding: 20px 20px 24px;
+  color: var(--c-muted-strong);
+}
+.ov-sales__body {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 20px;
+  padding: 12px 20px 14px;
+  flex: 1;
+}
+.ov-sales__figures {
+  padding-right: 20px;
+  border-right: 1px solid #eaeef6;
+}
+.ov-sales__total {
+  margin: 4px 0 0;
+  color: var(--c-text);
+  font-size: 1.875rem;
+  font-weight: 650;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+}
+.ov-sales__caption {
+  margin: 4px 0 0;
+  color: var(--c-muted-strong);
+  font-size: 0.875rem;
+}
+.ov-sales__facts {
+  margin: 14px 0 0;
+}
+.ov-sales__facts div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid #eaeef6;
+  font-size: 0.90625rem;
+}
+.ov-sales__facts div:last-child {
+  border-bottom: 0;
+}
+.ov-sales__facts dt {
+  color: var(--c-muted-strong);
+}
+.ov-sales__facts dd {
+  margin: 0;
+  font-weight: 600;
+  white-space: nowrap;
+  text-align: right;
+}
+
+/* Chart: SVG lines stretch with the box; points and labels are HTML. */
+.ov-chart {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  margin: 0;
+}
+.ov-chart__plot-area {
+  display: grid;
+  grid-template-columns: 46px minmax(0, 1fr);
+  flex: 1;
+  min-height: 164px;
+}
+.ov-chart__y {
+  position: relative;
+  color: var(--c-muted-strong);
+  font-size: 0.8125rem;
+}
+.ov-chart__y span {
+  position: absolute;
+  right: 10px;
+  transform: translateY(-50%);
+  white-space: nowrap;
+}
+.ov-chart__plot {
+  position: relative;
+  margin: 8px 6px 0 0;
+}
+.ov-chart__plot svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.ov-chart__grid {
+  stroke: #eaeef6;
+  stroke-width: 1;
+}
+.ov-chart__line {
+  fill: none;
+  stroke: var(--c-primary);
+  stroke-width: 2.25;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.ov-chart__line--previous {
+  stroke: #4fa8a8;
+  stroke-width: 1.75;
+  stroke-dasharray: 4 4;
+}
+.ov-chart__point {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+  border: 2px solid var(--c-primary);
+  border-radius: 50%;
+  background: var(--c-surface-raised);
+}
+.ov-chart__point--previous {
+  width: 7px;
+  height: 7px;
+  margin: -3.5px 0 0 -3.5px;
+  border: 1.75px solid #4fa8a8;
+  background: var(--c-surface-raised);
+}
+.ov-chart__x {
+  position: relative;
+  height: 20px;
+  margin: 8px 6px 0 46px;
+  color: var(--c-muted-strong);
+  font-size: 0.8125rem;
+}
+.ov-chart__x span {
+  position: absolute;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+.ov-chart__legend {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  margin-top: 6px;
+  color: var(--c-muted-strong);
+  font-size: 0.875rem;
+}
+.ov-chart__legend > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.ov-chart__key {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--c-primary);
+}
+.ov-chart__key--previous {
+  background: #4fa8a8;
+}
+
+/* ---------- Order pipeline ---------- */
+.ov-pipe__list {
+  margin: 0;
+  padding: 10px 20px 0;
+  list-style: none;
+}
+.ov-pipe__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 12px;
+  padding: 3.5px 0;
+}
+.ov-pipe__label {
+  font-size: 0.90625rem;
+}
+.ov-pipe__count {
+  font-size: 0.90625rem;
+  font-weight: 650;
+}
+.ov-pipe__track {
+  grid-column: 1 / -1;
+  height: 5px;
+  border-radius: 999px;
+  background: #eaeff7;
+  overflow: hidden;
+}
+.ov-pipe__fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+}
+/* Fill colours come from the order status dots (.ord-dot--*, orders.css), so a status has one colour everywhere. */
+.ov-pipe .ov-card__foot {
+  gap: 8px;
+}
+.ov-pipe .ov-alert {
+  white-space: nowrap;
+}
+
+/* ---------- Status: dot + plain text ---------- */
+.ov-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.875rem;
+  font-weight: 550;
+  white-space: nowrap;
+}
+.ov-dot {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+.ov-dot--purple { background: var(--c-primary); }
+.ov-dot--teal { background: var(--c-secondary-strong); }
+.ov-dot--turquoise { background: var(--c-secondary); }
+.ov-dot--grey { background: var(--c-muted); }
+.ov-dot--red { background: var(--c-danger); }
+.ov-dot--amber { background: #d48a00; }
+.ov-status--teal { color: var(--c-secondary-strong); }
+.ov-status--out { color: var(--c-danger); }
+.ov-status--low { color: var(--c-warn); }
+.ov-flag {
+  display: block;
+  margin-top: 2px;
+  color: var(--c-danger);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+/* ---------- Recent orders ---------- */
+.ov-table-wrap {
+  padding: 12px 20px 14px;
+  overflow-x: auto;
+}
+.ov-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.90625rem;
+}
+/* Header is a quiet labelled rule, not a filled bar; rows are divided by hairlines. */
+.ov-table th {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--c-border);
+  color: var(--c-muted-strong);
+  font-size: 0.8125rem;
+  font-weight: 550;
+  text-align: left;
+  white-space: nowrap;
+}
+.ov-table td {
+  padding: 10px;
+  border-bottom: 1px solid var(--c-hairline);
+  vertical-align: middle;
+  white-space: nowrap;
+}
+/* Only a long payment method may wrap, on narrow laptops. */
+.ov-table td.ov-col-pay {
+  white-space: normal;
+}
+.ov-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+.ov-table tbody tr:hover td {
+  background: var(--c-row-hover);
+}
+.ov-table .ov-num {
+  text-align: right;
+  white-space: nowrap;
+}
+.ov-col-act {
+  width: 36px;
+  text-align: right;
+  padding-left: 4px;
+}
+.ov-row-action {
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  color: var(--c-muted-strong);
+  text-decoration: none;
+}
+.ov-row-action:hover {
+  background: var(--c-primary-soft);
+  color: var(--c-primary);
+}
+.ov-order {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.ov-order__ref {
+  display: block;
+  color: var(--c-primary);
+  font-weight: 600;
+  text-decoration: none;
+}
+.ov-order__ref:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.ov-order__items {
+  display: block;
+  color: var(--c-muted-strong);
+  font-size: 0.8125rem;
+}
+
+/* Compact square thumbnails (product placeholders keep their own tint). */
+.ov .thumb--sm,
+.ov .thumb--loading {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 0.9375rem;
+}
+.ov .thumb--preview {
+  background: #f4f5fa;
+}
+.ov .thumb--loading {
+  display: inline-block;
+  flex: none;
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+}
+
+/* ---------- Stock to check ---------- */
+.ov-stock__list {
+  margin: 0;
+  padding: 8px 20px 0;
+  list-style: none;
+}
+.ov-stock__row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 0;
+  border-bottom: 1px solid #eaeef6;
+}
+.ov-stock__row:last-child {
+  border-bottom: 0;
+}
+.ov-stock__text {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+}
+.ov-stock__name {
+  font-size: 0.90625rem;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ov-stock__variant {
+  color: var(--c-muted-strong);
+  font-size: 0.8125rem;
+}
+.ov-stock .ov-card__foot {
+  padding-top: 8px;
+}
+
+/* Small laptops (1280px–1439px): tighter sales and pipeline text. */
+@media (min-width: 1280px) and (max-width: 1439px) {
+  .ov-sales__body {
+    grid-template-columns: 224px minmax(0, 1fr);
+    gap: 16px;
+  }
+  .ov-sales__facts div {
+    gap: 8px;
+    font-size: 0.84375rem;
+  }
+  .ov-pipe .ov-card__foot {
+    font-size: 0.8125rem;
+  }
+  .ov-pipe .ov-link {
+    font-size: 0.84375rem;
+  }
+  .ov-table {
+    font-size: 0.875rem;
+  }
+}
+
+/* ---------- Tablet ---------- */
+@media (max-width: 1279px) {
+  .ov-row,
+  .ov-row--bottom {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------- Phones ---------- */
+@media (max-width: 767px) {
+  .ov {
+    gap: 14px;
+  }
+  .ov-card__head {
+    flex-wrap: wrap;
+    padding: 16px 16px 0;
+  }
+  .ov-card__foot {
+    padding: 12px 16px 14px;
+  }
+  .ov-pipe .ov-alert {
+    white-space: normal;
+  }
+  .ov-sales__body {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 14px 16px;
+  }
+  .ov-sales__figures {
+    padding-right: 0;
+    border-right: 0;
+  }
+  .ov-sales__total {
+    font-size: 1.75rem;
+  }
+  .ov-chart__plot-area {
+    grid-template-columns: 42px minmax(0, 1fr);
+    min-height: 158px;
+  }
+  .ov-chart__x {
+    margin-left: 42px;
+    /* Intentional off-scale size: seven day labels must not overlap at 360px (dashboard.spec checks it). */
+    font-size: 0.6875rem;
+  }
+  .ov-pipe__list,
+  .ov-stock__list {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+  /* Orders become a two-line list: order and total, then time and status. */
+  .ov-table-wrap {
+    padding: 8px 16px 12px;
+  }
+  /* Hidden from sight, not from screen readers: the column headers still name each cell. */
+  .ov-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+  .ov-table,
+  .ov-table tbody,
+  .ov-table tr,
+  .ov-table td {
+    display: block;
+  }
+  .ov-table tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 4px 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--c-border);
+  }
+  .ov-table tbody tr:last-child {
+    border-bottom: 0;
+  }
+  .ov-table td {
+    padding: 0;
+    border: 0;
+  }
+  .ov-table td:nth-child(2) {
+    grid-column: 1;
+    grid-row: 2;
+    padding-left: 50px;
+    font-size: 0.8125rem;
+  }
+  .ov-table td:nth-child(3) {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: center;
+  }
+  .ov-table .ov-col-pay,
+  .ov-table .ov-col-act {
+    display: none;
+  }
+  .ov-table td:nth-child(5) {
+    grid-column: 2;
+    grid-row: 2;
+    text-align: right;
+    font-size: 0.875rem;
+  }
+}

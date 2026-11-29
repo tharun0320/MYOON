@@ -1,0 +1,3 @@
+# LOCAL ONLY: never commit generated keys.
+supabase/functions/.env
+supabase/.temp/

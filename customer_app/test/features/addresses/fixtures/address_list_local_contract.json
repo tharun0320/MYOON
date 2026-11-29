@@ -1,0 +1,1 @@
+{"addresses": [{"id": "20000000-0000-0000-0000-000000000001", "city": "LOCAL TEST CITY", "label": "home", "line1": "LOCAL TEST ADDRESS", "line2": null, "state": "LOCAL TEST STATE", "is_default": true, "postal_code": "600001", "contact_mobile": "9999999999", "recipient_name": "LOCAL SYNTHETIC RECIPIENT"}], "default_id": "20000000-0000-0000-0000-000000000001"}

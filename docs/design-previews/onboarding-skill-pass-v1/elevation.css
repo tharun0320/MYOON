@@ -1,0 +1,109 @@
+/*
+ * MYOON onboarding — design-elevation exploration v1 (2026-11-20).
+ * Injected at screenshot time only; not part of seller_portal. Brand palette and Inter unchanged.
+ * Each rule answers one finding from the design-elevation interrogation pass:
+ *   H  hierarchy: fewer, clearer levels (page title > section > label), semibold over bold
+ *   S  surface: white card, hairline Silver edge, purple-tinted shadow instead of Pearl-on-Icy
+ *   R  rhythm: one 8px spacing scale; sections separated by space and one hairline, no repeated accent
+ *   C  controls: 48px fields and buttons, 10px radius family, regular-weight typed text
+ */
+
+/* ---------- S: surfaces ---------- */
+.bt .bt-card,
+.reg .reg__card {
+  background: #ffffff;
+  border: 1px solid #dde3ef;
+  border-radius: 16px;
+  box-shadow:
+    0 1px 2px rgba(67, 59, 136, 0.05),
+    0 12px 32px -16px rgba(67, 59, 136, 0.18);
+}
+.bt .bt-card { padding: 40px 48px 36px; }
+
+/* ---------- H: page title, progress, lede ---------- */
+.bt .bt-title,
+.reg .reg__title {
+  font-size: 2rem;
+  font-weight: 650;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+.reg .reg__title { font-size: 1.625rem; }
+.bt .bt-progress { margin-top: 12px; }
+.bt .bt-progress__label { font-size: 0.875rem; font-weight: 600; }
+.bt .bt-progress__bar span { height: 6px; }
+.bt .bt-lede { margin-top: 12px; font-size: 1rem; line-height: 1.6; }
+
+/* ---------- R + H: sections ---------- */
+.bt .bt-branch {
+  gap: 20px;
+  padding-top: 32px;
+  border-top: 1px solid #dde3ef;
+}
+.bt .bt-branch::before { display: none; }
+.bt .bt-branch__title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+.bt .bt-branch__desc { margin-top: -12px; font-size: 0.9375rem; }
+.bt .bt-form { gap: 32px; margin-top: 32px; }
+
+/* ---------- H + C: fields ---------- */
+.bt .bt-field__label,
+.reg .reg-field__label,
+.bt .bt-choices__legend {
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+.bt .bt-input,
+.reg .reg-control {
+  height: 48px;
+  border-radius: 10px;
+  background-color: #ffffff;
+  font-size: 1rem;
+  font-weight: 400;
+}
+.bt .bt-input--id { font-weight: 500; letter-spacing: 0.02em; }
+.bt .bt-input:hover { border-color: #433b88; }
+.bt .bt-field__hint,
+.reg .reg-field__hint { font-size: 0.8125rem; line-height: 1.5; }
+
+/* ---------- C: buttons ---------- */
+.bt .bt-btn,
+.reg .reg-btn {
+  height: 48px;
+  min-height: 48px;
+  border-radius: 10px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.bt .bt-btn:not(.bt-btn--secondary):not(:disabled):hover,
+.reg .reg-btn:hover { background: #352e70; }
+.bt .bt-actions { gap: 16px; padding-top: 28px; }
+.bt .bt-actions__note { font-size: 0.875rem; }
+
+/* ---------- H: rail ---------- */
+.bt .bt-rail__title { font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.01em; color: #5b6578; }
+.bt .bt-rail__label { font-size: 0.9375rem; font-weight: 500; }
+.bt .bt-rail__item.is-current .bt-rail__label { font-weight: 600; }
+
+/* ---------- H: sign-up hero ---------- */
+.reg .reg-hero__title { font-weight: 700; letter-spacing: -0.04em; }
+.reg .reg-hero__lede { font-size: 1.125rem; line-height: 1.6; }
+.reg .reg-feature {
+  border: 1px solid #dde3ef;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.7);
+  box-shadow: none;
+}
+
+/* ---------- Screens 6–7: summary rows and status block ---------- */
+.bt .rv-group__title { font-size: 1rem; font-weight: 600; }
+.bt .rv-row dd { font-weight: 400; }
+.bt .gs-status { border-radius: 12px; background: #f8f8fc; }
+.bt .gs-status__title { font-weight: 600; }
+
+/* ---------- Detail: ID fields uppercase what is typed, not the placeholder ---------- */
+.bt .bt-input--id::placeholder { text-transform: none; letter-spacing: 0; font-weight: 400; }

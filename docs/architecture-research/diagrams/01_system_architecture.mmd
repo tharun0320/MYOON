@@ -1,0 +1,54 @@
+%% MYOON proposed overall system architecture (Stage 1, PROPOSED). One Supabase project per environment.
+flowchart TB
+  subgraph Clients["Client applications (publishable key + user JWT only)"]
+    CA["Customer App<br/>Flutter"]
+    SP["Seller Portal<br/>React SPA"]
+    RA["Delivery Partner App<br/>(future)"]
+    AP["Admin Panel<br/>separate SPA (future)"]
+  end
+
+  subgraph Supabase["Supabase project (dev / staging / prod)"]
+    AUTH["Supabase Auth<br/>email, phone OTP, Google, TOTP MFA"]
+    API["Data API (PostgREST)<br/>exposes public RPCs + views only"]
+    RT["Realtime Broadcast<br/>change pings, rider location"]
+    STO["Storage<br/>public media / private documents"]
+    subgraph EDGE["Edge Functions (server-only, hold secrets)"]
+      WH["Webhook receivers<br/>payment, SMS status"]
+      PX["Provider actions<br/>create payment, refund, payout, beneficiary, OTP send"]
+      WK["Queue workers<br/>notifications, outbox relay, file jobs"]
+      MV["Media verify"]
+    end
+    subgraph PG["PostgreSQL - modular monolith"]
+      PUB["public: RPC contract surface + read views"]
+      DOM["Domain schemas<br/>access, seller, store, catalog, inventory, pricing,<br/>cart, checkout, orders, payments, ledger, settlement,<br/>delivery, notify, support, audit, reporting"]
+      PLAT["platform_private<br/>outbox, idempotency, jobs, flags"]
+      Q["pgmq queues"]
+      CRON["pg_cron schedules"]
+    end
+  end
+
+  subgraph Ext["External providers (each needs owner approval)"]
+    PGW["Payment gateway<br/>(UNDECIDED)"]
+    SMS["SMS OTP provider"]
+    MAIL["Email SMTP"]
+    FCM["Push (FCM / APNs)"]
+    MAP["Maps / geocoding"]
+    KYC["GST / bank verification"]
+  end
+
+  CA & SP & RA & AP --> AUTH
+  CA & SP & RA & AP -->|"RPC (JWT)"| API
+  CA & SP & RA & AP -.->|subscribe| RT
+  SP & CA -->|"signed upload"| STO
+  API --> PUB --> DOM
+  DOM --> PLAT --> Q
+  CRON --> WK
+  WK --> Q
+  WK --> FCM & MAIL & SMS
+  PX --> PGW & KYC
+  PGW -->|"signed webhook"| WH
+  WH -->|"store event once, then RPC"| PUB
+  MV --> STO
+  DOM -.->|"broadcast ids only"| RT
+  AUTH -->|"send-SMS hook"| SMS
+  RA -.->|location| MAP

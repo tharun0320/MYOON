@@ -1,0 +1,66 @@
+/* Preview chrome. Deliberately unlike the design, so it is never mistaken for part of it. */
+
+.preview {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-5);
+  padding: var(--space-2) var(--space-4);
+  background: #24242b;
+  color: #ffffff;
+  font-size: var(--text-xs);
+  line-height: var(--leading-snug);
+}
+.preview__text {
+  margin-right: auto;
+}
+.preview__sim {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.preview__sim select {
+  min-height: 32px;
+  padding: 0 var(--space-2);
+  border: 1px solid #8f929b;
+  border-radius: 3px;
+  background: #24242b;
+  color: #ffffff;
+  font-size: var(--text-xs);
+}
+.preview__nav {
+  display: flex;
+  gap: var(--space-1);
+}
+.preview__nav a {
+  display: grid;
+  place-items: center;
+  min-width: 32px;
+  min-height: 32px;
+  padding: 0 var(--space-2);
+  border-radius: 3px;
+  color: #ffffff;
+  font-weight: var(--weight-semibold);
+  text-decoration: none;
+}
+.preview__nav a[aria-current='page'] {
+  background: #ffffff;
+  color: #24242b;
+}
+.preview :focus-visible {
+  outline-color: #ffffff;
+}
+
+@media (min-width: 1024px) {
+  .preview {
+    position: fixed;
+    inset: auto 0 0 0;
+    z-index: 20;
+    min-height: 44px;
+  }
+  /* Room for the fixed bar under whichever layout is showing. */
+  .preview-space {
+    --chrome-bottom: 44px;
+    padding-bottom: var(--chrome-bottom);
+  }
+}

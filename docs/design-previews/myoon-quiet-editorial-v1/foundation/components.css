@@ -1,0 +1,288 @@
+/* MYOON seller design foundation — reusable components. Requires tokens.css and base.css. */
+
+/* ---------------------------------------------------------------- Brand */
+
+.q-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--color-text);
+  text-decoration: none;
+}
+.q-brand__word {
+  font-size: var(--text-md);
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--tracking-wordmark);
+}
+.q-brand__role {
+  padding-left: 10px;
+  border-left: 1px solid var(--color-border-control);
+  color: var(--color-text-secondary);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+}
+
+.q-brand--inverse {
+  color: var(--color-on-brand);
+}
+.q-brand--inverse .q-brand__role {
+  border-left-color: rgba(255, 255, 255, 0.5);
+  color: var(--color-on-brand);
+}
+
+/* ---------------------------------------------------------------- Display heading */
+
+.q-display {
+  font-family: var(--font-display);
+  font-size: var(--display-sm);
+  font-weight: var(--weight-regular);
+  font-optical-sizing: auto;
+  line-height: var(--leading-display);
+  letter-spacing: var(--tracking-display);
+  text-wrap: balance;
+}
+@media (min-width: 640px) {
+  .q-display {
+    font-size: var(--display-md);
+  }
+}
+@media (min-width: 1024px) {
+  .q-display {
+    font-size: var(--display-lg);
+  }
+}
+
+/* ---------------------------------------------------------------- Buttons */
+
+.q-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: var(--control-height);
+  padding: 0 var(--space-5);
+  border: var(--control-border-width) solid transparent;
+  border-radius: var(--radius-control);
+  font-size: var(--text-md);
+  font-weight: var(--weight-semibold);
+  line-height: 1.2;
+  text-decoration: none;
+  transition:
+    background-color var(--duration-fast) var(--ease),
+    border-color var(--duration-fast) var(--ease),
+    color var(--duration-fast) var(--ease);
+}
+.q-btn--block {
+  width: 100%;
+}
+.q-btn--primary {
+  background: var(--color-brand);
+  color: var(--color-on-brand);
+}
+.q-btn--primary:hover:not(:disabled) {
+  background: var(--color-brand-hover);
+}
+.q-btn--primary:active:not(:disabled) {
+  background: var(--color-brand-active);
+}
+.q-btn--secondary {
+  border-color: var(--color-border-control);
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+.q-btn--secondary:hover:not(:disabled) {
+  border-color: var(--color-text);
+}
+.q-btn:disabled {
+  border-color: transparent;
+  background: var(--color-disabled-fill);
+  color: var(--color-disabled-text);
+}
+/* Working is not the same as unavailable: a busy button keeps its colour. */
+.q-btn--primary[aria-busy='true']:disabled {
+  background: var(--color-brand-hover);
+  color: var(--color-on-brand);
+}
+
+/* A text-weight action: "Change", "Resend code", "Sign in". */
+.q-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--control-height-compact);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-brand);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+.q-link:hover:not(:disabled) {
+  color: var(--color-brand-active);
+  text-decoration-thickness: 2px;
+}
+.q-link:disabled {
+  color: var(--color-text-secondary);
+  text-decoration: none;
+}
+
+.q-spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: q-spin 720ms linear infinite;
+}
+@keyframes q-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---------------------------------------------------------------- Fields */
+
+.q-field {
+  display: grid;
+  gap: var(--space-2);
+  min-width: 0;
+}
+.q-field__label {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-snug);
+}
+.q-control {
+  display: flex;
+  align-items: stretch;
+  min-height: var(--control-height);
+  border: var(--control-border-width) solid var(--color-border-control);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+  transition:
+    border-color var(--duration-fast) var(--ease),
+    box-shadow var(--duration-fast) var(--ease);
+}
+.q-control:hover {
+  border-color: var(--color-text);
+}
+/* The control itself shows focus (a 2px brand edge), so the input inside does not draw a second ring. */
+.q-control:focus-within {
+  border-color: var(--color-brand);
+  box-shadow: 0 0 0 1px var(--color-brand);
+}
+.q-control__prefix {
+  display: flex;
+  align-items: center;
+  padding: 0 var(--space-3) 0 var(--control-padding-x);
+  border-right: 1px solid var(--color-border);
+  color: var(--color-text-secondary);
+  font-weight: var(--weight-medium);
+  font-variant-numeric: tabular-nums;
+}
+.q-control__input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  padding: 0 var(--control-padding-x);
+  border: 0;
+  border-radius: var(--radius-control);
+  background: none;
+  font-size: var(--text-md);
+  font-weight: var(--weight-medium);
+  font-variant-numeric: tabular-nums;
+  appearance: none;
+}
+.q-control__input:focus-visible {
+  outline: none;
+}
+.q-control__input:disabled {
+  color: var(--color-text-secondary);
+  -webkit-text-fill-color: var(--color-text-secondary);
+  opacity: 1;
+}
+.q-control:has(.q-control__input:disabled) {
+  border-color: var(--color-border);
+  background: var(--color-canvas);
+}
+.q-control__input--code {
+  font-size: var(--text-xl);
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.36em;
+}
+
+.q-field--error .q-control {
+  border-color: var(--color-danger);
+  box-shadow: 0 0 0 1px var(--color-danger);
+}
+.q-field__error {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  color: var(--color-danger);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-snug);
+}
+.q-field__error svg {
+  margin-top: 1px;
+}
+.q-field__hint {
+  color: var(--color-text-secondary);
+  font-size: var(--text-sm);
+  line-height: var(--leading-snug);
+}
+
+/* ---------------------------------------------------------------- Summary row: an answer already given */
+
+.q-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-2) 0;
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+}
+.q-summary__label {
+  display: block;
+  color: var(--color-text-secondary);
+  font-size: var(--text-xs);
+  line-height: var(--leading-snug);
+}
+.q-summary__value {
+  display: block;
+  font-weight: var(--weight-semibold);
+  font-variant-numeric: tabular-nums;
+}
+.q-summary__state {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: var(--control-height-compact);
+  color: var(--color-positive);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  white-space: nowrap;
+}
+
+/* ---------------------------------------------------------------- Note: something simulated or not connected */
+
+.q-note {
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-control);
+  background: var(--color-brand-quiet);
+  color: var(--color-text);
+  font-size: var(--text-sm);
+  line-height: var(--leading-snug);
+}
+.q-note strong {
+  font-weight: var(--weight-bold);
+}
+.q-note__code {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}

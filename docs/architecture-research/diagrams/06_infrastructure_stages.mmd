@@ -1,0 +1,26 @@
+%% MYOON infrastructure by growth stage (PROPOSED). Supabase prices verified 19 Nov 2026 (USD).
+flowchart LR
+  subgraph L["1. Initial launch (approx $35-145/month Supabase)"]
+    L1["Pro org: prod Micro/Small, staging Micro"]
+    L2["dev: existing Free project"]
+    L3["Edge Functions + pg_cron + pgmq"]
+    L4["Static host for Seller Portal / Admin"]
+    L5["Daily backups 7d + nightly dump + bucket copy<br/>PITR 7d before real money"]
+  end
+  subgraph G["2. Growing (approx $300-900/month, INFERRED)"]
+    G1["Medium to Large compute"]
+    G2["Read replica for reporting/admin"]
+    G3["Supavisor transaction pooling for workers"]
+    G4["Monthly partitions: audit, outbox archive, ledger, rider pings"]
+    G5["PITR 14d, Team plan if SOC2/SSO needed"]
+    G6["Container worker if Edge CPU limits hit"]
+  end
+  subgraph X["3. Large scale ($1.5k-5k+/month, INFERRED)"]
+    X1["Dedicated compute + several replicas"]
+    X2["Extract: dispatch & rider location service"]
+    X3["Extract: search engine fed by outbox"]
+    X4["Extract: notification service"]
+    X5["CDC to analytics warehouse"]
+  end
+  L -->|"CPU over 70%, p95 checkout over 300 ms,<br/>Realtime near 500 conn"| G
+  G -->|"write-heavy geodata, search relevance,<br/>multi-city ops load"| X

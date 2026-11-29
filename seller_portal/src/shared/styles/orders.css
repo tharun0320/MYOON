@@ -1,0 +1,1033 @@
+/* Orders queue & detail (aligned with Store Overview design tokens and typography). */
+
+/* ---------- Full-width shell container for Orders routes ---------- */
+.shell__main:has(> .ord),
+.shell__main:has(> .ord-detail-page) {
+  max-width: none;
+  padding: 6px 28px 28px;
+}
+
+.ord,
+.ord-detail-page {
+  display: grid;
+  gap: 16px;
+  font-family: 'Inter', var(--font-ui);
+}
+
+.ord-detail-page {
+  gap: 0;
+}
+
+/* ---------- Surfaces ---------- */
+.ord-card {
+  background: var(--c-surface-raised);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-panel);
+  min-width: 0;
+}
+
+.ord-detail-page .panel {
+  background: var(--c-surface-raised);
+  border-color: var(--c-border);
+  box-shadow: none;
+}
+
+.ord-empty-card {
+  padding: 20px;
+}
+
+.ord-muted {
+  color: var(--c-muted-strong);
+}
+
+.ord-sub {
+  display: block;
+  color: var(--c-muted-strong);
+  font-size: 0.8125rem;
+  line-height: 1.35;
+}
+
+.ord-alert {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 5px;
+  color: var(--c-danger);
+  font-weight: 600;
+}
+
+.ord-alert svg {
+  flex: none;
+  margin-top: 2px;
+}
+
+/* ---------- Summary figures: the shared .kpi-strip pattern (components.css) ---------- */
+
+/* ---------- Status: dot + plain text (consistent with Store Overview) ---------- */
+.ord-status-stack {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+}
+
+.ord-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--c-text);
+  font-size: 0.875rem;
+  font-weight: 550;
+  white-space: nowrap;
+}
+
+.ord-dot {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+.ord-dot--purple { background: var(--c-primary); }
+.ord-dot--teal { background: var(--c-secondary-strong); }
+.ord-dot--turquoise { background: var(--c-secondary); }
+.ord-dot--grey { background: var(--c-muted); }
+.ord-dot--red { background: var(--c-danger); }
+
+.ord-status--teal { color: var(--c-secondary-strong); }
+.ord-status--out { color: var(--c-danger); }
+
+.ord-flag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--c-danger);
+  font-size: 0.78125rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.ord-flag svg {
+  flex: none;
+}
+
+/* ---------- Main unified Orders panel ---------- */
+.ord-panel {
+  overflow: hidden;
+}
+
+/* ---------- Horizontal underline status tabs ---------- */
+.ord-tabs {
+  display: flex;
+  align-items: stretch;
+  gap: 2px;
+  padding: 4px 16px 0;
+  border-bottom: 1px solid #eaeef6;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.ord-tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  flex: 0 0 auto;
+  min-height: 46px;
+  padding: 0 12px;
+  border: 0;
+  background: transparent;
+  color: var(--c-muted-strong);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 550;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 120ms ease;
+}
+
+.ord-tab:hover {
+  color: var(--c-primary);
+}
+
+.ord-tab:focus-visible {
+  outline: 2px solid var(--c-secondary);
+  outline-offset: -3px;
+  border-radius: 6px;
+}
+
+.ord-tab--active {
+  color: var(--c-secondary-strong);
+  font-weight: 650;
+  box-shadow: inset 0 -2px 0 var(--c-secondary);
+}
+
+.ord-tab--active:hover {
+  color: var(--c-secondary-strong);
+}
+
+.ord-tab__count {
+  min-width: 22px;
+  padding: 1px 7px;
+  border-radius: var(--r-pill);
+  background: #eef1f8;
+  color: var(--c-muted-strong);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.ord-tab--active .ord-tab__count {
+  background: var(--c-secondary-soft);
+  color: var(--c-secondary-strong);
+}
+
+/* ---------- Search & filter toolbar ---------- */
+.ord-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 20px;
+}
+
+.ord-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1 1 300px;
+  max-width: 440px;
+  min-width: 0;
+}
+
+.ord-search__box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 38px;
+  border: 1px solid var(--c-border);
+  border-radius: 8px;
+  background: var(--c-surface);
+  transition: border-color 120ms ease, background-color 120ms ease;
+}
+
+/* One focus edge on the box; the input inside draws none (base.css + rule below). :has, not
+   :focus-within, so the clear button keeps only its own ring. */
+.ord-search__box:has(.ord-search__input:focus-visible) {
+  outline: var(--focus-edge);
+  outline-offset: -2px;
+  background: var(--c-surface-raised);
+}
+
+.ord-search__icon {
+  display: inline-flex;
+  padding-left: 11px;
+  color: var(--c-muted-strong);
+  pointer-events: none;
+}
+
+.ord-search__input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 100%;
+  padding: 0 10px 0 8px;
+  border: 0;
+  background: transparent;
+  color: var(--c-text);
+  font: inherit;
+  font-size: 0.875rem;
+}
+
+.ord-search__input:focus {
+  outline: none;
+}
+
+.ord-search__clear {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  margin-right: 4px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--c-muted-strong);
+  cursor: pointer;
+}
+
+.ord-search__clear:hover {
+  background: var(--c-border);
+  color: var(--c-text);
+}
+
+.ord-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.ord-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--c-muted-strong);
+  font-size: 0.84375rem;
+  font-weight: 550;
+}
+
+.ord-select {
+  height: 38px;
+  padding: 0 10px;
+  border: 1px solid var(--c-border);
+  border-radius: 8px;
+  background: var(--c-surface-raised);
+  color: var(--c-text);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.ord-refresh-btn {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--c-border);
+  border-radius: 8px;
+  background: var(--c-surface-raised);
+  color: var(--c-muted-strong);
+  cursor: pointer;
+}
+
+.ord-refresh-btn:hover:not(:disabled) {
+  border-color: var(--c-accent);
+  background: var(--c-primary-soft);
+  color: var(--c-primary);
+}
+
+.ord-refresh-btn:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+
+.ord-search-error {
+  margin: -4px 20px 10px;
+  color: var(--c-danger);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+/* ---------- Active filter chips ---------- */
+.ord-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 0 20px 12px;
+}
+
+.ord-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 28px;
+  padding: 2px 10px;
+  border: 1px solid #cce9e9;
+  border-radius: var(--r-pill);
+  background: var(--c-secondary-soft);
+  color: var(--c-secondary-strong);
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ord-chip:hover {
+  border-color: var(--c-secondary);
+}
+
+.ord-chip--reset {
+  border-color: transparent;
+  background: transparent;
+  color: var(--c-primary);
+  padding-inline: 6px;
+}
+
+.ord-chip--reset:hover {
+  text-decoration: underline;
+}
+
+.ord-state {
+  padding: 8px 20px 20px;
+}
+
+/* ---------- Thumbnails in Orders list & detail ---------- */
+.ord .thumb--sm,
+.ord .thumb--loading,
+.ord-detail-page .thumb--sm,
+.ord-detail-page .thumb--loading {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 0.9375rem;
+}
+
+.ord .thumb--preview,
+.ord-detail-page .thumb--preview {
+  background: #f4f5fa;
+}
+
+.ord .thumb--loading,
+.ord-detail-page .thumb--loading {
+  display: inline-block;
+  flex: none;
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+}
+
+/* ---------- Desktop table (7 columns matching brief) ---------- */
+.ord-table-wrap {
+  padding: 0 20px 4px;
+  overflow-x: auto;
+}
+
+.ord-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.875rem;
+}
+
+/* Header is a quiet labelled rule, not a filled bar. */
+.ord-table th {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--c-border);
+  color: var(--c-muted-strong);
+  font-size: 0.8125rem;
+  font-weight: 550;
+  text-align: left;
+  white-space: nowrap;
+}
+.ord-table th.ord-num { text-align: right; }
+
+.ord-table td {
+  padding: 11px 12px;
+  border-bottom: 1px solid var(--c-hairline);
+  vertical-align: middle;
+}
+
+.ord-table tbody tr {
+  transition: background-color 100ms ease;
+}
+
+.ord-table tbody tr:hover {
+  background: var(--c-row-hover);
+}
+
+.ord-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.ord-cell-order,
+.ord-cell-placed {
+  display: grid;
+  gap: 2px;
+  white-space: nowrap;
+}
+
+.ord-ref {
+  color: var(--c-primary);
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.ord-ref:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.ord-prod {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+
+.ord-prod__text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.ord-prod__name {
+  color: var(--c-text);
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: normal;
+}
+
+.ord-num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.ord-total {
+  color: var(--c-text);
+  font-weight: 650;
+}
+
+.ord-payment {
+  display: grid;
+  gap: 2px;
+}
+
+.ord-payment__method {
+  color: var(--c-text);
+  white-space: nowrap;
+}
+
+.ord-payment__status {
+  font-size: 0.8125rem;
+  font-weight: 550;
+  white-space: nowrap;
+}
+
+.ord-payment__status--teal { color: var(--c-secondary-strong); }
+.ord-payment__status--warn { color: var(--c-warn); }
+.ord-payment__status--muted { color: var(--c-muted-strong); }
+
+.ord-col-act {
+  width: 1%;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.ord-table th.ord-col-act {
+  text-align: right;
+}
+
+.ord-actions {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.ord-table .btn--sm {
+  min-height: 34px;
+  padding: 0 11px;
+  font-size: 0.8125rem;
+}
+
+/* "Mark ready" is a filled action like "Confirm", in the same primary colour: one filled style per table. */
+.ord-btn-teal.btn--secondary {
+  background: var(--c-primary);
+  border-color: var(--c-primary);
+  color: #ffffff;
+}
+
+.ord-btn-teal.btn--secondary:hover:not(:disabled) {
+  background: var(--c-primary-strong);
+  border-color: var(--c-primary-strong);
+}
+
+.ord-view-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 34px;
+  padding: 0 12px;
+  border: 1px solid var(--c-border);
+  border-radius: 8px;
+  background: var(--c-surface-raised);
+  color: var(--c-primary);
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ord-view-btn:hover {
+  border-color: var(--c-accent);
+  background: var(--c-primary-soft);
+}
+
+.ord-icon-btn {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--c-muted-strong);
+  cursor: pointer;
+}
+
+.ord-icon-btn:hover {
+  border-color: var(--c-border);
+  background: var(--c-surface);
+  color: var(--c-primary);
+}
+
+/* ---------- Footer & pagination ---------- */
+.ord-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 20px 16px;
+  border-top: 1px solid #eaeef6;
+  font-size: 0.875rem;
+}
+
+.ord-footer p {
+  margin: 0;
+}
+
+/* ---------- Tablet & mobile cards (< 1024px) ---------- */
+.ord-cards {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0 16px 16px;
+  list-style: none;
+}
+
+@media (min-width: 640px) {
+  .ord-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.ord-mobile-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 1px solid var(--c-border);
+  border-radius: 10px;
+  background: var(--c-surface-raised);
+}
+
+.ord-mobile-card__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.ord-mobile-card__ref-group {
+  display: grid;
+  gap: 2px;
+}
+
+.ord-mobile-card__product {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-top: 1px solid #eaeef6;
+  border-bottom: 1px solid #eaeef6;
+}
+
+.ord-mobile-card__total {
+  flex: none;
+  color: var(--c-text);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.ord-mobile-card__facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+  font-size: 0.84375rem;
+}
+
+.ord-mobile-card__facts dt,
+.order-facts dt,
+.order-totals dt {
+  color: var(--c-muted-strong);
+  font-size: 0.78125rem;
+}
+
+.ord-mobile-card__facts dd,
+.order-facts dd,
+.order-totals dd {
+  margin: 2px 0 0;
+}
+
+.ord-mobile-card__foot {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: auto;
+}
+
+.ord-mobile-card__foot .ord-actions {
+  width: 100%;
+  justify-content: flex-end;
+}
+
+.ord-mobile-card__foot .btn--sm,
+.ord-mobile-card__foot .ord-view-btn,
+.ord-mobile-card__foot .ord-icon-btn {
+  min-height: var(--tap);
+}
+
+.ord-mobile-card__foot .ord-icon-btn {
+  width: var(--tap);
+  border-color: var(--c-border);
+}
+
+/* ---------- Detail ---------- */
+.order-head {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+}
+
+.order-detail {
+  display: grid;
+  gap: var(--s-4);
+  align-items: start;
+}
+
+.order-detail__main,
+.order-detail__side {
+  display: grid;
+  gap: var(--s-4);
+  min-width: 0;
+}
+
+@media (min-width: 1024px) {
+  .order-detail {
+    grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr);
+  }
+}
+
+.order-next p {
+  margin: 0;
+}
+
+.order-next__hold {
+  margin-top: var(--s-2) !important;
+  color: var(--c-warn);
+  font-weight: 600;
+}
+
+.order-next__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  margin-top: var(--s-4);
+}
+
+.order-facts {
+  display: grid;
+  gap: var(--s-3);
+  margin: 0 0 var(--s-2);
+}
+
+.order-item-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.order-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.order-totals {
+  display: grid;
+  gap: var(--s-2);
+  margin: var(--s-4) 0 0;
+  padding-top: var(--s-3);
+  border-top: 1px solid var(--c-border);
+}
+
+.order-totals > div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s-3);
+}
+
+.order-totals__total dt,
+.order-totals__total dd {
+  color: var(--c-text);
+  font-size: var(--fs-body);
+  font-weight: 700;
+}
+
+.order-totals__tax {
+  margin: var(--s-2) 0 0;
+  font-size: var(--fs-xs);
+}
+
+/* ---------- History ---------- */
+.order-timeline {
+  margin: 0;
+  padding: 0 0 0 var(--s-4);
+  list-style: none;
+  border-left: 2px solid var(--c-accent);
+}
+
+.order-timeline__item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 0 0 var(--s-4) var(--s-2);
+}
+
+.order-timeline__item::before {
+  content: '';
+  position: absolute;
+  left: calc(-1 * var(--s-4) - 7px);
+  top: 4px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--c-primary);
+  border: 2px solid var(--c-surface-raised);
+}
+
+.order-timeline__title {
+  font-weight: 700;
+}
+
+.order-timeline__meta {
+  color: var(--c-muted-strong);
+  font-size: var(--fs-xs);
+}
+
+.order-timeline__notes {
+  font-size: var(--fs-sm);
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Responsive layout adjustments ---------- */
+@media (min-width: 1024px) and (max-width: 1439px) {
+  .ord-table-wrap {
+    padding: 0 12px 4px;
+  }
+
+  .ord-table th,
+  .ord-table td {
+    padding: 9px 8px;
+  }
+
+  /* Phase 12: V1 scrolled sideways inside the panel at 1280px (+27px); this keeps all seven columns in view. */
+  .ord-prod {
+    max-width: 180px;
+  }
+
+  .ord-tab {
+    padding: 0 9px;
+  }
+}
+
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .ord-table-wrap {
+    padding: 0 12px 4px;
+  }
+
+  .ord-table {
+    font-size: 0.8125rem;
+  }
+
+  .ord-table th,
+  .ord-table td {
+    padding: 8px 5px;
+  }
+
+  .ord-table .ord-ref {
+    font-size: 0.8125rem;
+  }
+
+  .ord .thumb--sm,
+  .ord .thumb--loading {
+    width: 36px;
+    height: 36px;
+  }
+
+  .ord-prod {
+    gap: 8px;
+    max-width: 168px;
+  }
+
+  .ord-cell-placed,
+  .ord-payment__method,
+  .ord-payment__status,
+  .ord-status,
+  .ord-flag {
+    white-space: normal;
+  }
+
+  .ord-cell-placed .ord-sub,
+  .ord-icon-btn {
+    display: none;
+  }
+
+  .ord-table .btn--sm,
+  .ord-table .ord-view-btn {
+    min-height: 32px;
+    padding: 0 9px;
+    font-size: 0.78125rem;
+  }
+}
+
+@media (max-width: 1023px) {
+  .ord-filters {
+    gap: 8px;
+  }
+
+  .ord-filter {
+    gap: 5px;
+    font-size: 0.8125rem;
+  }
+
+  .ord-select {
+    padding: 0 8px;
+    font-size: 0.8125rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .ord-toolbar {
+    padding: 12px 16px;
+  }
+
+  .ord-search {
+    flex: 1 1 100%;
+    max-width: none;
+  }
+
+  .ord-search__box,
+  .ord-select,
+  .ord-refresh-btn {
+    min-height: var(--tap);
+    height: var(--tap);
+  }
+
+  .ord-refresh-btn {
+    width: var(--tap);
+  }
+
+  .ord-filters {
+    width: 100%;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px;
+  }
+
+  .ord-filter {
+    justify-content: space-between;
+  }
+
+  .ord-filter:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .ord-filter .ord-select {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .ord-chips {
+    padding: 0 16px 12px;
+  }
+
+  .ord-cards {
+    padding: 0 12px 14px;
+  }
+
+  .ord-mobile-card__product .ord-prod__name {
+    max-width: 160px;
+  }
+
+  .ord-footer {
+    padding: 12px 16px 14px;
+  }
+}
+
+/* ---------- Phase 12: order detail ---------- */
+.ord-detail-page .panel__title {
+  font-size: 1rem;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+/* When the items panel is too narrow for the full table (e.g. a 1280px laptop with the payment
+   column beside it), each item becomes two compact lines: the item, then HSN · Qty · Unit price ·
+   Line total side by side, each still labelled. Narrower than 400px keeps the stacked list. */
+@container dtable (min-width: 400px) and (max-width: 639px) {
+  .order-detail .dtable tr {
+    display: grid;
+    grid-template-columns: 0.8fr 0.6fr 1fr 1fr;
+    gap: 8px 12px;
+    padding: 12px 0;
+  }
+
+  .order-detail .dtable td.is-primary {
+    grid-column: 1 / -1;
+  }
+
+  .order-detail .dtable td:not(.is-primary) {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 1px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .order-detail .dtable td:not(.is-primary)::before {
+    font-size: 0.75rem;
+  }
+
+  .order-detail .dtable td.is-numeric {
+    align-items: flex-end;
+  }
+}
+
+/* Payment facts read as label / value rows, like the totals beside them, instead of stacked pairs. */
+.order-detail__side .order-facts {
+  gap: 0;
+}
+
+.order-detail__side .order-facts > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--c-hairline);
+}
+
+.order-detail__side .order-facts > div:last-child {
+  border-bottom: 0;
+}
+
+.order-detail__side .order-facts dt {
+  font-size: 0.8125rem;
+}
+
+.order-detail__side .order-facts dd {
+  margin: 0;
+  text-align: right;
+}

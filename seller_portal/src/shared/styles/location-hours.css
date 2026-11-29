@@ -1,0 +1,234 @@
+/*
+ * /onboarding/location — Screen 4 of seller onboarding (Location and business hours).
+ * The frame, card, inputs, sections and footer come from business-tax.css; the select arrow,
+ * outlined button and Back come from store-profile.css. This file adds only: the three-column
+ * address row, the store-location note, the day switch, and the weekly hours rows.
+ * Same palette and contrast rules as business-tax.css.
+ */
+
+/* ---------- City / State / Country ---------- */
+.lh-grid3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px clamp(20px, 2.6vw, 40px);
+}
+
+/* ---------- Store location: one compact note (no map provider is connected) ---------- */
+.lh-location-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0;
+  padding: 12px 16px;
+  border: 1px solid var(--c-border);
+  border-radius: 10px;
+  background: var(--c-surface-raised);
+  color: var(--c-text);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+.lh-location-note svg {
+  flex: none;
+  margin-top: 1px;
+  color: var(--c-secondary);
+}
+
+/* ---------- Switch (a checkbox with role="switch") ---------- */
+.lh-switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  cursor: pointer;
+}
+/* The real checkbox sits on top of the drawn track, so it receives every click and tap. */
+.lh-switch input {
+  position: absolute;
+  z-index: 1;
+  width: 44px;
+  height: 26px;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.lh-switch__track {
+  position: relative;
+  flex: none;
+  width: 44px;
+  height: 26px;
+  border-radius: var(--r-pill);
+  background: var(--c-muted);
+  transition: background-color 120ms;
+}
+.lh-switch__track::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgba(70, 42, 32, 0.25);
+  transition: transform 120ms;
+}
+.lh-switch input:checked + .lh-switch__track {
+  background: var(--c-primary);
+}
+.lh-switch input:checked + .lh-switch__track::after {
+  transform: translateX(18px);
+}
+.lh-switch input:focus-visible + .lh-switch__track {
+  outline: 2px solid var(--c-primary);
+  outline-offset: 2px;
+}
+.lh-switch input:disabled + .lh-switch__track {
+  opacity: 0.6;
+}
+.lh-switch__text {
+  min-width: 56px;
+  color: var(--c-text);
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+@media (prefers-reduced-motion: reduce) {
+  .lh-switch__track,
+  .lh-switch__track::after {
+    transition: none;
+  }
+}
+
+/* ---------- Weekly hours: one bordered list of aligned rows ---------- */
+.lh-hours {
+  overflow: hidden;
+  border: 1px solid var(--c-border);
+  border-radius: 12px;
+  background: var(--c-surface-raised);
+}
+.lh-hours__head,
+.lh-day {
+  display: grid;
+  grid-template-columns: 150px 150px minmax(0, 1fr);
+  align-items: center;
+  column-gap: 24px;
+  padding: 0 20px;
+}
+.lh-hours__head {
+  min-height: 44px;
+  border-bottom: 1px solid var(--c-border);
+  background: var(--c-surface);
+  color: var(--c-muted-strong);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.lh-hours__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.lh-day {
+  min-height: 64px;
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+.lh-day + .lh-day {
+  border-top: 1px solid var(--c-border);
+}
+.lh-day__name {
+  color: var(--c-text);
+  font-weight: 600;
+}
+.lh-day__times {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+.bt .lh-time {
+  width: 150px;
+  height: 44px;
+  padding: 0 12px;
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+}
+.lh-day__cap {
+  display: none;
+}
+.lh-day__to {
+  color: var(--c-muted-strong);
+  font-size: 0.9375rem;
+}
+.lh-day__note {
+  color: var(--c-muted-strong);
+  font-size: 0.875rem;
+}
+.lh-day__closed {
+  color: var(--c-muted-strong);
+  font-size: 0.9375rem;
+}
+.lh-day__error {
+  grid-column: 1 / -1;
+  padding-top: 6px;
+}
+.lh-hours__error {
+  margin-top: -12px;
+}
+
+/* ---------- Laptops: city, state and country take two columns ---------- */
+@media (max-width: 1279px) {
+  .lh-grid3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ---------- Tablet: rows keep their columns, the head row goes ---------- */
+@media (max-width: 1023px) {
+  .lh-hours__head,
+  .lh-day {
+    grid-template-columns: 120px 130px minmax(0, 1fr);
+    column-gap: 16px;
+  }
+}
+
+/* ---------- Phones: day and switch on one line, times below; no sideways scrolling ---------- */
+@media (max-width: 639px) {
+  .lh-grid3 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .lh-hours__head {
+    display: none;
+  }
+  .lh-day {
+    grid-template-columns: minmax(0, 1fr) auto;
+    row-gap: 10px;
+    padding: 12px 14px;
+  }
+  .lh-day__times,
+  .lh-day__closed {
+    grid-column: 1 / -1;
+  }
+  /* Opening and closing times stack, each with a caption, so the full time always fits. */
+  .lh-day__times {
+    display: grid;
+    grid-template-columns: 64px minmax(0, 1fr);
+    gap: 8px 12px;
+  }
+  .lh-day__cap {
+    display: block;
+    color: var(--c-muted-strong);
+    font-size: 0.9375rem;
+  }
+  .lh-day__to {
+    display: none;
+  }
+  .bt .lh-time {
+    width: 100%;
+  }
+  .lh-day__note {
+    grid-column: 1 / -1;
+  }
+  .lh-day__closed:empty {
+    display: none;
+  }
+}

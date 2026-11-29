@@ -1,0 +1,678 @@
+/*
+ * /register — Screen 1 of seller onboarding.
+ * Desktop: header across the top, the "Start selling" introduction on the left and the
+ * registration card on the right, centred in the viewport on a plain Icy Glaze page.
+ * Below 1024px the two stack into one column; on phones the introduction shrinks to its
+ * headline so the form stays near the top.
+ * Everything is scoped to `.reg` (and `.reg-dev` for the fixture-only panel).
+ *
+ * Colours are the portal's brand tokens (tokens.css). Accessibility choices:
+ * - Small secondary text uses --c-muted-strong: Slate Gray (#788397) is 3.7:1 on Pearl White,
+ *   below the 4.5:1 that 12–15px text needs.
+ * - Input outlines use Slate Gray, not Silver: an input edge needs 3:1 against its surround,
+ *   and Silver (#DDE3EF) on white is 1.3:1. Silver is kept for card edges and separators.
+ * - "Step 1 of 7" uses --c-primary (#433B88), which reaches >9:1 contrast on white.
+ */
+
+.reg {
+  --reg-font: 'Inter', var(--font-ui);
+  --reg-control: 48px;
+  --reg-radius: 10px;
+  /* Page content spans 92% of the window, up to 1760px on ultrawide screens. */
+  --reg-width: min(92vw, 1760px);
+  --reg-card: clamp(480px, 28vw, 520px);
+  --reg-pad-y: clamp(24px, 4vh, 48px);
+  --reg-header: 68px;
+
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--c-bg);
+  color: var(--c-text);
+  font-family: var(--reg-font);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+.reg :focus-visible {
+  outline: 2px solid var(--c-primary);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+/* ---------- Header ---------- */
+.reg-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-4);
+  width: var(--reg-width);
+  min-height: var(--reg-header);
+  margin: 0 auto;
+  padding: clamp(20px, 3.5vh, 36px) 0 0;
+}
+.reg .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--c-text);
+}
+.reg .brand svg {
+  width: 36px;
+  height: 36px;
+}
+.reg .brand__word {
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+.reg .brand__suffix {
+  padding: 2px 0 2px 12px;
+  border: 0;
+  border-left: 1.5px solid currentColor;
+  border-radius: 0;
+  color: var(--c-text);
+  font-family: inherit;
+  font-size: 1.5rem;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+.reg-header__signin {
+  margin: 0;
+  color: var(--c-muted-strong);
+  font-size: 0.875rem;
+  text-align: right;
+}
+
+/* ---------- Main: 55 / 45 columns, centred in the viewport ---------- */
+.reg__main {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 55fr) minmax(0, 45fr);
+  align-items: center;
+  column-gap: clamp(40px, 4vw, 96px);
+  width: var(--reg-width);
+  margin: 0 auto;
+  /* The extra bottom padding matches the header (plus a little), so the pair sits at the
+     optical middle of the screen, just above true centre. */
+  padding: var(--reg-pad-y) 0 calc(var(--reg-pad-y) + var(--reg-header) + 3vh);
+}
+
+/* ---------- Introduction (left) ---------- */
+.reg-hero {
+  min-width: 0;
+}
+.reg-hero__title {
+  margin: 0;
+  color: var(--c-text);
+  /* 52px on a small laptop, about 61px at 1440, 72px from about 1850 up. */
+  font-size: clamp(3.25rem, 1.5rem + 2.6vw, 4.5rem);
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: -0.04em;
+}
+.reg-hero__brand {
+  color: var(--c-primary);
+}
+.reg-hero__lede {
+  max-width: 32em;
+  margin: clamp(20px, 1.8vw, 28px) 0 0;
+  color: var(--c-muted-strong);
+  font-size: clamp(1.0625rem, 0.9rem + 0.3vw, 1.25rem);
+  line-height: 1.6;
+}
+.reg-features {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(14px, 1.2vw, 20px);
+  /* The row spans the whole left column, so the columns meet with an even gap. */
+  max-width: none;
+  margin: clamp(36px, 3.2vw, 52px) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.reg-feature {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: clamp(14px, 1.1vw, 18px);
+  padding: clamp(20px, 1.6vw, 28px) clamp(18px, 1.5vw, 26px);
+  border: 1px solid var(--c-border);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.7);
+  color: var(--c-primary);
+}
+.reg-feature svg {
+  flex: none;
+  width: clamp(30px, 2vw, 36px);
+  height: clamp(30px, 2vw, 36px);
+}
+.reg-feature span {
+  color: var(--c-text);
+  font-size: clamp(0.9375rem, 0.8rem + 0.2vw, 1.0625rem);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+/* ---------- Registration card (right) ---------- */
+.reg__aside {
+  justify-self: center;
+  width: min(100%, var(--reg-card));
+  min-width: 0;
+}
+.reg__card {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(28px, 2vw, 34px) clamp(32px, 2.2vw, 40px) clamp(22px, 1.6vw, 28px);
+  border: 1px solid var(--c-border);
+  border-radius: 16px;
+  background: var(--c-surface-raised);
+  box-shadow:
+    0 1px 2px rgba(67, 59, 136, 0.05),
+    0 12px 32px -16px rgba(67, 59, 136, 0.18);
+}
+.reg__card-icon {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 14px;
+  border-radius: 14px;
+  background: var(--c-primary-soft);
+  color: var(--c-primary);
+}
+.reg__title {
+  margin: 0;
+  color: var(--c-text);
+  font-family: inherit;
+  font-size: 1.625rem;
+  font-weight: 650;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  text-align: center;
+  text-wrap: balance;
+}
+
+/* ---------- Step indicator: one compact line under the heading ---------- */
+.reg-progress {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  margin-top: 10px;
+}
+.reg-progress__label {
+  margin: 0;
+  color: var(--c-primary);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.005em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.reg-progress__bar {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 5px;
+  width: 156px;
+}
+.reg-progress__bar span {
+  height: 6px;
+  border-radius: var(--r-pill);
+  background: var(--c-accent);
+}
+.reg-progress__bar .is-current,
+.reg-progress__bar .is-complete {
+  background: var(--c-primary);
+}
+
+.reg__description {
+  margin: 12px 0 0;
+  color: var(--c-muted-strong);
+  font-size: 0.875rem;
+  text-align: center;
+  text-wrap: balance;
+}
+.reg__number {
+  color: var(--c-text);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.reg-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-2);
+  margin-top: var(--s-4);
+  padding: var(--s-3);
+  border: 1px solid var(--c-danger);
+  border-radius: var(--reg-radius);
+  background: var(--c-danger-soft);
+  color: var(--c-danger);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.45;
+}
+.reg-alert p {
+  margin: 0;
+}
+.reg-alert svg {
+  flex: none;
+  margin-top: 1px;
+}
+
+/* ---------- Form ---------- */
+.reg-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+  margin-top: 20px;
+}
+.reg-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  min-width: 0;
+}
+.reg-field__label {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+.reg-control {
+  display: flex;
+  align-items: stretch;
+  height: var(--reg-control);
+  border: 1px solid var(--c-muted);
+  border-radius: var(--reg-radius);
+  background: var(--c-surface-raised);
+  transition:
+    border-color 120ms,
+    box-shadow 120ms;
+}
+.reg-control:hover {
+  border-color: var(--c-muted-strong);
+}
+.reg-control:focus-within {
+  outline: var(--focus-edge);
+  outline-offset: -2px;
+  box-shadow: none;
+}
+.reg-control__prefix {
+  display: flex;
+  align-items: center;
+  padding: 0 18px;
+  border-right: 1px solid var(--c-border);
+  color: var(--c-text);
+  font-size: 1rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.reg-control__input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  padding: 0 16px;
+  border: 0;
+  border-radius: var(--reg-radius);
+  background: none;
+  color: var(--c-text);
+  font: inherit;
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+  appearance: none;
+}
+.reg-control__input::placeholder {
+  color: var(--c-muted);
+  opacity: 1;
+}
+.reg .reg-control__input:focus-visible {
+  outline: none;
+}
+.reg-control__input:disabled {
+  color: var(--c-muted-strong);
+  -webkit-text-fill-color: var(--c-muted-strong);
+  opacity: 1;
+}
+.has-error .reg-control {
+  border-color: var(--c-danger);
+  box-shadow: 0 0 0 1px var(--c-danger);
+}
+.has-error .reg-control:focus-within {
+  outline-color: var(--c-danger);
+  box-shadow: none;
+}
+.reg-field__error {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin: 0;
+  color: var(--c-danger);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+.reg-field__error svg {
+  flex: none;
+  margin-top: 1px;
+}
+.reg-field__hint {
+  margin: 0;
+  color: var(--c-muted-strong);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+/* ---------- OTP: one input, drawn as six boxes ---------- */
+.reg-otp {
+  position: relative;
+  height: var(--reg-control);
+}
+.reg-otp__input {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: transparent;
+  caret-color: transparent;
+  font-size: 1rem;
+  opacity: 0;
+  cursor: text;
+}
+.reg-otp__slots {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--s-2);
+  height: 100%;
+}
+.reg-otp__slot {
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--c-muted);
+  border-radius: var(--reg-radius);
+  background: var(--c-surface-raised);
+  color: var(--c-text);
+  font-size: 1.125rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.reg-otp__slot.is-active {
+  border-color: var(--c-primary);
+  box-shadow:
+    0 0 0 1px var(--c-primary),
+    0 0 0 4px rgba(183, 185, 230, 0.6);
+}
+.reg-otp.is-invalid .reg-otp__slot {
+  border-color: var(--c-danger);
+  box-shadow: 0 0 0 1px var(--c-danger);
+}
+.reg-otp:has(.reg-otp__input:disabled) .reg-otp__slot {
+  color: var(--c-muted-strong);
+}
+
+/* ---------- Actions ---------- */
+.reg-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  height: var(--reg-control);
+  padding: 0 var(--s-5);
+  border: 0;
+  border-radius: var(--reg-radius);
+  background: var(--c-primary);
+  color: #ffffff;
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 120ms;
+}
+.reg-btn:hover:not(:disabled) {
+  background: var(--c-primary-strong);
+}
+.reg-btn:disabled {
+  background: var(--c-primary-strong);
+  cursor: not-allowed;
+}
+.reg-spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: reg-spin 700ms linear infinite;
+}
+@keyframes reg-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.reg-link {
+  /* A 44px-tall hit area without changing the line it sits in. */
+  display: inline-block;
+  margin: -12px -4px;
+  padding: 12px 4px;
+  border: 0;
+  background: none;
+  color: var(--c-primary);
+  font: inherit;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: var(--c-accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+.reg-link:hover:not(:disabled) {
+  text-decoration-color: currentColor;
+}
+.reg-link:disabled {
+  color: var(--c-muted-strong);
+  cursor: not-allowed;
+}
+.reg-link--inline {
+  white-space: nowrap;
+}
+.reg-link--strong {
+  font-weight: 600;
+  text-decoration-color: currentColor;
+  text-decoration-thickness: 1.5px;
+}
+
+/* ---------- The line under the button: helper, resend or verified ---------- */
+.reg__note {
+  margin-top: 14px;
+  color: var(--c-muted-strong);
+  font-size: 0.875rem;
+  text-align: center;
+  text-wrap: balance;
+}
+.reg__note p {
+  margin: 0;
+}
+.reg__timer {
+  color: var(--c-text);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.reg__note .reg__verified {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-2);
+  color: var(--c-secondary-strong);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Fixture-only test codes: outside the seller-facing layout ---------- */
+.reg-dev {
+  position: fixed;
+  bottom: 16px;
+  left: 16px;
+  z-index: 20;
+  width: fit-content;
+  max-width: min(340px, calc(100vw - 32px));
+  color: var(--c-text);
+  font-family: var(--reg-font);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+.reg-dev details {
+  border: 1px dashed var(--c-secondary-strong);
+  border-radius: var(--reg-radius);
+  background: var(--c-surface-raised);
+  box-shadow: 0 4px 14px -8px rgba(70, 42, 32, 0.25);
+}
+.reg-dev summary {
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 12px;
+  color: var(--c-secondary-strong);
+  font-weight: 600;
+  cursor: pointer;
+}
+.reg-dev summary:focus-visible {
+  outline: 2px solid var(--c-primary);
+  outline-offset: 2px;
+}
+.reg-dev ul {
+  margin: 0;
+  padding: 0 14px 12px 30px;
+  color: var(--c-muted-strong);
+}
+.reg-dev li + li {
+  margin-top: 4px;
+}
+.reg-dev code {
+  padding: 0 4px;
+  border-radius: 4px;
+  background: var(--c-secondary-soft);
+  color: var(--c-text);
+  font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  font-size: 0.8125rem;
+}
+
+/* ---------- Narrower desktops ---------- */
+/* Below 1280px, 45% of the row is narrower than the card, so the card keeps a fixed column. */
+@media (max-width: 1279px) {
+  .reg {
+    --reg-card: 440px;
+  }
+  .reg__main {
+    grid-template-columns: minmax(0, 1fr) var(--reg-card);
+  }
+}
+
+/* ---------- Tablet: one column, introduction above the card ---------- */
+@media (max-width: 1023px) {
+  .reg {
+    --reg-width: min(576px, calc(100% - 48px));
+    --reg-card: 100%;
+  }
+  .reg-header {
+    padding-top: 28px;
+  }
+  .reg__main {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    row-gap: 40px;
+    padding-top: 40px;
+    padding-bottom: 48px;
+  }
+  .reg-hero__title {
+    font-size: 3rem;
+  }
+  .reg-features {
+    max-width: none;
+    margin-top: 32px;
+  }
+  /* In one column the panel follows the page instead of floating over the form. */
+  .reg-dev {
+    position: static;
+    width: auto;
+    max-width: var(--reg-width);
+    margin: 0 auto 24px;
+  }
+}
+
+/* ---------- Phones: compact header, headline only, then the form ---------- */
+@media (max-width: 639px) {
+  .reg {
+    --reg-width: calc(100% - 32px);
+  }
+  .reg-header {
+    min-height: 0;
+    padding-top: 16px;
+  }
+  .reg .brand {
+    gap: 8px;
+  }
+  .reg .brand svg {
+    width: 28px;
+    height: 28px;
+  }
+  .reg .brand__word,
+  .reg .brand__suffix {
+    font-size: 1.125rem;
+  }
+  .reg .brand__suffix {
+    padding-left: 8px;
+  }
+  .reg-header__lead {
+    display: none;
+  }
+  .reg-header__signin {
+    font-size: 0.9375rem;
+  }
+  .reg__main {
+    row-gap: 24px;
+    padding-top: 28px;
+    padding-bottom: 32px;
+  }
+  .reg-hero__title {
+    font-size: 2rem;
+    line-height: 1.12;
+  }
+  .reg-hero__lede,
+  .reg-features {
+    display: none;
+  }
+  .reg__card {
+    padding: 24px 20px 20px;
+    border-radius: 16px;
+  }
+  .reg__card-icon {
+    width: 48px;
+    height: 48px;
+    margin-bottom: 12px;
+    border-radius: 12px;
+  }
+  .reg__title {
+    font-size: 1.5rem;
+  }
+  .reg-progress__bar {
+    width: 136px;
+  }
+  .reg-control__prefix {
+    padding: 0 14px;
+  }
+  .reg-otp__slots {
+    gap: 6px;
+  }
+}

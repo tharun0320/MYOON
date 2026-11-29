@@ -1,0 +1,173 @@
+/*
+ * /onboarding/review — Screen 6 of seller onboarding (Agreement and review).
+ * Frame, card, sections, link, checkbox hint and footer come from business-tax.css; Back from
+ * store-profile.css; the quiet information line from bank-payouts.css. This file adds the
+ * summary list (thin dividers, label and value columns) and the confirmation checkbox.
+ */
+
+.rv-missing {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0;
+  color: var(--c-warn);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.5;
+}
+.rv-missing svg {
+  flex: none;
+  margin-top: 2px;
+}
+
+/* One list; groups are separated by thin rules, not cards. */
+.rv-groups {
+  display: flex;
+  flex-direction: column;
+}
+.rv-group {
+  padding: 20px 0 14px;
+  border-top: 1px solid var(--c-border);
+}
+.rv-group:first-child {
+  padding-top: 4px;
+  border-top: 0;
+}
+.rv-group__top {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+.rv-group__title {
+  margin: 0;
+  color: var(--c-text);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.rv-group__state {
+  color: var(--c-warn);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+.rv-group__edit {
+  margin-left: auto;
+  font-size: 0.9375rem;
+}
+
+.rv-rows {
+  margin: 0;
+}
+.rv-row {
+  display: grid;
+  grid-template-columns: minmax(150px, 220px) minmax(0, 1fr);
+  gap: 4px 24px;
+  padding: 7px 0;
+}
+.rv-row dt {
+  color: var(--c-muted-strong);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+.rv-row dd {
+  margin: 0;
+  color: var(--c-text);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.rv-row dd span {
+  display: block;
+}
+.rv-row__missing {
+  color: var(--c-muted-strong);
+  font-style: italic;
+}
+.rv-row dd.rv-row__missing {
+  color: var(--c-muted-strong);
+  font-weight: 400;
+}
+
+.rv-notice__title {
+  margin: 0 0 2px;
+  color: var(--c-text);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+.rv-notice p {
+  margin: 0;
+}
+.rv-text {
+  margin: -6px 0 0;
+  color: var(--c-muted-strong);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.rv-confirm {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.rv-confirm__label {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  min-height: 44px;
+  padding: 10px 0;
+  color: var(--c-text);
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.5;
+  cursor: pointer;
+}
+.rv-confirm__label input {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 2px 0 0;
+  accent-color: var(--c-primary);
+}
+.rv-confirm__label input:focus-visible {
+  outline: 2px solid var(--c-primary);
+  outline-offset: 3px;
+}
+/* Disabled until approved terms and submission exist; the reason is the visible note beside it. */
+.bt .rv-submit:disabled,
+.bt .rv-submit:disabled:hover {
+  background: var(--c-muted-strong);
+  border-color: var(--c-muted-strong);
+  cursor: not-allowed;
+}
+
+@media (max-width: 639px) {
+  .rv-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+    padding: 8px 0;
+  }
+  .rv-group__top {
+    flex-wrap: wrap;
+  }
+}
+
+/* Step 03B: the versioned seller agreement shown for acceptance before Submit. */
+.rv-agreement {
+  max-height: 14rem;
+  overflow: auto;
+  margin: 0;
+  padding: 14px 16px;
+  border: 1px solid var(--c-border);
+  border-radius: 12px;
+  color: var(--c-muted-strong);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  white-space: pre-wrap;
+}
+.rv-agreement:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}

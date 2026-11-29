@@ -1,0 +1,66 @@
+%% MYOON business-domain boundaries and allowed dependency direction (PROPOSED). Arrows point to the domain being depended on.
+flowchart BT
+  subgraph Foundation
+    AUD["22 Audit & compliance"]
+    PLAT["Platform: outbox, idempotency, jobs, flags"]
+    ID["1 Identity & auth"]
+    ACC["2 Authorization & permissions"]
+  end
+  subgraph Parties
+    CUST["3 Customer accounts"]
+    ONB["4 Seller onboarding"]
+    STORE["5 Store management"]
+  end
+  subgraph Commerce
+    CAT["6 Catalog"]
+    INV["7 Inventory"]
+    PRI["8 Pricing & promotions"]
+    CART["9 Cart"]
+    CHK["10 Checkout"]
+    ORD["11 Orders"]
+    DEL["16 Delivery & fulfilment"]
+    RET["17 Returns & refunds"]
+    REV["18 Reviews"]
+  end
+  subgraph Money
+    PAY["12 Payments"]
+    LED["13 Ledger"]
+    SET["14 Settlements"]
+    POUT["15 Payouts"]
+  end
+  subgraph Consumers["Event and read-model consumers"]
+    NOTI["19 Notifications"]
+    SUP["20 Support"]
+    ADM["21 Admin operations"]
+    REP["23 Reporting"]
+  end
+
+  ACC --> ID
+  CUST --> ID
+  ONB --> ACC
+  ONB -->|"approval creates store"| STORE
+  STORE --> ACC
+  CAT --> STORE
+  INV --> CAT
+  PRI --> CAT
+  CART --> INV
+  CART --> PRI
+  CHK --> CART
+  CHK --> CUST
+  ORD --> CHK
+  ORD --> INV
+  DEL -->|"orders.transition"| ORD
+  RET --> ORD
+  REV --> ORD
+  PAY --> CHK
+  LED --> PAY
+  LED --> ORD
+  SET --> LED
+  POUT --> SET
+  POUT --> ONB
+  NOTI -.->|events| PLAT
+  REP -.->|read| ORD
+  ADM -.->|admin RPCs| ONB
+  SUP -.->|read| ORD
+  ORD -.->|"outbox: refund.requested"| PAY
+  ORD -.->|"outbox: order.ready"| DEL

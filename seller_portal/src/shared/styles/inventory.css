@@ -1,0 +1,970 @@
+/* ===================================================================
+   Inventory & Pricing Management Styles (Phase 5 Commercial UI)
+   =================================================================== */
+
+/* ---------- Full-width shell container matching Overview, Orders & Products ---------- */
+.shell__main:has(> .inv) {
+  max-width: none;
+  padding: 6px 28px 28px;
+}
+
+.inv {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  font-family: 'Inter', var(--font-ui);
+  min-width: 0;
+}
+
+.inv-top-header {
+  align-items: flex-start;
+  padding-top: 2px;
+}
+
+.inv-heading {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+
+.inv-heading .prd-action-strip__summary {
+  margin-top: 4px;
+}
+
+.inv .thumb--sm {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 0.9375rem;
+}
+
+.inv .thumb--md {
+  width: 48px;
+  height: 48px;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+/* ---------- Stock dot + plain text status (no pill containers) ---------- */
+.inv-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--c-text);
+  font-size: 0.875rem;
+  font-weight: 550;
+  white-space: nowrap;
+}
+
+.inv-status--warn {
+  color: var(--c-warn);
+}
+
+.inv-status--danger {
+  color: var(--c-danger);
+}
+
+.inv-status--muted {
+  color: var(--c-muted-strong);
+}
+
+.inv-dot {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+.inv-dot--turquoise { background: var(--c-secondary); }
+.inv-dot--amber { background: #b46a00; }
+.inv-dot--red { background: var(--c-danger); }
+.inv-dot--grey { background: var(--c-muted); }
+
+/* ---------- Product review status dot + plain text (aligned with Products) ---------- */
+.inv-prod-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.inv-meta-sep {
+  color: var(--c-muted);
+  font-size: 0.78125rem;
+  line-height: 1.35;
+}
+
+.inv-review-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8125rem;
+  font-weight: 550;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+
+.inv-review-status--muted { color: var(--c-muted-strong); }
+.inv-review-status--teal { color: var(--c-secondary-strong); }
+.inv-review-status--warn { color: var(--c-warn); }
+.inv-review-status--danger { color: var(--c-danger); }
+
+.inv-review-dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.inv-review-dot--grey { background: var(--c-muted); }
+.inv-review-dot--teal { background: var(--c-secondary); }
+.inv-review-dot--amber { background: #b46a00; }
+.inv-review-dot--red { background: var(--c-danger); }
+
+/* ---------- KPI value semantic helpers ---------- */
+/* Warning and danger figures use .kpi-strip__value--warn|danger (components.css, Phase 13). */
+
+.stat-tile__value--muted {
+  color: var(--c-muted-strong);
+}
+
+/* ---------- Desktop Inventory table (> 1200px, full 14px typography) ---------- */
+.inv-table-wrap {
+  padding: 0 20px 4px;
+  overflow-x: auto;
+}
+
+.inv-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.875rem;
+}
+
+/* Phase 12B: header is a quiet labelled rule, as on Orders and Products. */
+.inv-table th {
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--c-border);
+  color: var(--c-muted-strong);
+  font-size: 0.8125rem;
+  font-weight: 550;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.inv-table th.inv-num,
+.inv-table th.inv-col-act { text-align: right; }
+
+.inv-table td {
+  padding: 11px 10px;
+  border-bottom: 1px solid var(--c-hairline);
+  vertical-align: middle;
+}
+
+.inv-table tbody tr {
+  transition: background-color 100ms ease;
+}
+
+.inv-table tbody tr:hover {
+  background: var(--c-row-hover);
+}
+
+.inv-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.inv-row--child td {
+  background: #fcfcfe;
+}
+
+.inv-row--child:hover td {
+  background: #f5f6fc;
+}
+
+.inv-num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.inv-variant-text {
+  color: var(--c-text);
+  font-weight: 500;
+}
+
+.inv-sku-cell code {
+  white-space: nowrap; /* a SKU such as BPS-RUSTL never breaks at its hyphen */
+  font-family: ui-monospace, 'Cascadia Mono', 'Segoe UI Mono', monospace;
+  font-size: 0.8125rem;
+  color: var(--c-muted-strong);
+}
+
+.inv-stock-count {
+  color: var(--c-text);
+  font-weight: 650;
+}
+
+.inv-group-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 2px;
+  padding: 2px 0;
+  border: 0;
+  background: transparent;
+  color: var(--c-secondary-strong);
+  font: inherit;
+  font-size: 0.78125rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.inv-group-toggle:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.inv-child-prod {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-left: 20px;
+}
+
+.inv-child-prod__branch {
+  width: 14px;
+  height: 14px;
+  border-left: 1.5px solid var(--c-border);
+  border-bottom: 1.5px solid var(--c-border);
+  border-bottom-left-radius: 4px;
+  flex: none;
+  margin-top: -4px;
+}
+
+.inv-collapsed-meta {
+  display: grid;
+  gap: 2px;
+}
+
+.inventory-price {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
+
+.inv-cards-context,
+.inventory-cards .inventory-price {
+  align-items: flex-start;
+}
+
+.inv-price-now {
+  color: var(--c-text);
+  font-weight: 650;
+}
+
+.inv-mrp-cell {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 1px;
+  color: var(--c-muted-strong);
+  font-size: 0.8125rem;
+}
+
+.inv-mrp-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 2px;
+  color: var(--c-muted-strong);
+  font-size: 0.78125rem;
+}
+
+.inv-flag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.78125rem;
+  font-weight: 600;
+}
+
+.inv-flag--warn {
+  color: var(--c-warn);
+}
+
+.inventory-price__pending {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 1px;
+}
+
+.inventory-cards .inventory-price__pending {
+  align-items: flex-start;
+}
+
+.inventory-price__pending-amount {
+  font-size: 0.75rem;
+  color: var(--c-warn);
+}
+
+.inv-avail-cell {
+  display: grid;
+  gap: 5px;
+  min-width: 150px;
+}
+
+.inv-col-act {
+  width: 1%;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.inv-actions-cell {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.inv-history-btn {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--c-border);
+  border-radius: 8px;
+  background: var(--c-surface-raised);
+  color: var(--c-muted-strong);
+  cursor: pointer;
+}
+
+.inv-history-btn:hover {
+  border-color: var(--c-accent);
+  background: var(--c-primary-soft);
+  color: var(--c-primary);
+}
+
+.inv-history-btn:focus-visible {
+  outline: 2px solid var(--c-secondary);
+  outline-offset: 2px;
+}
+
+/* ---------- Switch Component ---------- */
+.availability-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+}
+
+.switch-btn {
+  position: relative;
+  width: 38px;
+  height: 22px;
+  flex: none;
+  background: var(--c-muted);
+  border: none;
+  border-radius: 9999px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  padding: 2px;
+}
+
+.switch-btn:focus-visible {
+  outline: 2px solid var(--c-secondary);
+  outline-offset: 2px;
+}
+
+.switch-btn--active {
+  background: var(--c-secondary-strong);
+}
+
+.switch-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.switch-btn__handle {
+  display: block;
+  width: 18px;
+  height: 18px;
+  background: #ffffff;
+  border-radius: 9999px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  transition: transform 0.2s ease;
+}
+
+.switch-btn--active .switch-btn__handle {
+  transform: translateX(16px);
+}
+
+.availability-switch__label {
+  font-size: 0.78125rem;
+  font-weight: 550;
+  color: var(--c-muted-strong);
+}
+
+/* ---------- Compact desktop, tablet & mobile cards (<= 1200px) ---------- */
+.inventory-cards {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0 20px 16px;
+}
+
+@media (min-width: 640px) {
+  .inventory-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.inventory-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.inv-card-action-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-left: auto;
+}
+
+/* ---------- Modals (aligned to Inter & MYOON palette) ---------- */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.62);
+  backdrop-filter: blur(2px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: var(--s-4);
+}
+
+.modal {
+  background: var(--c-surface-raised);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-panel);
+  max-width: 580px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: var(--s-6);
+  box-shadow: 0 20px 25px -5px rgba(67, 59, 136, 0.16), 0 10px 10px -5px rgba(0, 0, 0, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+  font-family: 'Inter', var(--font-ui);
+}
+
+.modal__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--s-3);
+}
+
+.inv-modal-subject {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  min-width: 0;
+}
+
+.inv-modal-subject .thumb--sm {
+  width: 44px;
+  height: 44px;
+}
+
+.modal__title {
+  margin: 0;
+  font-family: 'Inter', var(--font-ui);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--c-text);
+}
+
+.modal__subtitle {
+  margin: 2px 0 0;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--c-text);
+}
+
+.modal__variant {
+  margin: 2px 0 0;
+  font-size: var(--fs-sm);
+  color: var(--c-muted-strong);
+}
+
+.modal__close {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex: none;
+  background: none;
+  border: none;
+  font-size: 1.125rem;
+  line-height: 1;
+  color: var(--c-muted-strong);
+  cursor: pointer;
+  border-radius: var(--r-control);
+}
+
+.modal__close:hover,
+.modal__close:focus-visible {
+  color: var(--c-text);
+  background: var(--c-bg);
+}
+
+.modal__status-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+  border-radius: 10px;
+  font-size: 0.875rem;
+}
+
+.modal__tabs {
+  display: flex;
+  gap: var(--s-2);
+  border-bottom: 2px solid var(--c-border);
+}
+
+.tab-btn {
+  background: none;
+  border: none;
+  padding: var(--s-2) var(--s-3);
+  font-family: inherit;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--c-muted-strong);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -2px;
+  border-radius: var(--r-control) var(--r-control) 0 0;
+}
+
+.tab-btn:hover {
+  color: var(--c-text);
+}
+
+.tab-btn--active {
+  color: var(--c-secondary-strong);
+  border-bottom-color: var(--c-secondary);
+}
+
+.modal__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+}
+
+.modal__fields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+
+.modal__note {
+  margin: 0;
+  padding: 10px 12px;
+  background: var(--c-surface);
+  border: 1px solid #eaeef6;
+  border-radius: 8px;
+  font-size: var(--fs-xs);
+  color: var(--c-muted-strong);
+  line-height: 1.45;
+}
+
+.modal__note p {
+  margin: 0;
+}
+
+.modal__actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--s-3);
+  margin-top: var(--s-1);
+}
+
+.modal__footer {
+  border-top: 1px solid var(--c-border);
+  padding-top: var(--s-3);
+}
+
+/* ---------- Live Stock Calculation & Delta Shortcuts ---------- */
+.inv-delta-quick {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.inv-delta-quick__label {
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: var(--c-muted-strong);
+  margin-right: 2px;
+}
+
+.inv-quick-chip {
+  min-width: 42px;
+  min-height: 30px;
+  padding: 0 10px;
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-pill);
+  background: var(--c-surface);
+  color: var(--c-text);
+  font: inherit;
+  font-size: var(--fs-xs);
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.inv-quick-chip:hover {
+  border-color: var(--c-secondary);
+  background: var(--c-secondary-soft);
+  color: var(--c-secondary-strong);
+}
+
+.inv-quick-chip.is-selected {
+  border-color: var(--c-secondary);
+  background: var(--c-secondary-strong);
+  color: #ffffff;
+}
+
+.inv-calc-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid var(--c-border);
+  border-radius: 10px;
+  background: var(--c-surface);
+}
+
+.inv-calc-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.inv-calc-cell__label {
+  font-size: 0.75rem;
+  font-weight: 550;
+  color: var(--c-muted-strong);
+}
+
+.inv-calc-cell__value {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--c-text);
+}
+
+.inv-calc-cell__value--current {
+  color: var(--c-text);
+}
+
+.inv-calc-cell__value--adjust {
+  color: var(--c-primary);
+}
+
+.inv-calc-cell__value--result {
+  color: var(--c-secondary-strong);
+}
+
+.inv-calc-cell__value--empty {
+  color: var(--c-muted-strong);
+}
+
+.inv-modal-scope-note {
+  margin: 0;
+  color: var(--c-muted-strong);
+  font-size: 0.8125rem;
+  line-height: 1.45;
+}
+
+/* ---------- Live Price Comparison Bar & Table ---------- */
+.inv-price-preview {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--c-border);
+  border-radius: 10px;
+  background: var(--c-surface);
+}
+
+.inv-price-preview__col {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.inv-price-preview__mrp {
+  font-weight: 500;
+  font-size: 0.8125rem;
+  color: var(--c-muted-strong);
+}
+
+.inv-discount-tag {
+  margin-left: 5px;
+  color: var(--c-secondary-strong);
+  font-weight: 700;
+}
+
+.price-confirm__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-sm);
+  margin-bottom: var(--s-3);
+}
+
+.price-confirm__table th {
+  text-align: left;
+  padding: var(--s-2);
+  border-bottom: 1px solid var(--c-border);
+  color: var(--c-muted-strong);
+  font-weight: 500;
+  width: 45%;
+}
+
+.price-confirm__table td {
+  padding: var(--s-2);
+  border-bottom: 1px solid var(--c-border);
+  color: var(--c-text);
+}
+
+.price-diff {
+  margin-left: var(--s-2);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+}
+
+.price-diff--inc {
+  color: var(--c-primary);
+}
+
+.price-diff--dec {
+  color: var(--c-warn);
+}
+
+.price-diff--discount {
+  color: var(--c-ok);
+}
+
+/* ---------- History / Ledger View ---------- */
+.inventory-history {
+  margin-top: var(--s-3);
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+  border-radius: 10px;
+  padding: var(--s-3);
+}
+
+.inventory-history__title {
+  margin: 0 0 var(--s-2);
+  font-size: var(--fs-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--c-muted-strong);
+}
+
+.inventory-history__list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+.inventory-history__item {
+  padding: var(--s-2) var(--s-3);
+  background: var(--c-surface-raised);
+  border-radius: var(--r-control);
+  border: 1px solid var(--c-border);
+  font-size: var(--fs-xs);
+}
+
+.inventory-history__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-2);
+  margin-bottom: 3px;
+}
+
+.inventory-history__delta {
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 4px;
+}
+
+.inventory-history__delta[data-sign='pos'] {
+  background: var(--c-ok-soft);
+  color: var(--c-ok);
+}
+
+.inventory-history__delta[data-sign='neg'] {
+  background: var(--c-danger-soft);
+  color: var(--c-danger);
+}
+
+.inventory-history__delta[data-sign='none'] {
+  background: var(--c-primary-soft);
+  color: var(--c-primary);
+}
+
+.inventory-history__transition {
+  font-weight: 600;
+  color: var(--c-text);
+}
+
+.inventory-history__time {
+  color: var(--c-muted-strong);
+}
+
+.inventory-history__reason {
+  margin: 2px 0 0;
+  color: var(--c-text);
+}
+
+.inventory-history__actor {
+  margin: 2px 0 0;
+  font-size: 11px;
+  color: var(--c-muted-strong);
+}
+
+.inventory-history__note {
+  margin: 0 0 var(--s-2);
+  font-size: var(--fs-xs);
+  color: var(--c-muted-strong);
+}
+
+/* ---------- Responsive layout adjustments ---------- */
+@media (min-width: 1024px) and (max-width: 1439px) {
+  .shell__main:has(> .inv) {
+    padding: 6px 20px 24px;
+  }
+}
+
+@media (min-width: 640px) and (max-width: 1279px) {
+  .inv-kpis:not(.kpi-strip) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 639px) {
+  .inv-kpis:not(.kpi-strip) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .inv-kpis:not(.kpi-strip) > :first-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 1201px) and (max-width: 1439px) {
+  .inv-table-wrap {
+    padding: 0 16px 4px;
+  }
+
+  .inv-table th,
+  .inv-table td {
+    padding: 10px 7px;
+  }
+
+  .inv-table .prd-prod {
+    min-width: 160px;
+    gap: 9px;
+  }
+
+  .inv-actions-cell {
+    gap: 5px;
+  }
+}
+
+@media (min-width: 1201px) and (max-width: 1360px) {
+  .inv-table th,
+  .inv-table td {
+    padding: 10px 6px;
+  }
+
+  .inv-table .prd-prod {
+    min-width: 150px;
+    gap: 8px;
+  }
+
+  .inv-actions-cell {
+    flex-wrap: nowrap;
+    gap: 4px;
+  }
+
+  .inv-actions-cell .btn--sm {
+    padding: 6px 9px;
+  }
+
+  .inv-history-btn {
+    width: 30px;
+    height: 30px;
+  }
+}
+
+@media (max-width: 1023px) {
+  .shell__main:has(> .inv) {
+    padding: 6px 20px 24px;
+  }
+
+  .inventory-cards {
+    padding: 0 16px 16px;
+  }
+}
+
+@media (max-width: 767px) {
+  .shell__main:has(> .inv) {
+    padding: 4px 16px calc(var(--mobile-nav-h) + env(safe-area-inset-bottom, 0px) + 28px);
+  }
+
+  .inv .prd-tabs {
+    flex-wrap: wrap;
+    overflow-x: visible;
+    gap: 2px 6px;
+    padding: 0 12px;
+  }
+
+  .inventory-cards {
+    padding: 0 12px 14px;
+  }
+
+  .inv-calc-grid,
+  .inv-price-preview {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .modal {
+    padding: var(--s-4);
+  }
+}

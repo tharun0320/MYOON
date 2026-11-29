@@ -1,0 +1,755 @@
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-2);
+  min-height: var(--tap);
+  padding: 0 var(--s-4);
+  border: 1px solid transparent;
+  border-radius: var(--r-control);
+  font-weight: 600;
+  font-size: var(--fs-body);
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+
+.btn:disabled,
+.btn[aria-disabled='true'] {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.btn--primary {
+  background: var(--c-primary);
+  color: var(--c-surface);
+}
+
+.btn--primary:hover:not(:disabled) {
+  background: var(--c-primary-strong);
+}
+
+.btn--secondary {
+  background: var(--c-surface-raised);
+  color: var(--c-primary);
+  border-color: var(--c-border);
+}
+
+.btn--secondary:hover:not(:disabled) {
+  border-color: var(--c-accent);
+  background: var(--c-primary-soft);
+}
+
+.btn--ghost {
+  background: transparent;
+  color: var(--c-primary);
+}
+
+.btn--ghost:hover:not(:disabled) {
+  background: var(--c-primary-soft);
+}
+
+.btn--danger {
+  background: var(--c-danger);
+  color: #fff;
+}
+
+.btn--sm {
+  min-height: 36px;
+  padding: 0 var(--s-3);
+  font-size: var(--fs-sm);
+}
+
+.btn--block {
+  width: 100%;
+}
+
+/* ---------- Panels (cards) ---------- */
+.panel {
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-panel);
+  box-shadow: var(--shadow-panel);
+  min-width: 0;
+}
+
+.panel__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s-3);
+  padding: var(--s-4) var(--s-5) 0;
+}
+
+.panel__title {
+  font-size: var(--fs-md);
+  font-weight: 620;
+}
+
+.panel__aside {
+  color: var(--c-muted-strong);
+  font-size: var(--fs-sm);
+}
+
+.panel__body {
+  padding: var(--s-4) var(--s-5) var(--s-5);
+}
+
+.panel__foot {
+  padding: var(--s-3) var(--s-5);
+  border-top: 1px solid var(--c-border);
+}
+
+/* ---------- Badges ---------- */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 10px;
+  border-radius: var(--r-pill);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  line-height: 1.6;
+  white-space: nowrap;
+  background: var(--c-primary-soft);
+  color: var(--c-primary);
+}
+
+.badge::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.badge--ok {
+  background: var(--c-ok-soft);
+  color: var(--c-ok);
+}
+
+.badge--warn {
+  background: var(--c-warn-soft);
+  color: var(--c-warn);
+}
+
+.badge--danger {
+  background: var(--c-danger-soft);
+  color: var(--c-danger);
+}
+
+.badge--muted {
+  background: #eef1f6;
+  color: var(--c-muted-strong);
+}
+
+/* ---------- Forms ---------- */
+.field {
+  align-content: start;
+  display: grid;
+  gap: 6px;
+}
+
+.field__label {
+  font-weight: 600;
+  font-size: var(--fs-sm);
+}
+
+.field__hint {
+  color: var(--c-muted-strong);
+  font-size: var(--fs-sm);
+}
+
+.field__error {
+  color: var(--c-danger);
+  font-size: var(--fs-sm);
+}
+
+.field__control {
+  min-height: var(--tap);
+  width: 100%;
+  padding: 0 var(--s-3);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-control);
+  background: var(--c-surface-raised);
+}
+
+.field__control:disabled {
+  background: #f1f3f8;
+  color: var(--c-muted-strong);
+}
+
+.field__control[aria-invalid='true'] {
+  border-color: var(--c-danger);
+}
+
+/* Focus edge comes from base.css. Time inputs: Edge's clock-picker button is a separate Tab stop inside
+   the input; while it has focus the input is not :focus-visible, so keep the edge with :focus-within
+   (Phase 13, WCAG 2.4.7). */
+.field__control[type='time']:focus-within {
+  outline: var(--focus-edge);
+  outline-offset: -2px;
+  box-shadow: none;
+}
+
+.field__control[type='time'][aria-invalid='true']:focus-within {
+  outline-color: var(--c-danger);
+}
+
+/* ---------- Data table (collapses to stacked rows below 720px) ---------- */
+.dtable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-body);
+}
+
+.dtable th {
+  text-align: left;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--c-muted-strong);
+  padding: var(--s-2) var(--s-3);
+  border-bottom: 1px solid var(--c-border);
+}
+
+.dtable td {
+  padding: var(--s-3);
+  border-bottom: 1px solid var(--c-border);
+  vertical-align: middle;
+}
+
+.dtable tr:last-child td {
+  border-bottom: 0;
+}
+
+.dtable .is-numeric {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+@container dtable (max-width: 639px) {
+  .dtable thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+  }
+
+  .dtable,
+  .dtable tbody,
+  .dtable tr,
+  .dtable td {
+    display: block;
+    width: 100%;
+  }
+
+  .dtable tr {
+    padding: var(--s-3) 0;
+    border-bottom: 1px solid var(--c-border);
+  }
+
+  .dtable tr:last-child {
+    border-bottom: 0;
+  }
+
+  .dtable td {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--s-4);
+    padding: 3px 0;
+    border: 0;
+  }
+
+  .dtable td::before {
+    content: attr(data-label);
+    color: var(--c-muted-strong);
+    font-size: var(--fs-sm);
+  }
+
+  .dtable td.is-primary {
+    font-weight: 600;
+  }
+
+  .dtable td.is-primary::before {
+    content: none;
+  }
+
+  .dtable .is-numeric {
+    text-align: right;
+  }
+}
+
+/* ---------- States ---------- */
+.state {
+  display: grid;
+  justify-items: start;
+  gap: var(--s-3);
+  padding: var(--s-6) var(--s-5);
+  max-width: 62ch;
+}
+
+.state--center {
+  justify-items: center;
+  text-align: center;
+  margin-inline: auto;
+}
+
+.state__icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: var(--c-primary-soft);
+  color: var(--c-primary);
+}
+
+.state--error .state__icon,
+.state--denied .state__icon {
+  background: var(--c-danger-soft);
+  color: var(--c-danger);
+}
+
+.state__title {
+  font-size: var(--fs-md);
+  font-weight: 620;
+}
+
+.state__detail {
+  color: var(--c-muted-strong);
+}
+
+.state__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  margin-top: var(--s-1);
+}
+
+.skeleton {
+  display: block;
+  border-radius: 6px;
+  background: linear-gradient(90deg, #e3e7f2 0%, #eef1f8 50%, #e3e7f2 100%);
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.4s ease-in-out infinite;
+}
+
+@keyframes skeleton-shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+
+/* ---------- Page header ---------- */
+.page-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--s-3);
+  margin-bottom: var(--s-5);
+}
+
+.page-head__title {
+  font-size: var(--fs-xl);
+}
+
+.page-head__lede {
+  margin-top: var(--s-1);
+  color: var(--c-muted-strong);
+  max-width: 64ch;
+}
+
+/* ---------- Fixture banner ---------- */
+.fixture-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2) var(--s-4);
+  padding: var(--s-2) var(--s-4);
+  background: repeating-linear-gradient(
+      -45deg,
+      rgba(0, 168, 168, 0.12) 0 10px,
+      rgba(0, 168, 168, 0.04) 10px 20px
+    ),
+    var(--c-secondary-soft);
+  border-bottom: 1px solid rgba(0, 122, 122, 0.35);
+  color: #034f4f;
+  font-size: var(--fs-sm);
+}
+
+.fixture-banner__label {
+  font-weight: 700;
+}
+
+.fixture-banner__controls {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  margin-left: auto;
+}
+
+.fixture-banner__select {
+  min-height: 32px;
+  padding: 0 var(--s-2);
+  border: 1px solid rgba(0, 122, 122, 0.45);
+  border-radius: 6px;
+  background: var(--c-surface-raised);
+  font-size: var(--fs-sm);
+}
+
+/* ---------- Notice ---------- */
+.notice {
+  display: flex;
+  gap: var(--s-3);
+  padding: var(--s-3) var(--s-4);
+  border-radius: var(--r-control);
+  background: var(--c-primary-soft);
+  color: var(--c-primary-strong);
+  font-size: var(--fs-sm);
+}
+
+.notice--warn {
+  background: var(--c-warn-soft);
+  color: var(--c-warn);
+}
+
+.notice > svg {
+  flex: none;
+  margin-top: 2px;
+}
+
+.dtable-wrap {
+  container: dtable / inline-size;
+}
+
+.dtable td {
+  white-space: nowrap;
+}
+
+@container dtable (max-width: 639px) {
+  .dtable td {
+    white-space: normal;
+  }
+}
+
+@media (max-width: 767px) {
+  .panel__head {
+    flex-wrap: wrap;
+    padding: var(--s-4) var(--s-4) 0;
+  }
+
+  .panel__body {
+    padding: var(--s-4);
+  }
+
+  .panel__foot {
+    padding: var(--s-2) var(--s-4);
+  }
+
+  .fixture-banner > svg {
+    display: none;
+  }
+
+  .fixture-banner__controls {
+    margin-left: 0;
+  }
+}
+
+/* ---------- Alerts ----------
+ * Each tone differs by border weight and pattern as well as colour, so the
+ * message type does not rely on colour alone. Text colours meet 4.5:1. */
+.alert {
+  border: 1px solid var(--c-border);
+  border-left-width: 5px;
+  border-radius: var(--r-control);
+  padding: var(--s-3) var(--s-4);
+  background: var(--c-surface-raised);
+  color: var(--c-text);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-body);
+}
+
+.alert p {
+  margin: 0;
+}
+
+.alert p + p {
+  margin-top: var(--s-1);
+}
+
+.alert strong {
+  font-weight: 700;
+}
+
+.alert--critical {
+  border-color: var(--c-danger);
+  border-left-style: double;
+  border-left-width: 6px;
+  background: var(--c-danger-soft);
+}
+
+.alert--critical strong {
+  color: var(--c-danger);
+}
+
+.alert--warning {
+  border-color: var(--c-warn);
+  border-left-style: dashed;
+  background: var(--c-warn-soft);
+}
+
+.alert--warning strong {
+  color: var(--c-warn);
+}
+
+.alert--success {
+  border-color: var(--c-ok);
+  background: var(--c-ok-soft);
+}
+
+.alert--success strong {
+  color: var(--c-ok);
+}
+
+.alert--neutral {
+  border-color: var(--c-accent);
+  border-left-color: var(--c-primary);
+  background: var(--c-primary-soft);
+}
+
+.alert--neutral strong {
+  color: var(--c-primary);
+}
+
+/* ---------- Text-style button ---------- */
+.btn-link {
+  min-height: var(--tap);
+  padding: 0 var(--s-1);
+  border: 0;
+  background: none;
+  color: var(--c-primary);
+  font: inherit;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.btn-link:hover {
+  color: var(--c-primary-strong);
+}
+
+.btn-link:focus-visible {
+  outline: 2px solid var(--c-primary);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ---------- Simple previous / next pagination ---------- */
+.pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+}
+
+.pagination__status {
+  color: var(--c-muted-strong);
+  font-size: var(--fs-sm);
+}
+
+/* ---------- KPI strip (Phase 12) ----------
+ * One bordered strip of figures instead of a row of separate icon-tile cards. Cells are divided
+ * by hairlines: the 1px grid gap shows the strip's hairline background. One row on desktop; below
+ * 1100px a six-track grid keeps every row full (2 + 2, 3 + 2 for five, 3 for three), so no row is
+ * left with an empty cell. The icon is a small inline glyph beside the label, not a tile. */
+.kpi-strip {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 1px;
+  margin: 0;
+  overflow: hidden;
+  background: var(--c-hairline, #e6eaf3);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-panel);
+}
+
+.kpi-strip > .kpi-strip__cell {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-content: start;
+  column-gap: 7px;
+  min-width: 0;
+  margin: 0;
+  padding: 14px 20px 15px;
+  background: var(--c-surface-raised);
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.kpi-strip__body {
+  display: contents;
+}
+
+.kpi-strip .kpi-strip__icon {
+  display: inline-flex;
+  align-self: center;
+  width: auto;
+  height: auto;
+  border-radius: 0;
+  background: none;
+  color: var(--c-primary);
+}
+
+.kpi-strip .kpi-strip__icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.kpi-strip .kpi-strip__label {
+  margin: 0;
+  color: var(--c-muted-strong);
+  font-size: 0.8125rem;
+  font-weight: 550;
+  line-height: 1.3;
+}
+
+.kpi-strip .kpi-strip__value {
+  grid-column: 1 / -1;
+  margin: 6px 0 2px;
+  color: var(--c-text);
+  font-size: 1.75rem;
+  font-weight: 650;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.kpi-strip .kpi-strip__value small {
+  color: var(--c-muted-strong);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.kpi-strip .kpi-strip__note {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--c-muted-strong);
+  font-size: 0.8125rem;
+  line-height: 1.35;
+}
+
+@media (max-width: 1439px) {
+  .kpi-strip > .kpi-strip__cell {
+    padding: 13px 16px 14px;
+  }
+
+  .kpi-strip .kpi-strip__value {
+    font-size: 1.5rem;
+  }
+}
+
+@media (max-width: 1099px) {
+  .kpi-strip {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .kpi-strip > .kpi-strip__cell {
+    grid-column: span 3;
+  }
+
+  .kpi-strip:has(> :nth-child(5):last-child) > :nth-child(-n + 3),
+  .kpi-strip:has(> :nth-child(3):last-child) > .kpi-strip__cell {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 767px) {
+  .kpi-strip:has(> :nth-child(5):last-child) > .kpi-strip__cell {
+    grid-column: span 3;
+  }
+
+  .kpi-strip:has(> :nth-child(5):last-child) > :first-child,
+  .kpi-strip:has(> :nth-child(3):last-child) > .kpi-strip__cell {
+    grid-column: 1 / -1;
+  }
+
+  /* Phase 12B: compact on phones so the first record arrives sooner; every figure and note stays. */
+  .kpi-strip > .kpi-strip__cell {
+    padding: 10px 12px 11px;
+  }
+
+  .kpi-strip .kpi-strip__label {
+    font-size: 0.78125rem;
+  }
+
+  .kpi-strip .kpi-strip__value {
+    margin: 3px 0 1px;
+    font-size: 1.25rem;
+  }
+
+  .kpi-strip .kpi-strip__note {
+    font-size: 0.75rem;
+    line-height: 1.3;
+  }
+}
+
+/* Cells that ask for attention keep V1's urgency tone on their glyph (amber: waiting on someone,
+   red: something to fix); every other glyph stays Blueberry. Phase 13: when such a figure is above
+   zero it takes the same tone (`kpi-strip__value--warn|danger`); the glyph shape and the label still
+   carry the meaning without colour, and zero stays in the text colour. */
+.kpi-strip .kpi-strip__icon--warn,
+.kpi-strip .kpi-strip__value--warn {
+  color: var(--c-warn);
+}
+
+.kpi-strip .kpi-strip__value--danger {
+  color: var(--c-danger);
+}
+
+.kpi-strip .kpi-strip__icon--danger {
+  color: var(--c-danger);
+}
+
+/* Filter disclosure (Phase 13): phones collapse list filters behind a "Filters" button. */
+.filter-disclosure {
+  display: contents;
+}
+
+.filter-disclosure__toggle {
+  display: none;
+}
+
+.filter-disclosure__count {
+  min-width: 22px;
+  padding: 1px 7px;
+  border-radius: var(--r-pill);
+  background: var(--c-secondary-soft);
+  color: var(--c-secondary-strong);
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+@media (max-width: 767px) {
+  .filter-disclosure__toggle {
+    display: inline-flex;
+    align-self: flex-start;
+  }
+
+  .filter-disclosure[data-open='false'] > :not(.filter-disclosure__toggle) {
+    display: none;
+  }
+}

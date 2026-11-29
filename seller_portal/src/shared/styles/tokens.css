@@ -1,0 +1,72 @@
+/*
+ * MYOON seller design tokens.
+ * Brand palette is fixed by the owner brief (Stage S1A §6). Derived tints are
+ * computed from those values only.
+ */
+:root {
+  /* Brand */
+  --c-primary: #433b88;
+  --c-primary-strong: #352e70;
+  --c-primary-soft: #eceaf7;
+  --c-secondary: #00a8a8;
+  --c-secondary-strong: #006b6b;
+  --c-secondary-soft: #dcf3f3;
+  --c-text: #462a20;
+  --c-bg: #e9edf8;
+  --c-surface: #f8f8fc;
+  --c-surface-raised: #ffffff;
+  --c-muted: #788397;
+  --c-muted-strong: #5b6578;
+  --c-border: #dde3ef;
+  --c-accent: #b7b9e6;
+
+  /* Feedback (kept in the palette's cool family; text tones meet 4.5:1 on surface) */
+  --c-warn: #9a5b00;
+  --c-warn-soft: #fbf0dc;
+  --c-danger: #b42335;
+  --c-danger-soft: #fbe5e8;
+  --c-ok: var(--c-secondary-strong);
+  --c-ok-soft: var(--c-secondary-soft);
+
+  /* Type */
+  --font-ui: 'Instrument Sans Variable', 'Segoe UI', system-ui, sans-serif;
+  --font-display: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
+
+  /* Modular scale, ratio 1.2 from 15px body */
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.8125rem;
+  --fs-body: 0.9375rem;
+  --fs-md: 1.125rem;
+  --fs-lg: 1.35rem;
+  --fs-xl: 1.62rem;
+  --fs-2xl: 2.1rem;
+
+  --lh-tight: 1.15;
+  --lh-body: 1.5;
+
+  /* Space (4px grid) */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 20px;
+  --s-6: 24px;
+  --s-8: 32px;
+  --s-10: 40px;
+
+  /* Shape: small radius for controls, larger for page-level panels */
+  --r-control: 8px;
+  --r-panel: 14px;
+  --r-pill: 999px;
+
+  --shadow-panel: 0 1px 0 rgba(67, 59, 136, 0.06), 0 6px 18px -12px rgba(67, 59, 136, 0.35);
+  --focus-ring: 0 0 0 3px #f8f8fc, 0 0 0 5px var(--c-secondary);
+  /* Form-control focus stays inset. On white, Turquoise Blue is 2.930:1 and Dark Teal is 6.334:1. */
+  --focus-edge-color: var(--c-secondary-strong);
+  --focus-edge: 2px solid var(--focus-edge-color);
+
+  --sidebar-w: 248px;
+  --topbar-h: 60px;
+  --mobile-nav-h: 64px;
+  --tap: 44px;
+}

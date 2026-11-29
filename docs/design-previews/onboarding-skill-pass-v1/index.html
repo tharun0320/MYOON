@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Onboarding elevation pass — before and after</title>
+<style>
+@font-face { font-family: 'Inter'; font-weight: 100 900; src: url('../seller-dashboard-v1/inter-latin-variable.woff2') format('woff2'); }
+:root { --purple: #433b88; --text: #462a20; --muted: #5b6578; --silver: #dde3ef; --icy: #e9edf8; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--icy); color: var(--text); font-family: 'Inter', system-ui, sans-serif; }
+header { padding: 32px 40px 8px; }
+h1 { margin: 0; font-size: 28px; letter-spacing: -0.02em; }
+header p { max-width: 860px; margin: 8px 0 0; color: var(--muted); line-height: 1.6; }
+.bar { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; gap: 8px; padding: 14px 40px; background: rgba(233, 237, 248, 0.95); border-bottom: 1px solid var(--silver); }
+.bar button { height: 34px; padding: 0 14px; border: 1px solid var(--silver); border-radius: 9px; background: #fff; color: var(--muted); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+.bar button[aria-pressed='true'] { border-color: var(--purple); color: var(--purple); }
+.bar .gap { flex: 1; }
+main { padding: 24px 40px 60px; }
+section { margin-bottom: 48px; }
+h2 { margin: 0 0 12px; font-size: 18px; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+.pair.phone { grid-template-columns: repeat(2, 390px); justify-content: start; }
+figure { margin: 0; }
+figcaption { margin-bottom: 8px; color: var(--muted); font-size: 13px; font-weight: 600; }
+img { display: block; width: 100%; border: 1px solid var(--silver); border-radius: 10px; background: #fff; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Onboarding elevation pass</h1>
+  <p>Left: the approved screens. Right: the same screens with the design-elevation stylesheet (<code>elevation.css</code>) injected at render time. Nothing in the app changed. Changes: fewer, clearer heading levels; semibold instead of bold; white card with a soft purple-tinted shadow; sections separated by space and one hairline instead of a turquoise accent on every section; 48px fields and buttons; regular-weight typed text.</p>
+</header>
+<div class="bar" role="group" aria-label="Viewport">
+  <button type="button" data-view="1440" aria-pressed="true">Desktop 1440</button>
+  <button type="button" data-view="390" aria-pressed="false">Phone 390</button>
+</div>
+<main id="list"></main>
+<script>
+const screens = [
+  ['1-register', 'Screen 1: Create account'],
+  ['2-business', 'Screen 2: Business and tax'],
+  ['3-store', 'Screen 3: Store profile'],
+  ['4-location', 'Screen 4: Location and hours'],
+  ['5-bank', 'Screen 5: Bank and payouts'],
+  ['6-review', 'Screen 6: Agreement and review'],
+  ['7-status', 'Screen 7: Getting started'],
+];
+function render(view) {
+  document.getElementById('list').innerHTML = screens
+    .map(([id, title]) => `<section><h2>${title}</h2><div class="pair${view === '390' ? ' phone' : ''}">
+      <figure><figcaption>Approved</figcaption><img loading="lazy" src="before/${view}-${id}.png" alt="${title}, approved design"></figure>
+      <figure><figcaption>Elevation pass</figcaption><img loading="lazy" src="after/${view}-${id}.png" alt="${title}, elevation pass"></figure>
+    </div></section>`)
+    .join('');
+  for (const button of document.querySelectorAll('.bar button')) button.setAttribute('aria-pressed', String(button.dataset.view === view));
+}
+for (const button of document.querySelectorAll('.bar button')) button.addEventListener('click', () => render(button.dataset.view));
+render('1440');
+</script>
+</body>
+</html>

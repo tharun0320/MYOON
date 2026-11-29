@@ -1,0 +1,25 @@
+// Read-only local evidence collection. Never reads credential values or customer fields.
+import fs from 'node:fs';
+import path from 'node:path';
+import {createHash} from 'node:crypto';
+import {execFileSync} from 'node:child_process';
+import {root,evidence,docker,sql} from './orders-jwt-common.mjs';
+if(Object.keys(process.env).some(k=>/^(DOCKER|COMPOSE)_/.test(k))||docker(['context','inspect','desktop-linux','--format','{{.Endpoints.docker.Host}}'])!=='npipe:////./pipe/dockerDesktopLinuxEngine')throw Error('Not local Docker');
+const ctx=JSON.parse(fs.readFileSync(path.join(evidence,'runtime.json'),'utf8'));
+const info=JSON.parse(docker(['inspect',ctx.db]))[0];if(info.Id!==ctx.dbId||Object.keys(info.NetworkSettings.Networks).join()!==ctx.network||!JSON.parse(docker(['network','inspect',ctx.network]))[0].Internal)throw Error('Unexpected database');
+const before=JSON.parse(fs.readFileSync(path.join(evidence,'baseline_hashes.json'),'utf8'));
+const hashes=before.map(x=>({...x,unchanged:createHash('sha256').update(fs.readFileSync(x.Path)).digest('hex').toUpperCase()===x.Hash}));
+const old=fs.readFileSync(path.join(evidence,'containers_before.txt'),'utf8').trim().split(/\r?\n/).map(x=>x.trim().split(/\s+/));
+const retained=old.map(([id,name,...state])=>{const i=JSON.parse(docker(['inspect',name]))[0];return {name,idUnchanged:i.Id.startsWith(id),runningStateUnchanged:i.State.Running===(state[0]==='Up')};});
+const git=(args)=>execFileSync('git',args,{cwd:root,encoding:'utf8',windowsHide:true}).trim();
+fs.writeFileSync(path.join(evidence,'final_git_status.txt'),git(['status','--short'])+'\n');
+const run=JSON.parse(fs.readFileSync(path.join(evidence,'http_results.json'),'utf8')).run;
+if(!/^\d+$/.test(run))throw Error('Invalid test namespace');
+const snapshots=JSON.parse(sql(ctx,`select coalesce(jsonb_agg(jsonb_build_object('order_id',o.id,'status',o.order_status,'subtotal_paise',o.subtotal_paise,'delivery_fee_paise',o.delivery_fee_paise,'tax_paise',o.tax_paise,'cgst_paise',o.cgst_paise,'sgst_paise',o.sgst_paise,'igst_paise',o.igst_paise,'total_payable_paise',o.total_payable_paise,'payment_status',p.payment_status,'inventory',f.stock_quantity)),'[]') from public.orders o join public.order_payments p on p.order_id=o.id join public.product_offers f on f.store_id=o.store_id where o.store_id='jwt-${run}-store'`,'read-only synthetic final snapshots'));
+const roleSafety=JSON.parse(sql(ctx,`select jsonb_agg(jsonb_build_object('role',rolname,'superuser',rolsuper,'bypassrls',rolbypassrls)) from pg_roles where rolname in ('authenticator','authenticated','anon')`,'API role safety'));
+const activeHttpTransactions=Number(sql(ctx,"select count(*) from pg_stat_activity where usename='authenticator' and state='active'",'settled local API requests'));
+const sourceHash=git(['rev-parse','HEAD']);
+const result={proposalAndMigrationFiles:hashes.length,allSourceHashesUnchanged:hashes.every(x=>x.unchanged),hashes,retainedContainers:retained,allPriorContainersPreserved:retained.every(x=>x.idUnchanged&&x.runningStateUnchanged),branch:git(['branch','--show-current']),head:sourceHash,baselineHeadUnchanged:sourceHash==='a9e6e319c5f3f76ef7863424d4c1a39d6eb3430e',snapshots,roleSafety,activeHttpTransactions,hostedConnectionsAttempted:false};
+fs.writeFileSync(path.join(evidence,'preservation.json'),JSON.stringify(result,null,2));
+if(!result.allSourceHashesUnchanged||!result.allPriorContainersPreserved||!result.baselineHeadUnchanged||activeHttpTransactions!==0)throw Error('Preservation verification failed');
+console.log(`PASS preservation: ${hashes.length} source hashes, ${retained.length} retained containers, unchanged Git HEAD, no active API transactions`);

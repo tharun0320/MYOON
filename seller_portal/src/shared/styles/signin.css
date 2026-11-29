@@ -1,0 +1,235 @@
+/*
+ * /sign-in — Returning seller authentication companion to /register (register.css).
+ * Reuses the `.reg` shell, Icy Glaze canvas, Chocolate Brown / Blueberry Purple / Turquoise
+ * hero, three feature cards, and white authentication card while scoping sign-in-specific
+ * states and the collapsed development fixture disclosure (`Open fixture preview`) to `.signin-*`.
+ */
+
+.signin-page .reg__main:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+.signin-card__welcome {
+  margin: 8px 0 0;
+  color: var(--c-muted-strong);
+  font-size: 0.9375rem;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.signin-card__error {
+  margin-top: 16px;
+}
+
+.signin-card__retry {
+  margin-top: 8px;
+}
+
+.signin-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 18px;
+  padding: 12px 14px;
+  border: 1px solid #dcd9f0;
+  border-radius: var(--reg-radius);
+  background: var(--c-primary-soft);
+  color: var(--c-text);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+.signin-notice svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--c-primary);
+}
+
+.signin-notice p {
+  margin: 0;
+}
+
+.signin-form {
+  margin-top: 18px;
+}
+
+.signin-fieldset {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.signin-control--disabled {
+  border-color: var(--c-border);
+  background: var(--c-surface);
+  cursor: not-allowed;
+}
+
+.signin-control--disabled:hover {
+  border-color: var(--c-border);
+}
+
+.signin-control--disabled .reg-control__prefix {
+  color: var(--c-muted-strong);
+  cursor: not-allowed;
+}
+
+.signin-control--disabled .reg-control__input {
+  cursor: not-allowed;
+}
+
+.signin-card .reg-btn:disabled {
+  background: #6c65a6;
+  color: #ffffff;
+  opacity: 1;
+}
+
+.signin-card__footer {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.signin-card__unconnected {
+  color: var(--c-text);
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+/* ---------- Fixture-only disclosure (`Open fixture preview`) ---------- */
+.signin-dev {
+  max-width: min(460px, calc(100vw - 32px));
+}
+
+.signin-dev details[open] {
+  width: min(460px, calc(100vw - 32px));
+}
+
+.signin-dev__summary {
+  gap: 8px;
+  min-height: 44px;
+  list-style-position: outside;
+}
+
+.signin-dev__summary svg {
+  flex: none;
+  color: var(--c-secondary-strong);
+}
+
+.signin-dev__body {
+  padding: 0 14px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.signin-dev__note {
+  margin: 0;
+  color: var(--c-muted-strong);
+  font-size: 0.8125rem;
+  line-height: 1.45;
+}
+
+.signin-dev__scroll {
+  max-height: min(52dvh, 360px);
+  overflow-y: auto;
+  padding: 2px 4px 2px 2px;
+}
+
+.signin-persona-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.signin-persona {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 2px 10px;
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 12px;
+  border: 1px solid var(--c-border);
+  border-left: 3px solid var(--c-secondary);
+  border-radius: 8px;
+  background: var(--c-surface-raised);
+  color: var(--c-text);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 120ms,
+    background-color 120ms;
+}
+
+.signin-persona:hover:not(:disabled) {
+  border-color: var(--c-secondary-strong);
+  background: var(--c-secondary-soft);
+}
+
+.signin-persona:disabled {
+  opacity: 0.72;
+  cursor: not-allowed;
+}
+
+.signin-persona__label {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.signin-persona__desc {
+  grid-column: 1;
+  color: var(--c-muted-strong);
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+
+.signin-persona__chev {
+  grid-row: 1 / span 2;
+  grid-column: 2;
+  color: var(--c-secondary-strong);
+}
+
+@media (max-width: 1023px) {
+  .signin-dev,
+  .signin-dev details[open] {
+    width: 100%;
+    max-width: var(--reg-width);
+  }
+
+  .signin-dev__scroll {
+    max-height: none;
+    overflow-y: visible;
+    padding: 2px;
+  }
+}
+
+@media (max-width: 639px) {
+  .signin-page .reg__main {
+    row-gap: 18px;
+    padding-top: 20px;
+    padding-bottom: 24px;
+  }
+
+  .signin-notice {
+    margin-top: 14px;
+    padding: 10px 12px;
+  }
+
+  .signin-form {
+    margin-top: 16px;
+  }
+
+  .signin-dev {
+    margin-bottom: 20px;
+  }
+}

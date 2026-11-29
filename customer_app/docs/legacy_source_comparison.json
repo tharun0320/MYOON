@@ -1,0 +1,146 @@
+[
+  {
+    "file": "core/utils/currency_formatter.dart",
+    "v1_lines": 30,
+    "v2_lines": 30,
+    "identical": true,
+    "v2_exists": true,
+    "diff_lines": 0
+  },
+  {
+    "file": "core/utils/discount_helper.dart",
+    "v1_lines": 16,
+    "v2_lines": 16,
+    "identical": true,
+    "v2_exists": true,
+    "diff_lines": 0
+  },
+  {
+    "file": "core/utils/distance_formatter.dart",
+    "v1_lines": 12,
+    "v2_lines": 12,
+    "identical": true,
+    "v2_exists": true,
+    "diff_lines": 0
+  },
+  {
+    "file": "core/widgets/product_card.dart",
+    "v1_lines": 353,
+    "v2_lines": 353,
+    "identical": true,
+    "v2_exists": true,
+    "diff_lines": 0
+  },
+  {
+    "file": "features/account/presentation/screens/account_screen.dart",
+    "v1_lines": 108,
+    "v2_lines": 108,
+    "identical": true,
+    "v2_exists": true,
+    "diff_lines": 0
+  },
+  {
+    "file": "features/auth/presentation/screens/email_login_screen.dart",
+    "v1_lines": 401,
+    "v2_lines": 401,
+    "identical": true,
+    "v2_exists": true,
+    "diff_lines": 0
+  },
+  {
+    "file": "features/auth/presentation/screens/login_screen.dart",
+    "v1_lines": 185,
+    "v2_lines": 185,
+    "identical": true,
+    "v2_exists": true,
+    "diff_lines": 0
+  },
+  {
+    "file": "features/auth/presentation/screens/phone_login_screen.dart",
+    "v1_lines": 176,
+    "v2_lines": 176,
+    "identical": true,
+    "v2_exists": true,
+    "diff_lines": 0
+  },
+  {
+    "file": "features/auth/presentation/screens/reset_password_screen.dart",
+    "v1_lines": 395,
+    "v2_lines": 395,
+    "identical": true,
+    "v2_exists": true,
+    "diff_lines": 0
+  },
+  {
+    "file": "features/auth/presentation/screens/set_new_password_screen.dart",
+    "v1_lines": 332,
+    "v2_lines": 332,
+    "identical": true,
+    "v2_exists": true,
+    "diff_lines": 0
+  },
+  {
+    "file": "features/auth/presentation/screens/splash_screen.dart",
+    "v1_lines": 49,
+    "v2_lines": 49,
+    "identical": true,
+    "v2_exists": true,
+    "diff_lines": 0
+  },
+  {
+    "file": "features/cart/presentation/screens/cart_screen.dart",
+    "v1_lines": 695,
+    "v2_lines": 695,
+    "identical": true,
+    "v2_exists": true,
+    "diff_lines": 0
+  },
+  {
+    "file": "features/home/presentation/screens/home_screen.dart",
+    "v1_lines": 506,
+    "v2_lines": 526,
+    "identical": false,
+    "v2_exists": true,
+    "diff_lines": 73
+  },
+  {
+    "file": "features/home/presentation/screens/main_screen.dart",
+    "v1_lines": 492,
+    "v2_lines": 534,
+    "identical": false,
+    "v2_exists": true,
+    "diff_lines": 304
+  },
+  {
+    "file": "features/location/presentation/screens/location_setup_screen.dart",
+    "v1_lines": 263,
+    "v2_lines": 263,
+    "identical": true,
+    "v2_exists": true,
+    "diff_lines": 0
+  },
+  {
+    "file": "features/location/presentation/screens/manual_location_screen.dart",
+    "v1_lines": 177,
+    "v2_lines": 177,
+    "identical": true,
+    "v2_exists": true,
+    "diff_lines": 0
+  },
+  {
+    "file": "features/products/presentation/screens/product_details_screen.dart",
+    "v1_lines": 532,
+    "v2_lines": 558,
+    "identical": false,
+    "v2_exists": true,
+    "diff_lines": 88
+  },
+  {
+    "file": "features/search/presentation/screens/search_screen.dart",
+    "v1_lines": 196,
+    "v2_lines": 197,
+    "identical": false,
+    "v2_exists": true,
+    "diff_lines": 10
+  }
+]

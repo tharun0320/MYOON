@@ -1,0 +1,42 @@
+%% MYOON security trust boundaries (PROPOSED baseline; detail in Stage 3).
+flowchart TB
+  subgraph Z0["Z0 Public internet - untrusted"]
+    ANON["Anonymous users, bots"]
+    PROVIN["Provider webhooks (unauthenticated transport)"]
+  end
+  subgraph Z1["Z1 Authenticated clients - identity proven, intent untrusted"]
+    CUST["Customer App"]
+    SELL["Seller Portal"]
+    RIDE["Rider App"]
+  end
+  subgraph Z6["Z6 Privileged operators - highest risk"]
+    ADMIN["Admin Panel users<br/>platform roles + aal2 + audit"]
+    DASH["Supabase dashboard owners (2 named)"]
+  end
+  subgraph Z2["Z2 Data API surface"]
+    RPC["public RPCs + views<br/>RLS on every exposed table<br/>no PUBLIC/anon execute by default"]
+  end
+  subgraph Z3["Z3 Private domain schemas"]
+    ENG["definer engines, pinned search_path<br/>owner roles per module"]
+    SENS["Sensitive data zone<br/>PAN ciphertext, bank refs, addresses, phone<br/>masked on read, unmask audited"]
+    FIN["Financial zone<br/>ledger append-only, maker-checker"]
+  end
+  subgraph Z4["Z4 Server-only"]
+    EDGE["Edge Functions + workers<br/>sb_secret key, provider secrets"]
+    CI["CI migration runner<br/>staging/prod access tokens"]
+  end
+  subgraph Z5["Z5 External providers"]
+    EXT["Payment, SMS, email, push, maps, KYC"]
+  end
+
+  ANON -->|"publishable key"| RPC
+  CUST & SELL & RIDE -->|"JWT"| RPC
+  ADMIN -->|"JWT aal2"| RPC
+  RPC --> ENG
+  ENG --> SENS
+  ENG --> FIN
+  PROVIN -->|"signature check first"| EDGE
+  EDGE -->|"RPC as service, re-validated"| ENG
+  EDGE <-->|"TLS, idempotency keys"| EXT
+  CI -->|"migrations only"| Z3
+  DASH -.->|"break-glass, logged"| Z3

@@ -1,0 +1,374 @@
+{
+  "ranAt": "2026-11-29T06:02:33.104Z",
+  "apiUrl": "http://127.0.0.1:54321",
+  "results": [
+    {
+      "name": "Mailpit reachable locally and empty",
+      "pass": true,
+      "detail": "v1.31.3"
+    },
+    {
+      "name": "code request accepted for both a new and an existing number (the adapter answers identically)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "API-level difference in the raw Supabase response (limitation, not shown on screen)",
+      "pass": true,
+      "observation": true,
+      "detail": "new: {\"user\":null,\"session\":null} / existing: {\"user\":null,\"session\":null,\"messageId\":\"test-otp\"}"
+    },
+    {
+      "name": "new number: exactly one Auth user created on request (phone unconfirmed)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "new number: customer profile row created by the existing trigger",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "second request within 60 s refused, still one user",
+      "pass": true,
+      "detail": "over_sms_send_rate_limit"
+    },
+    {
+      "name": "wrong phone code: no session, no seller account",
+      "pass": true,
+      "detail": "otp_expired"
+    },
+    {
+      "name": "correct phone code: session for the same single user",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "session amr records the OTP method",
+      "pass": true,
+      "detail": "otp"
+    },
+    {
+      "name": "before start: seller_context account is null",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "registration start: email_pending, idempotent (one row)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "seller_context now reports account email_pending, no memberships",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "authenticated user cannot call the challenge-creation function",
+      "pass": true,
+      "detail": "42501"
+    },
+    {
+      "name": "authenticated user cannot call the delivery-failed function",
+      "pass": true,
+      "detail": "42501"
+    },
+    {
+      "name": "private schema is not exposed through the API",
+      "pass": true,
+      "detail": "PGRST106"
+    },
+    {
+      "name": "anonymous call refused: seller_registration_start",
+      "pass": true,
+      "detail": "42501"
+    },
+    {
+      "name": "anonymous call refused: seller_business_email_verify",
+      "pass": true,
+      "detail": "42501"
+    },
+    {
+      "name": "anonymous call refused: seller_registration_complete",
+      "pass": true,
+      "detail": "42501"
+    },
+    {
+      "name": "anonymous call refused: seller_business_email_challenge_create",
+      "pass": true,
+      "detail": "42501"
+    },
+    {
+      "name": "anonymous Edge Function call refused (401)",
+      "pass": true,
+      "detail": "401"
+    },
+    {
+      "name": "browser cannot insert seller_accounts status/verification",
+      "pass": true,
+      "detail": "42501"
+    },
+    {
+      "name": "browser cannot update seller_accounts status/verification",
+      "pass": true,
+      "detail": "42501"
+    },
+    {
+      "name": "browser cannot delete seller_accounts status/verification",
+      "pass": true,
+      "detail": "42501"
+    },
+    {
+      "name": "seller_accounts row unchanged after write attempts",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "email code requested through the Edge Function",
+      "pass": true,
+      "detail": "created"
+    },
+    {
+      "name": "code delivered to Mailpit only (local)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "database row holds no plaintext code",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "stored MAC is keyed (not an unkeyed SHA-256 of the code or of the bound fields)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "expiry is 10 minutes, server-side",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "second email code within 60 s refused",
+      "pass": true,
+      "detail": "too_soon"
+    },
+    {
+      "name": "wrong email code refused",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "failed-attempt counter persisted (committed despite failure)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "concurrent wrong attempts are all counted (no lost updates)",
+      "pass": true,
+      "detail": "incorrect,incorrect,incorrect"
+    },
+    {
+      "name": "fifth wrong attempt locks the challenge",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "correct code after lock is refused",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "concurrent code requests: exactly one created, others refused",
+      "pass": true,
+      "detail": "too_soon,too_soon,created"
+    },
+    {
+      "name": "concurrent code requests: exactly one email sent",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "older challenge superseded by the newer one",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "concurrent correct verifications: exactly one succeeds",
+      "pass": true,
+      "detail": "verified,invalid"
+    },
+    {
+      "name": "used code cannot be reused",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "business email stored and verified on the same user",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "code for a different address issued",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "changing the address voids the earlier verification",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "complete with the old, no-longer-verified address is refused",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "existing customer keeps the same Auth user id",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "existing customer starts registration on the same identity",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "another user cannot verify this challenge, even with the right code",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "cross-user attempt did not touch the challenge or the owner",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "expired code refused (server clock)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mail delivery failure reported, not hidden",
+      "pass": true,
+      "detail": "delivery_failed"
+    },
+    {
+      "name": "undelivered challenge is voided (cannot be used)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "a failed delivery does not start the 60 s cooldown",
+      "pass": true,
+      "detail": "created"
+    },
+    {
+      "name": "hourly limit reached after 5 codes in an hour",
+      "pass": true,
+      "detail": "5"
+    },
+    {
+      "name": "verify the latest code",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "complete: registered, idempotent",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "registered seller: account registered, zero memberships, no application",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "registration created no store_staff row and no store",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "registered seller reads no store_staff rows",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "business email never became an Auth email",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "business email cannot be used to sign in (no Auth user with it)",
+      "pass": true,
+      "detail": "otp_disabled"
+    },
+    {
+      "name": "converted customer can request a business email code",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "session restoration mid-registration: account still email_pending",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "existing seller via registration: same user, store membership intact, no seller_accounts row",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "existing seller: start refuses to create an account row",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "password session for the same seller: amr is password, not otp",
+      "pass": true,
+      "detail": "password"
+    },
+    {
+      "name": "password session gets no seller standing (account null, no memberships)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "password session cannot use registration RPCs",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "password session cannot request email codes",
+      "pass": true,
+      "detail": "http_403"
+    },
+    {
+      "name": "email change confirmed through the link Supabase mailed to Mailpit",
+      "pass": true,
+      "observation": true,
+      "detail": "link followed"
+    },
+    {
+      "name": "seller adds a personal email to the Auth user (local email confirmations off)",
+      "pass": true,
+      "observation": true,
+      "detail": "accepted; personal.107@example.invalid / change=-"
+    },
+    {
+      "name": "email-OTP session exists and its amr is ALSO \"otp\" (indistinguishable from phone)",
+      "pass": true,
+      "detail": "otp"
+    },
+    {
+      "name": "email-OTP session gets no seller standing (fails closed: user has an email)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "limitation: the phone session of a user who added an email also fails closed",
+      "pass": true,
+      "detail": ""
+    }
+  ]
+}

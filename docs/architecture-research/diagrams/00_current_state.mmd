@@ -1,0 +1,30 @@
+%% MYOON current state, 19 Nov 2026 (Stage 0). Solid = live on hosted dev; dashed = local/proposed only.
+flowchart LR
+  subgraph Clients
+    CA[Customer App<br/>Flutter]
+    SP[Seller Portal<br/>React - fixtures only]
+    RA[Rider App<br/>empty]
+    AP[Admin Panel<br/>empty]
+  end
+  C[[packages/contracts<br/>zod + RPC catalog]]
+  subgraph Hosted["Supabase wearnow-customer-dev (Free, ap-south-1) - DEV ONLY"]
+    AUTH[Supabase Auth<br/>email live, OTP simulated]
+    PUB[(public: profiles, catalog,<br/>variants/stock, cart,<br/>addresses, quotes, tax, delivery)]
+    PRIV[(cart_private, address_private,<br/>checkout_private)]
+    ST[(Storage: 1 bucket)]
+  end
+  subgraph Local["Local only - not hosted"]
+    ORD[(Orders 011-020<br/>Stage 3 bundle)]
+    PAY[(Payments 021-022)]
+    HARN[Cashfree Node harness]
+  end
+  PROSE[/024-038 prose proposals/]
+  CA -->|RPC + RLS| PUB
+  CA --> AUTH
+  PUB --- PRIV
+  CA -.->|flag off| ORD
+  CA -.-> HARN -.-> PAY
+  SP -.->|ports only| C
+  SP -.-> PROSE
+  RA -.-> ORD
+  AP -.-> PROSE

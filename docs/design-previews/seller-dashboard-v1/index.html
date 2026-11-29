@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Store overview — MYOON Seller (dashboard prototype v1)</title>
+<!--
+  Isolated design prototype for the MYOON Seller dashboard redesign. Not application code.
+  Figures are the Indigo Loom Studio fixture summary (synthetic). The daily sales series is
+  sample data: the dashboard contract has no sales history yet.
+-->
+<style>
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 100 900; font-display: block; src: url('inter-latin-variable.woff2') format('woff2'); }
+
+:root {
+  --purple: #433b88;
+  --purple-strong: #352e70;
+  --purple-soft: #eceaf7;
+  --lavender: #b7b9e6;
+  --teal: #00a8a8;
+  --teal-dark: #006b6b;
+  --teal-soft: #dcf3f3;
+  --text: #462a20;
+  --icy: #e9edf8;
+  --pearl: #f8f8fc;
+  --white: #ffffff;
+  --slate: #788397;
+  --muted: #5b6578;
+  --silver: #dde3ef;
+  --danger: #b42335;
+  --danger-soft: #fbe5e8;
+  --warn: #9a5b00;
+  --radius: 14px;
+  --shadow: 0 1px 2px rgba(70, 42, 32, 0.04), 0 1px 1px rgba(67, 59, 136, 0.03);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--icy);
+  color: var(--text);
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.45;
+  font-feature-settings: 'cv11', 'ss01';
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+svg.i { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.num { font-variant-numeric: tabular-nums; }
+
+/* ---------- Shell ---------- */
+.app { display: grid; grid-template-columns: 248px minmax(0, 1fr); min-height: 100vh; background: linear-gradient(to right, var(--pearl) 0 247px, var(--silver) 247px 248px, transparent 248px); }
+
+.side {
+  position: sticky; top: 0; height: 100vh;
+  display: flex; flex-direction: column;
+  padding: 20px 16px 16px;
+}
+.brand { display: flex; align-items: center; gap: 10px; padding: 4px 10px 22px; }
+.brand__mark { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 9px; background: var(--purple); color: #fff; }
+.brand__mark svg { width: 18px; height: 18px; }
+.brand__name { font-size: 17px; font-weight: 800; letter-spacing: 0.02em; }
+.brand__rule { width: 1px; height: 18px; background: var(--silver); }
+.brand__product { font-size: 15px; font-weight: 500; color: var(--muted); }
+
+.nav__group { margin: 0 0 18px; padding: 0; list-style: none; }
+.nav__label { margin: 0 10px 6px; color: var(--slate); font-size: 12px; font-weight: 500; }
+.nav__link {
+  display: flex; align-items: center; gap: 12px;
+  height: 40px; padding: 0 10px; border-radius: 10px;
+  color: var(--muted); font-weight: 500;
+}
+.nav__link:hover { background: var(--white); color: var(--text); }
+.nav__link[aria-current='page'] { background: var(--purple-soft); color: var(--purple); font-weight: 600; }
+.nav__link[aria-current='page'] svg { color: var(--purple); }
+.nav__count {
+  margin-left: auto; min-width: 22px; height: 20px; padding: 0 6px; border-radius: 10px;
+  background: var(--white); border: 1px solid var(--silver); color: var(--purple);
+  font-size: 12px; font-weight: 600; line-height: 18px; text-align: center;
+}
+.side__foot { margin-top: auto; display: flex; align-items: center; gap: 10px; padding: 12px 10px 0; border-top: 1px solid var(--silver); }
+.avatar { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--purple-soft); color: var(--purple); font-size: 13px; font-weight: 700; flex: none; }
+.who { min-width: 0; flex: 1; }
+.who__mail { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; font-weight: 600; }
+.who__role { color: var(--muted); font-size: 12px; }
+.icon-btn { display: grid; place-items: center; width: 34px; height: 34px; border: 0; border-radius: 9px; background: transparent; color: var(--muted); cursor: pointer; }
+.icon-btn:hover { background: var(--white); color: var(--purple); }
+
+.main { min-width: 0; padding: 0 32px 32px; }
+
+.top {
+  display: flex; align-items: center; justify-content: space-between; gap: 24px;
+  height: 84px; margin-bottom: 4px;
+}
+.top__menu { display: none; }
+.top h1 { margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; }
+.top p { margin: 3px 0 0; color: var(--muted); font-size: 14px; }
+.open-dot { display: inline-block; width: 8px; height: 8px; margin-right: 6px; border-radius: 50%; background: var(--teal); vertical-align: 1px; }
+
+.store-switch {
+  display: flex; align-items: center; gap: 12px;
+  height: 52px; padding: 0 14px 0 8px;
+  border: 1px solid var(--silver); border-radius: 12px; background: var(--white);
+  box-shadow: var(--shadow); cursor: pointer; font: inherit; color: inherit; text-align: left;
+}
+.store-switch__mark { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 9px; background: var(--icy); color: var(--purple); font-weight: 700; }
+.store-switch__name { display: block; font-weight: 600; line-height: 1.25; white-space: nowrap; }
+.store-switch__meta { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: 12px; }
+.chip-ok { color: var(--teal-dark); font-weight: 600; }
+.store-switch svg.i { color: var(--muted); margin-left: 6px; }
+
+/* ---------- Grid ---------- */
+.grid {
+  display: grid; gap: 20px;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-areas:
+    'm1 m1 m1 m2 m2 m2 m3 m3 m3 m4 m4 m4'
+    'sales sales sales sales sales sales sales sales pipe pipe pipe pipe'
+    'orders orders orders orders orders orders orders orders stock stock stock stock';
+}
+.card { min-width: 0; background: var(--white); border: 1px solid var(--silver); border-radius: var(--radius); box-shadow: var(--shadow); }
+.card__head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding: 20px 22px 0; }
+.card__title { margin: 0; font-size: 16px; font-weight: 600; letter-spacing: -0.01em; }
+.card__sub { margin: 2px 0 0; color: var(--muted); font-size: 13px; }
+.card__foot { display: flex; align-items: center; justify-content: space-between; padding: 14px 22px; border-top: 1px solid var(--silver); }
+.link { display: inline-flex; align-items: center; gap: 4px; color: var(--purple); font-size: 13px; font-weight: 600; }
+.link svg.i { width: 16px; height: 16px; }
+.link:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* Metrics */
+.metric { padding: 18px 20px 18px; }
+.metric__top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.metric__label { color: var(--muted); font-size: 13px; font-weight: 500; }
+.metric__icon { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 9px; background: var(--pearl); border: 1px solid var(--silver); color: var(--purple); }
+.metric__icon svg.i { width: 17px; height: 17px; }
+.metric__value { margin: 10px 0 4px; font-size: 30px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; }
+.metric__value small { font-size: 16px; font-weight: 600; color: var(--muted); letter-spacing: 0; }
+.metric__note { margin: 0; color: var(--muted); font-size: 12.5px; }
+.metric__note strong { color: var(--text); font-weight: 600; }
+.metric__alert { display: inline-flex; align-items: center; gap: 5px; color: var(--danger); font-weight: 600; }
+.metric__alert svg.i { width: 14px; height: 14px; }
+.m1 { grid-area: m1; } .m2 { grid-area: m2; } .m3 { grid-area: m3; } .m4 { grid-area: m4; }
+
+/* Sales */
+.sales { grid-area: sales; display: flex; flex-direction: column; }
+.seg { display: inline-flex; padding: 3px; border-radius: 10px; background: var(--pearl); border: 1px solid var(--silver); }
+.seg button { height: 28px; padding: 0 12px; border: 0; border-radius: 7px; background: transparent; color: var(--muted); font: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer; }
+.seg button[aria-pressed='true'] { background: var(--white); color: var(--purple); box-shadow: 0 1px 2px rgba(67, 59, 136, 0.12); }
+.sales__head-right { display: flex; align-items: center; gap: 10px; }
+.sample { color: var(--warn); font-size: 12px; font-weight: 600; white-space: nowrap; }
+.sales__body { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 28px; padding: 14px 22px 20px; flex: 1; }
+.sales__total { padding-top: 14px; }
+.sales__figure { font-size: 36px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.05; }
+.sales__figure-label { margin-top: 6px; color: var(--muted); font-size: 13px; }
+.sales__facts { margin: 22px 0 0; padding: 0; list-style: none; display: grid; gap: 12px; }
+.sales__facts li { display: flex; justify-content: space-between; gap: 8px; padding-bottom: 12px; border-bottom: 1px solid var(--silver); font-size: 13px; color: var(--muted); }
+.sales__facts li:last-child { border-bottom: 0; padding-bottom: 0; }
+.sales__facts strong { color: var(--text); font-weight: 600; }
+/* Bar chart in HTML so labels keep their real size at every width. */
+.bars { display: grid; grid-template-columns: 44px minmax(0, 1fr); grid-template-rows: 230px auto; column-gap: 10px; align-self: end; padding-top: 52px; }
+.bars__y { position: relative; color: var(--slate); font-size: 12px; }
+.bars__y span { position: absolute; right: 0; transform: translateY(50%); }
+.bars__plot {
+  position: relative; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); align-items: end;
+  border-bottom: 1px solid var(--silver);
+  background:
+    linear-gradient(to right, var(--silver) 50%, transparent 0) 0 0 / 7px 1px repeat-x,
+    linear-gradient(to right, var(--silver) 50%, transparent 0) 0 50% / 7px 1px repeat-x;
+}
+.bars__col { position: relative; display: flex; justify-content: center; align-items: flex-end; height: 100%; }
+.bars__bar { display: block; width: 58%; max-width: 40px; min-height: 2px; border-radius: 6px 6px 2px 2px; background: var(--lavender); }
+.bars__bar--best { background: var(--purple); }
+.bars__tip {
+  position: absolute; bottom: calc(92% + 10px); left: 50%; transform: translateX(-50%);
+  padding: 6px 10px; border-radius: 8px; background: var(--text); color: #e9dfdb;
+  font-size: 11.5px; white-space: nowrap; text-align: center; line-height: 1.35;
+}
+.bars__tip strong { display: block; color: #fff; font-size: 13px; }
+.bars__x { grid-column: 2; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); margin-top: 8px; color: var(--muted); font-size: 12px; text-align: center; }
+.bars__x .is-best { color: var(--text); font-weight: 600; }
+
+/* Pipeline */
+.pipe { grid-area: pipe; display: flex; flex-direction: column; }
+.pipe__list { margin: 0; padding: 12px 22px 16px; list-style: none; flex: 1; }
+.pipe__row { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 6px 12px; padding: 7px 0; }
+.pipe__label { font-size: 13.5px; }
+.pipe__count { font-weight: 700; font-size: 14px; }
+.pipe__track { grid-column: 1 / -1; height: 6px; border-radius: 3px; background: var(--pearl); border: 1px solid var(--silver); overflow: hidden; }
+.pipe__fill { height: 100%; border-radius: 3px; background: var(--purple); }
+.pipe__fill--done { background: var(--teal); }
+.pipe__fill--off { background: var(--slate); }
+.pipe__note { display: flex; align-items: center; gap: 6px; margin: 0; color: var(--danger); font-size: 12.5px; font-weight: 600; }
+.pipe__note svg.i { width: 15px; height: 15px; }
+
+/* Orders table */
+.orders { grid-area: orders; }
+.table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+.table th { padding: 10px 12px; background: var(--pearl); border-top: 1px solid var(--silver); border-bottom: 1px solid var(--silver); color: var(--muted); font-size: 12.5px; font-weight: 500; text-align: left; white-space: nowrap; }
+.table th:first-child, .table td:first-child { padding-left: 22px; }
+.table th:last-child, .table td:last-child { padding-right: 22px; }
+.table td { padding: 11px 12px; border-bottom: 1px solid var(--silver); white-space: nowrap; }
+.table tr:last-child td { border-bottom: 0; }
+.table tbody tr:hover td { background: #fbfbfe; }
+.table .r { text-align: right; }
+.ref { display: block; color: var(--purple); font-weight: 600; }
+.items { display: block; color: var(--muted); font-size: 12.5px; }
+.muted { color: var(--muted); }
+.status { display: inline-flex; align-items: center; gap: 7px; font-weight: 500; }
+.dot { width: 7px; height: 7px; border-radius: 50%; flex: none; }
+.dot--new { background: var(--purple); }
+.dot--work { background: var(--lavender); }
+.dot--ready { background: var(--teal); }
+.dot--done { background: var(--teal-dark); }
+.flag { margin-left: 10px; color: var(--danger); font-size: 12.5px; font-weight: 600; }
+.row-go { color: var(--slate); }
+
+/* Stock */
+.stock { grid-area: stock; display: flex; flex-direction: column; }
+.stock__list { margin: 0; padding: 8px 22px 6px; list-style: none; flex: 1; }
+.stock__row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--silver); }
+.stock__row:last-child { border-bottom: 0; }
+.stock__name { font-weight: 500; }
+.stock__variant { color: var(--muted); font-size: 12.5px; }
+.stock__state { flex: none; font-size: 12.5px; font-weight: 600; }
+.stock__state--out { color: var(--danger); }
+.stock__state--low { color: var(--warn); }
+
+.foot { margin: 20px 2px 0; color: var(--muted); font-size: 12px; }
+
+/* ---------- Phone bottom bar (existing pattern) ---------- */
+.bottom { display: none; }
+
+/* ---------- 1024–1279: icon rail ---------- */
+@media (max-width: 1279px) {
+  .app { grid-template-columns: 76px minmax(0, 1fr); background: linear-gradient(to right, var(--pearl) 0 75px, var(--silver) 75px 76px, transparent 76px); }
+  .side { padding: 20px 12px 16px; align-items: center; }
+  .brand { padding: 4px 0 22px; }
+  .brand__name, .brand__rule, .brand__product, .nav__label, .nav__text, .who, .nav__count { display: none; }
+  .nav__group { width: 100%; }
+  .nav__link { justify-content: center; padding: 0; height: 44px; }
+  .side__foot { flex-direction: column; padding: 12px 0 0; }
+  .main { padding: 0 24px 28px; }
+  .grid {
+    grid-template-areas:
+      'm1 m1 m1 m2 m2 m2 m3 m3 m3 m4 m4 m4'
+      'sales sales sales sales sales sales sales sales sales sales sales sales'
+      'pipe pipe pipe pipe pipe pipe stock stock stock stock stock stock'
+      'orders orders orders orders orders orders orders orders orders orders orders orders';
+  }
+  .metric__value { font-size: 26px; }
+}
+
+/* ---------- 768–1023: no rail, header menu ---------- */
+@media (max-width: 1023px) {
+  .app { grid-template-columns: minmax(0, 1fr); background: none; }
+  .side { display: none; }
+  .top__menu { display: grid; }
+  .top__lead { display: flex; align-items: center; gap: 12px; }
+  .grid {
+    grid-template-areas:
+      'm1 m1 m1 m1 m1 m1 m2 m2 m2 m2 m2 m2'
+      'm3 m3 m3 m3 m3 m3 m4 m4 m4 m4 m4 m4'
+      'sales sales sales sales sales sales sales sales sales sales sales sales'
+      'pipe pipe pipe pipe pipe pipe stock stock stock stock stock stock'
+      'orders orders orders orders orders orders orders orders orders orders orders orders';
+  }
+  .col-pay { display: none; }
+}
+
+/* ---------- Phones ---------- */
+@media (max-width: 640px) {
+  body { font-size: 14px; }
+  .main { padding: 0 16px 96px; }
+  .top { height: auto; padding: 16px 0 14px; flex-wrap: wrap; gap: 14px; }
+  .top h1 { font-size: 21px; }
+  .store-switch { width: 100%; }
+  .store-switch svg.i { margin-left: auto; }
+  .grid { gap: 14px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas: 'm1 m2' 'm3 m4' 'sales sales' 'pipe pipe' 'orders orders' 'stock stock'; }
+  .metric { padding: 14px; }
+  .metric__icon { display: none; }
+  .metric__value { font-size: 22px; margin-top: 6px; }
+  .metric__note { font-size: 12px; }
+  .card__head { padding: 16px 16px 0; flex-wrap: wrap; }
+  .card__foot { padding: 12px 16px; }
+  .sales__body { grid-template-columns: minmax(0, 1fr); padding: 12px 16px 16px; }
+  .sales__facts { display: none; }
+  .sales__total { padding-top: 4px; }
+  .sales__figure { font-size: 28px; }
+  .bars { grid-template-rows: 170px auto; grid-template-columns: 36px minmax(0, 1fr); column-gap: 6px; }
+  .bars__x { font-size: 11px; }
+  .bars__x span { overflow: hidden; text-overflow: clip; white-space: nowrap; }
+  .pipe__list, .stock__list { padding-left: 16px; padding-right: 16px; }
+  /* Table becomes a list: reference, total and status per order. */
+  .table thead { display: none; }
+  .table, .table tbody, .table tr, .table td { display: block; }
+  .table tr { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; padding: 12px 16px; border-bottom: 1px solid var(--silver); }
+  .table tr:last-child { border-bottom: 0; }
+  .table td { padding: 0 !important; border: 0; white-space: normal; }
+  .table .col-pay { display: none; }
+  .items { display: none; }
+  .table .col-placed { grid-column: 1; grid-row: 2; font-size: 12.5px; }
+  .table .col-total { grid-column: 2; grid-row: 1; }
+  .table .col-status { grid-column: 2; grid-row: 2; text-align: right; font-size: 12.5px; }
+  .flag { display: block; margin: 2px 0 0; }
+  .bottom {
+    display: grid; grid-template-columns: repeat(5, 1fr);
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 5;
+    padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+    background: var(--white); border-top: 1px solid var(--silver);
+  }
+  .bottom a { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 0; color: var(--muted); font-size: 11px; font-weight: 600; }
+  .bottom a[aria-current='page'] { color: var(--purple); }
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-overview" viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v4h-7zM13 10h7v10h-7zM4 13h7v7H4z"/></symbol>
+    <symbol id="i-orders" viewBox="0 0 24 24"><path d="M6 4h12v16l-3-2-3 2-3-2-3 2zM9 9h6M9 13h6"/></symbol>
+    <symbol id="i-products" viewBox="0 0 24 24"><path d="M4 8 12 4l8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8"/></symbol>
+    <symbol id="i-inventory" viewBox="0 0 24 24"><path d="M4 5h16v4H4zM5 9v10h14V9M10 13h4"/></symbol>
+    <symbol id="i-store" viewBox="0 0 24 24"><path d="M4 9h16l-1.5-5h-13zM5 9v11h14V9M9.5 20v-5h5v5"/></symbol>
+    <symbol id="i-team" viewBox="0 0 24 24"><path d="M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3.5 19c.6-3 2.8-5 5.5-5s4.9 2 5.5 5M16 5.5a3 3 0 0 1 0 5.6M17.5 14.3c1.6.6 2.7 2.3 3 4.7"/></symbol>
+    <symbol id="i-signout" viewBox="0 0 24 24"><path d="M14 4h5v16h-5M10 8l-4 4 4 4M6 12h10"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4 2.8 19.5h18.4zM12 10v4.5M12 17v.01"/></symbol>
+    <symbol id="i-rupee" viewBox="0 0 24 24"><path d="M7 5h10M7 9h10M10 5c3 0 4.5 1.6 4.5 4s-1.5 4-4.5 4H7.5l7 6"/></symbol>
+    <symbol id="i-action" viewBox="0 0 24 24"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7.5V12l3 2"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-more" viewBox="0 0 24 24"><path d="M5 12h.01M12 12h.01M19 12h.01"/></symbol>
+    <symbol id="i-m" viewBox="0 0 24 24"><path d="M5 18V7l7 7 7-7v11"/></symbol>
+  </defs>
+</svg>
+
+<div class="app">
+  <aside class="side" aria-label="Seller navigation">
+    <div class="brand">
+      <span class="brand__mark"><svg class="i" style="stroke:#fff;stroke-width:2.2"><use href="#i-m"/></svg></span>
+      <span class="brand__name">MYOON</span><span class="brand__rule"></span><span class="brand__product">Seller</span>
+    </div>
+    <nav aria-label="Store sections">
+      <ul class="nav__group">
+        <li><a class="nav__link" href="#" aria-current="page"><svg class="i"><use href="#i-overview"/></svg><span class="nav__text">Overview</span></a></li>
+        <li><a class="nav__link" href="#"><svg class="i"><use href="#i-orders"/></svg><span class="nav__text">Orders</span><span class="nav__count num" title="Orders waiting for you">11</span></a></li>
+        <li><a class="nav__link" href="#"><svg class="i"><use href="#i-products"/></svg><span class="nav__text">Products</span></a></li>
+        <li><a class="nav__link" href="#"><svg class="i"><use href="#i-inventory"/></svg><span class="nav__text">Inventory</span></a></li>
+      </ul>
+      <p class="nav__label">Manage</p>
+      <ul class="nav__group">
+        <li><a class="nav__link" href="#"><svg class="i"><use href="#i-store"/></svg><span class="nav__text">Store settings</span></a></li>
+        <li><a class="nav__link" href="#"><svg class="i"><use href="#i-team"/></svg><span class="nav__text">Team</span></a></li>
+      </ul>
+    </nav>
+    <div class="side__foot">
+      <span class="avatar" aria-hidden="true">OW</span>
+      <div class="who"><div class="who__mail">owner@fixture.invalid</div><div class="who__role">Owner</div></div>
+      <button class="icon-btn" type="button" aria-label="Sign out"><svg class="i"><use href="#i-signout"/></svg></button>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="top">
+      <div class="top__lead">
+        <button class="icon-btn top__menu" type="button" aria-label="Open navigation"><svg class="i"><use href="#i-menu"/></svg></button>
+        <div>
+          <h1>Store overview</h1>
+          <p><span class="open-dot" aria-hidden="true"></span>Open now, 10:30 – 21:00. Figures cover the last 7 days.</p>
+        </div>
+      </div>
+      <button class="store-switch" type="button" aria-label="Switch store: Indigo Loom Studio">
+        <span class="store-switch__mark" aria-hidden="true">I</span>
+        <span>
+          <span class="store-switch__name">Indigo Loom Studio</span>
+          <span class="store-switch__meta"><span class="chip-ok">Approved</span></span>
+        </span>
+        <svg class="i"><use href="#i-down"/></svg>
+      </button>
+    </header>
+
+    <div class="grid">
+      <section class="card metric m1" aria-labelledby="m1">
+        <div class="metric__top"><span class="metric__label" id="m1">Delivered sales</span><span class="metric__icon"><svg class="i"><use href="#i-rupee"/></svg></span></div>
+        <p class="metric__value num">₹14,939</p>
+        <p class="metric__note">From <strong class="num">5</strong> delivered orders</p>
+      </section>
+      <section class="card metric m2" aria-labelledby="m2">
+        <div class="metric__top"><span class="metric__label" id="m2">Orders received</span><span class="metric__icon"><svg class="i"><use href="#i-orders"/></svg></span></div>
+        <p class="metric__value num">22</p>
+        <p class="metric__note"><strong class="num">2</strong> cancelled</p>
+      </section>
+      <section class="card metric m3" aria-labelledby="m3">
+        <div class="metric__top"><span class="metric__label" id="m3">Waiting for you</span><span class="metric__icon"><svg class="i"><use href="#i-action"/></svg></span></div>
+        <p class="metric__value num">11</p>
+        <p class="metric__note"><span class="metric__alert"><svg class="i"><use href="#i-alert"/></svg> 2 cancellation requests</span></p>
+      </section>
+      <section class="card metric m4" aria-labelledby="m4">
+        <div class="metric__top"><span class="metric__label" id="m4">Listed products</span><span class="metric__icon"><svg class="i"><use href="#i-products"/></svg></span></div>
+        <p class="metric__value num">14 <small>of 24</small></p>
+        <p class="metric__note"><strong class="num">8</strong> waiting for MYOON review</p>
+      </section>
+
+      <section class="card sales" aria-labelledby="sales-title">
+        <div class="card__head">
+          <div><h2 class="card__title" id="sales-title">Delivered sales</h2><p class="card__sub">Per day, 13 – 19 Nov</p></div>
+          <div class="sales__head-right">
+            <span class="sample">Sample data</span>
+            <div class="seg" role="group" aria-label="Period"><button type="button" aria-pressed="true">7 days</button><button type="button" aria-pressed="false">30 days</button></div>
+          </div>
+        </div>
+        <div class="sales__body">
+          <div class="sales__total">
+            <div class="sales__figure num">₹14,939</div>
+            <div class="sales__figure-label">Delivered in the last 7 days</div>
+            <ul class="sales__facts">
+              <li>Delivered orders <strong class="num">5</strong></li>
+              <li>Average order <strong class="num">₹2,988</strong></li>
+              <li>Best day <strong>Mon 17 Nov</strong></li>
+            </ul>
+          </div>
+<div class="bars" role="img" aria-label="Sample data: delivered sales per day for 13 to 19 November, highest on Monday 17 November at ₹4,599">
+            <div class="bars__y num" aria-hidden="true"><span style="bottom:100%">₹5k</span><span style="bottom:50%">₹2.5k</span><span style="bottom:0">₹0</span></div>
+            <div class="bars__plot" aria-hidden="true">
+              <div class="bars__col"><span class="bars__bar" style="height:42.9%" title="Thu 13: ₹2,147"></span></div>
+              <div class="bars__col"><span class="bars__bar" style="height:0.6%" title="Fri 14: ₹0"></span></div>
+              <div class="bars__col"><span class="bars__bar" style="height:70.0%" title="Sat 15: ₹3,498"></span></div>
+              <div class="bars__col"><span class="bars__bar" style="height:38.0%" title="Sun 16: ₹1,899"></span></div>
+              <div class="bars__col"><span class="bars__tip num">Mon 17 Nov<strong>₹4,599</strong></span><span class="bars__bar bars__bar--best" style="height:92.0%" title="Mon 17: ₹4,599"></span></div>
+              <div class="bars__col"><span class="bars__bar" style="height:25.9%" title="Tue 18: ₹1,297"></span></div>
+              <div class="bars__col"><span class="bars__bar" style="height:30.0%" title="Today: ₹1,499"></span></div>
+            </div>
+            <div class="bars__x" aria-hidden="true"><span>Thu 13</span><span>Fri 14</span><span>Sat 15</span><span>Sun 16</span><span class="is-best">Mon 17</span><span>Tue 18</span><span>Today</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card pipe" aria-labelledby="pipe-title">
+        <div class="card__head">
+          <div><h2 class="card__title" id="pipe-title">Order pipeline</h2><p class="card__sub">Last 7 days, by status</p></div>
+        </div>
+        <ul class="pipe__list">
+          <li class="pipe__row"><span class="pipe__label">New</span><span class="pipe__count num">5</span><span class="pipe__track"><span class="pipe__fill" style="width:100%;display:block"></span></span></li>
+          <li class="pipe__row"><span class="pipe__label">Confirmed</span><span class="pipe__count num">3</span><span class="pipe__track"><span class="pipe__fill" style="width:60%;display:block"></span></span></li>
+          <li class="pipe__row"><span class="pipe__label">Packing</span><span class="pipe__count num">3</span><span class="pipe__track"><span class="pipe__fill" style="width:60%;display:block"></span></span></li>
+          <li class="pipe__row"><span class="pipe__label">Ready for collection</span><span class="pipe__count num">3</span><span class="pipe__track"><span class="pipe__fill" style="width:60%;display:block"></span></span></li>
+          <li class="pipe__row"><span class="pipe__label">Out for delivery</span><span class="pipe__count num">1</span><span class="pipe__track"><span class="pipe__fill" style="width:20%;display:block"></span></span></li>
+          <li class="pipe__row"><span class="pipe__label">Delivered</span><span class="pipe__count num">5</span><span class="pipe__track"><span class="pipe__fill pipe__fill--done" style="width:100%;display:block"></span></span></li>
+          <li class="pipe__row"><span class="pipe__label">Cancelled</span><span class="pipe__count num">2</span><span class="pipe__track"><span class="pipe__fill pipe__fill--off" style="width:40%;display:block"></span></span></li>
+        </ul>
+        <div class="card__foot">
+          <p class="pipe__note"><svg class="i"><use href="#i-alert"/></svg>2 cancellation requests</p>
+          <a class="link" href="#">Open orders<svg class="i"><use href="#i-right"/></svg></a>
+        </div>
+      </section>
+
+      <section class="card orders" aria-labelledby="orders-title">
+        <div class="card__head">
+          <div><h2 class="card__title" id="orders-title">Recent orders</h2><p class="card__sub">Customer contact details are not shown to sellers</p></div>
+          <a class="link" href="#">View all orders<svg class="i"><use href="#i-right"/></svg></a>
+        </div>
+        <table class="table">
+          <thead><tr><th>Order</th><th>Placed</th><th class="r">Total</th><th class="col-pay">Payment</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td><a class="ref" href="#">MY-20261112-FX01</a><span class="items num">1 item</span></td><td class="muted col-placed">6 min ago</td><td class="r num col-total">₹1,299</td><td class="col-pay muted">Cash on delivery</td><td class="col-status"><span class="status"><span class="dot dot--new"></span>New</span></td></tr>
+            <tr><td><a class="ref" href="#">MY-20261112-FX02</a><span class="items num">3 items</span></td><td class="muted col-placed">18 min ago</td><td class="r num col-total">₹3,846</td><td class="col-pay muted">Paid online</td><td class="col-status"><span class="status"><span class="dot dot--new"></span>New</span></td></tr>
+            <tr><td><a class="ref" href="#">MY-20261112-FX03</a><span class="items num">2 items</span></td><td class="muted col-placed">41 min ago</td><td class="r num col-total">₹1,947</td><td class="col-pay muted">Cash on delivery</td><td class="col-status"><span class="status"><span class="dot dot--new"></span>New</span></td></tr>
+            <tr><td><a class="ref" href="#">MY-20261112-FX04</a><span class="items num">1 item</span></td><td class="muted col-placed">1 hour ago</td><td class="r num col-total">₹4,599</td><td class="col-pay muted">Cash on delivery</td><td class="col-status"><span class="status"><span class="dot dot--work"></span>Confirmed</span></td></tr>
+            <tr><td><a class="ref" href="#">MY-20261112-FX05</a><span class="items num">2 items</span></td><td class="muted col-placed">2 hours ago</td><td class="r num col-total">₹3,698</td><td class="col-pay muted">Cash on delivery</td><td class="col-status"><span class="status"><span class="dot dot--work"></span>Confirmed</span></td></tr>
+            <tr><td><a class="ref" href="#">MY-20261112-FX06</a><span class="items num">1 item</span></td><td class="muted col-placed">2 hours ago</td><td class="r num col-total">₹3,499</td><td class="col-pay muted">Cash on delivery</td><td class="col-status"><span class="status"><span class="dot dot--work"></span>Packing</span><span class="flag">Cancel requested</span></td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="card stock" aria-labelledby="stock-title">
+        <div class="card__head">
+          <div><h2 class="card__title" id="stock-title">Stock to check</h2><p class="card__sub">Sold out or nearly out</p></div>
+        </div>
+        <ul class="stock__list">
+          <li class="stock__row"><div><div class="stock__name">Handloom cotton kurta</div><div class="stock__variant">Indigo / L</div></div><span class="stock__state stock__state--out">Sold out</span></li>
+          <li class="stock__row"><div><div class="stock__name">Kalamkari printed saree</div><div class="stock__variant">One size</div></div><span class="stock__state stock__state--out">Sold out</span></li>
+          <li class="stock__row"><div><div class="stock__name">Quilted cotton jacket</div><div class="stock__variant">Navy / L</div></div><span class="stock__state stock__state--out">Sold out</span></li>
+          <li class="stock__row"><div><div class="stock__name">Linen co-ord set</div><div class="stock__variant">Sand / L</div></div><span class="stock__state stock__state--low num">1 left</span></li>
+          <li class="stock__row"><div><div class="stock__name">Hand-embroidered yoke kurta</div><div class="stock__variant">White / XL</div></div><span class="stock__state stock__state--low num">1 left</span></li>
+        </ul>
+        <div class="card__foot">
+          <span class="muted" style="font-size:12.5px">1 more item</span>
+          <a class="link" href="#">Open inventory<svg class="i"><use href="#i-right"/></svg></a>
+        </div>
+      </section>
+    </div>
+
+    <p class="foot">Figures calculated by the server at 19 Nov, 9:54 pm. Prototype: the daily sales chart uses sample data.</p>
+  </div>
+</div>
+
+<nav class="bottom" aria-label="Store sections">
+  <a href="#" aria-current="page"><svg class="i"><use href="#i-overview"/></svg>Overview</a>
+  <a href="#"><svg class="i"><use href="#i-orders"/></svg>Orders</a>
+  <a href="#"><svg class="i"><use href="#i-products"/></svg>Products</a>
+  <a href="#"><svg class="i"><use href="#i-inventory"/></svg>Inventory</a>
+  <a href="#"><svg class="i"><use href="#i-more"/></svg>More</a>
+</nav>
+</body>
+</html>

@@ -1,0 +1,22 @@
+%% Future (large-scale) shape: the transactional core stays a monolith; only components with a different scaling profile are extracted. PROPOSED, evidence-gated.
+flowchart TB
+  CLIENTS["Customer / Seller / Rider / Admin apps"]
+  subgraph CORE["Transactional core (unchanged contracts)"]
+    API["Data API + RPC contracts"]
+    PG[("Primary Postgres<br/>identity, access, catalog, inventory,<br/>checkout, orders, payments, ledger")]
+    RR[("Read replicas<br/>reporting, admin, seller dashboards")]
+  end
+  OB["Outbox / queues"]
+  subgraph EXTRACTED["Extracted only when a trigger is met"]
+    DISP["Dispatch + rider location service<br/>own store, consumes order events,<br/>calls orders.transition RPC"]
+    SRCH["Search engine<br/>indexes product.published events"]
+    NOTI["Notification service"]
+    WH[("Analytics warehouse via CDC")]
+  end
+  CLIENTS --> API --> PG
+  PG --> RR
+  PG --> OB
+  OB --> DISP & SRCH & NOTI
+  PG -.->|CDC| WH
+  CLIENTS -->|"search queries"| SRCH
+  CLIENTS -->|"rider pings"| DISP

@@ -1,0 +1,23 @@
+{
+  "name": "@myoon/contracts",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Framework-free MYOON domain types, Zod schemas, error mapping and RPC catalog shared by the seller portal and admin panel.",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run",
+    "verify": "npm run typecheck && npm run test"
+  },
+  "dependencies": {
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "typescript": "6.0.3",
+    "vitest": "5.1.0"
+  }
+}

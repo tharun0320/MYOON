@@ -1,0 +1,566 @@
+{
+  "ranAt": "2026-11-29T06:03:35.693Z",
+  "apiUrl": "http://127.0.0.1:54321",
+  "results": [
+    {
+      "name": "anonymous call refused: seller_application_get",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "anonymous call refused: seller_application_save",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "anonymous call refused: seller_application_submit",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "anonymous call refused: seller_application_withdraw",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "anonymous call refused: seller_tax_identity_get",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "anonymous call refused: seller_tax_identity_clear",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "anonymous call refused: seller_agreement_current",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "anonymous PAN function call refused (401)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "a seller cannot call the service-only PAN writer directly",
+      "pass": true,
+      "detail": "42501"
+    },
+    {
+      "name": "private schema not exposed",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "a customer without a seller account cannot start an application",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "no application yet",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "draft created (revision 1) with one history event",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "verified business email and phone are used, a typed email is ignored",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "the same request again: same answer, no second draft",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "the same request id with different content is refused",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "a second application cannot be started",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "content cannot set or smuggle: status",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "content cannot set or smuggle: resultingStoreId",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "content cannot set or smuggle: gstinVerification",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "content cannot set or smuggle: wrong type",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "a GSTIN with a wrong check digit is refused",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "a real-looking (non-synthetic) GSTIN is refused locally",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "\"no GST\" together with a GSTIN is refused",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "unknown store category is refused",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "overlapping opening hours are refused",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Sunday-night hours that run past midnight into Monday-morning hours are refused",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "the refused saves changed nothing",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "full GST-path content saved (revision 2), overnight hours accepted",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "stale revision refused, nothing overwritten",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "three tabs saving at once: exactly one wins, the others are told",
+      "pass": true,
+      "detail": "ok,REVISION_MISMATCH,REVISION_MISMATCH"
+    },
+    {
+      "name": "hours replaced, not appended",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "submit refuses an incomplete application and says what is missing",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "submit refuses an agreement version that is not the current one",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "two submits at once: exactly one succeeds",
+      "pass": true,
+      "detail": "ok,APPLICATION_UNDER_REVIEW"
+    },
+    {
+      "name": "submitted: status, agreement version, verified contact snapshot, history",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "submitting created NO store, membership, store hours or tax profile",
+      "pass": true,
+      "detail": "2/3/0/0"
+    },
+    {
+      "name": "seller_context: application submitted, still zero memberships",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "a submitted application cannot be edited or submitted again",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "reviewer-only fields untouched by the applicant",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "browser cannot insert",
+      "pass": true,
+      "detail": "42501"
+    },
+    {
+      "name": "browser cannot update status",
+      "pass": true,
+      "detail": "42501"
+    },
+    {
+      "name": "browser cannot update reviewer field",
+      "pass": true,
+      "detail": "42501"
+    },
+    {
+      "name": "browser cannot delete",
+      "pass": true,
+      "detail": "42501"
+    },
+    {
+      "name": "browser cannot insert hours",
+      "pass": true,
+      "detail": "42501"
+    },
+    {
+      "name": "browser cannot insert history",
+      "pass": true,
+      "detail": "42501"
+    },
+    {
+      "name": "non-GST draft saved",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "a seller without GST cannot submit without PAN details",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "a real-looking PAN is refused locally (synthetic only)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "a non-test Enrolment ID is refused locally",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "nothing stored by the refused attempts",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "PAN saved; only the mask comes back",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "database row holds no plaintext PAN",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ciphertext 26 bytes (10 + 16-byte tag), 12-byte nonce, key versions 1",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ciphertext decrypts with the key to the PAN (proves it is real AES-256-GCM)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ciphertext is bound to its seller: decrypting as another seller fails",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "duplicate-detection HMAC uses the SEPARATE key, not a bare hash",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "the same PAN request again: same answer, nothing re-written",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "a stale PAN revision is refused",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "re-saving the same PAN uses a fresh nonce (unique nonces)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "name changed while keeping the stored PAN",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "another seller cannot read this PAN record",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "non-GST application submits once PAN details exist",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "03D: the submission keeps its own PAN snapshot (same ciphertext, four-character mask)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "PAN cannot be changed or cleared while the application is under review",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "seller A cannot see seller B's application",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "seller A cannot save into seller B's application",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "seller A cannot submit or withdraw seller B's application",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "seller A cannot read seller B's opening hours or history",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "same GSTIN as another seller: submission still accepted",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "same GSTIN: flagged for the reviewer",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "flags are invisible to sellers",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "withdraw: application closed with history",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "after withdrawing, a new draft may be started (D12)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "same PAN as another seller: accepted and flagged (matched by HMAC, nothing decrypted)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "D9: a seller without GST cannot be approved before the Enrolment ID is verified",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "a store can only be linked to an approved application",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "after enrolment verification the (simulated) approval is allowed",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "approval by itself created no store or membership (that is the future admin step)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "an approved seller cannot open a second application (D12)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "history is append-only, even for the database owner",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "more than 60 changes in 10 minutes are refused",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "the limit resets after 10 minutes",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "03D: after withdrawing, a new application starts and the old one stays as history",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "03D: submit (GST)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "03D: a reviewer message that contains a PAN is refused by the database",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "03D: feedback on a seven-screen field (landmark) reaches the seller",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "03D: changing the address resets location verification; GSTIN verification stays",
+      "pass": true,
+      "detail": "verified/not_verified/unverified"
+    },
+    {
+      "name": "03D: changing the GSTIN resets GSTIN verification",
+      "pass": true,
+      "detail": "unverified/not_verified/unverified"
+    },
+    {
+      "name": "03D: changing the legal name resets GSTIN verification",
+      "pass": true,
+      "detail": "unverified/not_verified/unverified"
+    },
+    {
+      "name": "03D: switching to non-GST clears the GST legal name on the server, even when a stale one is sent",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "03D: a seller without GST cannot submit without the eligibility declaration",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "03D: an unknown declaration version is refused",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "03D: the declaration is recorded with its version and time",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "03D: resubmitted as non-GST with a PAN another seller uses: flagged",
+      "pass": true,
+      "detail": "duplicate_pan,duplicate_pan"
+    },
+    {
+      "name": "03D (D9): an Enrolment ID cannot be verified while it is blank",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "03D: feedback may point at the Enrolment ID",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "03D: an Enrolment ID typed after submission cannot be verified until it is resubmitted (reviewer checks what was submitted)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "03D: resubmitted with the Enrolment ID",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "03D: changing the Enrolment ID afterwards resets its verification",
+      "pass": true,
+      "detail": "unverified/not_verified/unverified"
+    },
+    {
+      "name": "03D: a refused switch to GST changes nothing (PAN kept, verification kept)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "03D: two switches to GST at once: exactly one wins",
+      "pass": true,
+      "detail": "ok,REVISION_MISMATCH"
+    },
+    {
+      "name": "03D: switching to GST removes the working PAN in the same change and resets enrolment verification",
+      "pass": true,
+      "detail": "unverified/not_verified/unverified"
+    },
+    {
+      "name": "03D: what the earlier submission relied on is kept (snapshot)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "03D: retrying the same switch (lost answer) returns the same result and changes nothing",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "03D: resubmitting as GST recalculates flags (old PAN flags gone)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "03D: no stored PAN mask longer than four characters",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "03D: a rejected seller may start a new application",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "03D: the rejected application and its history are kept",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "03D: seller_application_get now returns the new draft",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "every applicant function is SECURITY DEFINER with an empty search_path",
+      "pass": true,
+      "detail": "7"
+    },
+    {
+      "name": "RLS enabled and forced on all seven new tables",
+      "pass": true,
+      "detail": ""
+    }
+  ]
+}

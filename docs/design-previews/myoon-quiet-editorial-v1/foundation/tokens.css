@@ -1,0 +1,100 @@
+/*
+ * MYOON seller design foundation — "Quiet Editorial Commerce".
+ *
+ * Tokens only. Nothing here is specific to one screen, so any future page can import this
+ * file with base.css and components.css and stay in the same visual system.
+ *
+ * Contrast figures are WCAG 2 ratios, measured against the surface they are used on.
+ */
+:root {
+  /* ---- Colour: palette (owner brief) ---- */
+  --palette-canvas: #f6f7f5;
+  --palette-surface: #ffffff;
+  --palette-ink: #24242b;
+  --palette-ink-soft: #6b6d75;
+  --palette-purple: #433b88;
+  --palette-purple-dark: #352e70;
+  --palette-purple-darker: #29235a;
+  --palette-lilac: #e8e7f1;
+  --palette-teal: #007a7d;
+  --palette-line: #e1e3e5;
+  --palette-line-strong: #878a93;
+  --palette-red: #b3261e;
+  --palette-red-soft: #fbeceb;
+
+  /* ---- Colour: roles (use these in components) ---- */
+  --color-canvas: var(--palette-canvas); /* page ground */
+  --color-surface: var(--palette-surface); /* form ground, inputs */
+  --color-text: var(--palette-ink); /* 14.3:1 on canvas, 15.4:1 on surface */
+  --color-text-secondary: var(--palette-ink-soft); /* 4.8:1 on canvas, 5.2:1 on surface. Not for use on lilac (4.2:1) */
+  --color-brand: var(--palette-purple); /* actions, links, focus. 9.5:1 on surface */
+  --color-brand-hover: var(--palette-purple-dark);
+  --color-brand-active: var(--palette-purple-darker);
+  --color-on-brand: #ffffff; /* 9.5:1 on brand */
+  --color-brand-quiet: var(--palette-lilac); /* quiet fills: notes, selected state. Text on it: --color-text (12.6:1) or --color-brand (7.7:1) */
+  --color-positive: var(--palette-teal); /* confirmed states. 5.2:1 on surface */
+  --color-border: var(--palette-line); /* dividers and resting outlines of non-interactive areas */
+  --color-border-control: var(--palette-line-strong); /* input outlines. 3.5:1 on surface, 3.2:1 on canvas (WCAG 1.4.11) */
+  --color-danger: var(--palette-red); /* 6.5:1 on surface */
+  --color-danger-quiet: var(--palette-red-soft);
+  --color-disabled-fill: #e7e8ea;
+  --color-disabled-text: #6b6d75;
+
+  /* ---- Type ---- */
+  --font-ui: 'Manrope', 'Segoe UI', system-ui, -apple-system, sans-serif; /* labels, inputs, buttons, body */
+  --font-display: 'Newsreader', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif; /* one heading per screen */
+
+  --text-xs: 0.8125rem; /* 13: fine print, never below this */
+  --text-sm: 0.875rem; /* 14: labels, helper text, links */
+  --text-md: 1rem; /* 16: inputs, buttons, body. Inputs never go below 16 (no zoom on iOS) */
+  --text-lg: 1.125rem; /* 18: lead paragraph */
+  --text-xl: 1.375rem; /* 22: section titles in the UI face */
+  --display-sm: 2.5rem; /* 40: display heading, phones */
+  --display-md: 3.5rem; /* 56: display heading, tablets */
+  --display-lg: 5rem; /* 80: display heading, desktop */
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  --leading-display: 1;
+  --leading-snug: 1.3;
+  --leading-body: 1.5;
+  --tracking-display: -0.022em;
+  --tracking-ui: -0.006em;
+  --tracking-wordmark: 0.16em;
+
+  /* ---- Space: 4px base, 8px rhythm ---- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+
+  /* ---- Controls ---- */
+  --control-height: 52px; /* inputs and primary buttons */
+  --control-height-compact: 44px; /* smallest touch target used anywhere */
+  --control-padding-x: 16px;
+  --control-border-width: 1px;
+  --form-width: 384px; /* one comfortable form column */
+
+  /* ---- Shape: tailored, not soft ---- */
+  --radius-control: 4px;
+  --radius-surface: 6px;
+  --radius-mark: 8px; /* the MYOON mark only */
+
+  /* ---- Focus ---- */
+  --focus-width: 2px;
+  --focus-offset: 2px;
+  --focus-color: var(--color-brand);
+
+  /* ---- Motion: only in answer to an action ---- */
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --duration-fast: 120ms; /* hover, press */
+  --duration-base: 220ms; /* a step of the form replacing another */
+}

@@ -1,0 +1,216 @@
+{
+  "ranAt": "2026-11-29T06:08:08.031Z",
+  "apiUrl": "http://127.0.0.1:54321",
+  "results": [
+    {
+      "name": "API is local",
+      "pass": true,
+      "detail": "http://127.0.0.1:54321"
+    },
+    {
+      "name": "local phone provider on, confirmations on",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "local email provider still on",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "registered seller: valid OTP creates a session",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "invalid OTP is refused, no session",
+      "pass": true,
+      "detail": "403 otp_expired"
+    },
+    {
+      "name": "correct OTP still works after a wrong one",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "replay of a used code (fixed test OTP)",
+      "pass": true,
+      "detail": "ACCEPTED: fixed test OTPs are reusable by design; real OTPs are single-use"
+    },
+    {
+      "name": "unknown number: OTP request refused by server (adapter shows the same screen)",
+      "pass": true,
+      "detail": "422 otp_disabled"
+    },
+    {
+      "name": "unknown number: verification gives no session",
+      "pass": true,
+      "detail": "403 otp_expired"
+    },
+    {
+      "name": "unknown number: no auth user created",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "total auth users unchanged by returning sign-in",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "resend within 60 s is refused",
+      "pass": true,
+      "detail": "429 over_sms_send_rate_limit"
+    },
+    {
+      "name": "owner: one active membership, role owner, store A",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "seller_context returns only contract fields",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "manager: role manager, store A only",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "staff: role staff, store A only",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "customer: signed in but no seller memberships",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "no one sees store B in seller_context",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "store_staff: owner reads only own row",
+      "pass": true,
+      "detail": "1 rows"
+    },
+    {
+      "name": "store_staff: customer reads nothing",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "customer cannot grant self a membership",
+      "pass": true,
+      "detail": "42501"
+    },
+    {
+      "name": "staff cannot promote self to owner",
+      "pass": true,
+      "detail": "42501"
+    },
+    {
+      "name": "manager cannot delete memberships",
+      "pass": true,
+      "detail": "42501"
+    },
+    {
+      "name": "memberships unchanged in database",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "seller_context rejects a client-supplied user id",
+      "pass": true,
+      "detail": "PGRST202"
+    },
+    {
+      "name": "anonymous seller_context call refused",
+      "pass": true,
+      "detail": "42501"
+    },
+    {
+      "name": "anonymous store_staff read refused",
+      "pass": true,
+      "detail": "42501"
+    },
+    {
+      "name": "seller_context is SECURITY DEFINER with empty search_path",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "seller_context EXECUTE only for authenticated (+ owner/service roles)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "RLS enabled and forced on store_staff",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "session refresh issues a new access token",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "session restored from storage in a new client",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "restored session can call seller_context",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "logout clears stored session",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "logged-out refresh token is rejected",
+      "pass": true,
+      "detail": "refresh_token_not_found"
+    },
+    {
+      "name": "other sessions of the same user survive a local logout",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "customer app: email sign-up still works",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "customer app: email password sign-in still works",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "customer app: phone OTP sign-up (default shouldCreateUser) still works",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "customer app: profile row created for the new phone user",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "new customer has no seller access",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "code used 65 s after request (local default expiry)",
+      "pass": true,
+      "detail": "ACCEPTED: fixed test OTP did not expire at 65 s"
+    }
+  ]
+}

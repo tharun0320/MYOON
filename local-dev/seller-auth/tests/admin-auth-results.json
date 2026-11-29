@@ -1,0 +1,68 @@
+{
+  "results": [
+    {
+      "name": "anonymous context and employee mutations are refused",
+      "pass": true
+    },
+    {
+      "name": "operator bootstraps the first synthetic Super Admin through Mailpit",
+      "pass": true
+    },
+    {
+      "name": "password login rejects an incorrect password and requires MFA for protected reads",
+      "pass": true
+    },
+    {
+      "name": "legacy super-admin authority and direct employee table access are absent",
+      "pass": true
+    },
+    {
+      "name": "an ordinary customer cannot self-promote or be invited over their existing Auth identity",
+      "pass": true
+    },
+    {
+      "name": "a real seller phone session has no employee access",
+      "pass": true
+    },
+    {
+      "name": "Super Admin invites both separate employee roles and Mailpit tokens are single-use",
+      "pass": true
+    },
+    {
+      "name": "an expired pending invitation cannot open an employee session and can be replaced cleanly",
+      "pass": true
+    },
+    {
+      "name": "actual TOTP enrollment, rejection and verification yield independent role capabilities",
+      "pass": true
+    },
+    {
+      "name": "signed stale MFA and token refresh cannot authorize a sensitive employee operation",
+      "pass": true
+    },
+    {
+      "name": "idle and absolute expiry are server-enforced and an old token cannot restart its admin session",
+      "pass": true
+    },
+    {
+      "name": "self-role edits and a second first-Super-Admin bootstrap are denied",
+      "pass": true
+    },
+    {
+      "name": "concurrent permission changes allow one write and old tokens lose admin access",
+      "pass": true
+    },
+    {
+      "name": "browser routes, local sign-in, MFA and accessibility checks",
+      "pass": true
+    },
+    {
+      "name": "controlled recovery kills prior access, retires the old password and requires new TOTP",
+      "pass": true
+    },
+    {
+      "name": "revocation and sign-out reject existing access tokens",
+      "pass": true
+    }
+  ]
+}

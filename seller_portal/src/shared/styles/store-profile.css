@@ -1,0 +1,301 @@
+/*
+ * /onboarding/store — Screen 3 of seller onboarding (Store profile).
+ * Everything else (header, rail, card, inputs, sections, footer) comes from business-tax.css
+ * through the shared onboarding frame, so Screen 3 looks exactly like the approved Screen 2.
+ * This file adds only what Screen 3 needs: the business-type select, the category picker and
+ * the two separate image boxes. Same palette and contrast rules as business-tax.css.
+ */
+
+/* ---------- Business type: a native select styled like the inputs ---------- */
+.bt .sp-select {
+  padding-right: 48px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%235b6578' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-position: right 16px center;
+  background-repeat: no-repeat;
+  cursor: pointer;
+}
+.bt .sp-select:invalid,
+.bt .sp-select option[value=''] {
+  color: var(--c-muted-strong);
+}
+
+/* ---------- What will you sell? ---------- */
+.sp-categories {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+/* The group takes focus only as a fallback; its checkboxes show their own focus ring. */
+.sp-categories:focus {
+  outline: none;
+}
+.sp-categories legend {
+  margin-bottom: 2px;
+  padding: 0;
+}
+.sp-search {
+  position: relative;
+  max-width: 420px;
+  color: var(--c-muted-strong);
+}
+.sp-search svg {
+  position: absolute;
+  top: 50%;
+  left: 16px;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+.bt .sp-search__input {
+  height: 46px;
+  padding-left: 44px;
+  font-size: 1rem;
+  font-weight: 400;
+}
+.sp-search__input::-webkit-search-cancel-button {
+  cursor: pointer;
+}
+/* One quiet checklist inside a single border, not a wall of tiles. */
+.sp-categories__list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2px 16px;
+  margin: 4px 0 0;
+  padding: 8px;
+  border: 1px solid var(--c-border);
+  border-radius: 10px;
+  background: var(--c-surface-raised);
+  list-style: none;
+}
+.sp-category {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  color: var(--c-text);
+  font-size: 0.9375rem;
+  line-height: 1.35;
+  cursor: pointer;
+  transition: background-color 120ms;
+}
+.sp-category:hover {
+  background: var(--c-surface);
+}
+.sp-category.is-checked {
+  background: var(--c-primary-soft);
+  font-weight: 600;
+}
+.sp-category:has(input:focus-visible) {
+  outline: 2px solid var(--c-primary);
+  outline-offset: 2px;
+}
+.sp-category input {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--c-primary);
+}
+.sp-category input:focus-visible {
+  outline: none;
+}
+.sp-categories__none {
+  margin: 0;
+  padding: 14px;
+  border: 1px dashed var(--c-border);
+  border-radius: var(--bt-radius);
+  color: var(--c-muted-strong);
+  font-size: 0.9375rem;
+}
+.sp-categories__summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 16px;
+  color: var(--c-muted-strong);
+  font-size: 0.9375rem;
+}
+.sp-categories__summary strong {
+  color: var(--c-text);
+  font-weight: 600;
+}
+
+/* ---------- Store images: two separate boxes ---------- */
+.sp-uploads {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(16px, 1.8vw, 28px);
+}
+.sp-upload {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid var(--c-border);
+  border-radius: 14px;
+  background: var(--c-surface-raised);
+}
+.sp-upload.has-error {
+  border-color: var(--c-danger);
+}
+.sp-upload__preview {
+  flex: none;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border: 1px dashed var(--c-accent);
+  border-radius: 10px;
+  background: var(--c-bg);
+  color: var(--c-muted-strong);
+}
+.sp-upload--logo .sp-upload__preview {
+  width: 112px;
+  height: 112px;
+}
+.sp-upload--storefront .sp-upload__preview {
+  width: 168px;
+  height: 112px;
+}
+.sp-upload__preview img {
+  width: 100%;
+  height: 100%;
+}
+.sp-upload--logo .sp-upload__preview img {
+  padding: 8px;
+  object-fit: contain;
+}
+.sp-upload--storefront .sp-upload__preview img {
+  object-fit: cover;
+}
+.sp-upload__body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  min-width: 0;
+}
+.sp-upload__title {
+  margin: 0;
+  color: var(--c-text);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.sp-upload__desc {
+  margin: 0;
+  color: var(--c-muted-strong);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+.sp-upload__input {
+  display: none;
+}
+.sp-upload__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  margin-top: 6px;
+  padding: 0 18px;
+  border: 1px solid var(--c-primary);
+  border-radius: var(--bt-radius);
+  background: var(--c-surface-raised);
+  color: var(--c-primary);
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 120ms;
+}
+.sp-upload__button:hover:not(:disabled) {
+  background: var(--c-primary-soft);
+}
+.sp-upload__button:disabled {
+  color: var(--c-muted-strong);
+  border-color: var(--c-muted);
+  cursor: not-allowed;
+}
+.sp-upload__file {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  max-width: 100%;
+  margin-top: 6px;
+}
+.sp-upload__name {
+  max-width: 100%;
+  overflow: hidden;
+  color: var(--c-text);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* A quiet line of text, not a badge or a warning. */
+.sp-upload__state {
+  color: var(--c-muted-strong);
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+.sp-upload__actions {
+  display: flex;
+  gap: 18px;
+  width: 100%;
+}
+.bt .sp-upload__remove {
+  color: var(--c-danger);
+  text-decoration-color: currentColor;
+}
+.sp-upload__rules {
+  margin: 0;
+  color: var(--c-muted-strong);
+  font-size: 0.8125rem;
+}
+
+/* ---------- Footer: Back sits beside the primary action ---------- */
+.bt .sp-back {
+  min-width: 140px;
+}
+
+/* ---------- Laptops and below: images stack, categories in two columns ---------- */
+@media (max-width: 1279px) {
+  .sp-uploads {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sp-categories__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ---------- Phones ---------- */
+@media (max-width: 639px) {
+  .sp-search {
+    max-width: none;
+  }
+  .sp-upload {
+    flex-direction: column;
+    gap: 14px;
+    padding: 16px;
+  }
+  .sp-upload--storefront .sp-upload__preview {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+  .bt .sp-back {
+    width: 100%;
+    min-width: 0;
+  }
+}
+@media (max-width: 419px) {
+  .sp-categories__list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

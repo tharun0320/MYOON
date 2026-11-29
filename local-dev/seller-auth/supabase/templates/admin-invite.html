@@ -1,0 +1,9 @@
+{{ if eq .RedirectTo "http://localhost:5175/accept-invite" }}
+<h1>Your MYOON Admin invitation</h1>
+<p>Accept the invitation to set your employee account password. Sign in afterward to set up your authenticator app.</p>
+<p><a href="http://localhost:5175/accept-invite?token_hash={{ .TokenHash }}">Accept invitation</a></p>
+<p>If you did not expect this invitation, contact your MYOON administrator.</p>
+{{ else }}
+<h1>Your MYOON invitation</h1>
+<p><a href="{{ .ConfirmationURL }}">Accept invitation</a></p>
+{{ end }}

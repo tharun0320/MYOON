@@ -1,0 +1,1050 @@
+[
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\core\\preview\\v2\\v2_preview_app.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\core\\preview\\v2\\v2_preview_app.dart",
+    "adapted": true,
+    "source_sha256": "cbba343851ec60f47ab13390c5dc7f472a71613571ee9f7384d7f38070ae403e",
+    "destination_sha256": "e633b7378470254f14598c733a7e9fe24c777fc3666502fa1d3ed4562468f9e1",
+    "legacy_source_unchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\features\\auth\\presentation\\providers\\auth_provider.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\features\\auth\\presentation\\providers\\auth_provider.dart",
+    "adapted": true,
+    "source_sha256": "17c4fd457c42c4db8f0ff74d06f99f78a4f1925e4763a71861f4382cda08f42b",
+    "destination_sha256": "6918fc643d43a2d9aa98dabdea79a2a117f4440c204903b1ded401163e433fa7",
+    "legacy_source_unchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\features\\auth\\domain\\auth_state.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\features\\auth\\domain\\auth_state.dart",
+    "adapted": true,
+    "source_sha256": "a018720b9bb01abe1a4d881894b810911e2782bc18cbd071e19a2c3cf70837e6",
+    "destination_sha256": "9449267e4fa053af1f122a2a68572d64138eecc9703285080f19c15a674ded11",
+    "legacy_source_unchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\features\\auth\\data\\models\\user_model.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\features\\auth\\data\\models\\user_model.dart",
+    "adapted": true,
+    "source_sha256": "12afa95bdbd3be3a96ead1ca0a94e8348924e3110d430a1626714804443053c8",
+    "destination_sha256": "bc2b3ed474f7c57ac42c2c693b133d1fa3ea7c7901828cd1f625895f1acbdeba",
+    "legacy_source_unchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\features\\auth\\data\\models\\user_model.freezed.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\features\\auth\\data\\models\\user_model.freezed.dart",
+    "adapted": true,
+    "source_sha256": "ede3d1c5094910388ccfb5accd450ea568a1bff3193a5542abcdff9f1309b1a3",
+    "destination_sha256": "5ef553a46121248a949609efce26a306c58873303709c638a12e110e587e474b",
+    "legacy_source_unchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\features\\auth\\data\\models\\user_model.g.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\features\\auth\\data\\models\\user_model.g.dart",
+    "adapted": true,
+    "source_sha256": "ea23335196d8e18a9fed7ff29c0ba914df20452b5daaa5ca4822525baa8ca792",
+    "destination_sha256": "e379aa501bb985659fd9ee69d5a5f2204510460d79fd6f29bdee9a89073d491c",
+    "legacy_source_unchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\features\\auth\\domain\\auth_repository.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\features\\auth\\domain\\auth_repository.dart",
+    "adapted": true,
+    "source_sha256": "c5640915e7480b08442fd96eefa04d6fc2d212245636ce7abbfe72bd335850b2",
+    "destination_sha256": "54eab65ddb65234bb351fa212e37a45f7769e33d8b5a6ad2f8782e39019fad93",
+    "legacy_source_unchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\features\\auth\\presentation\\screens\\login_screen.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\features\\auth\\presentation\\screens\\login_screen.dart",
+    "adapted": true,
+    "source_sha256": "704e826f4a33dae437ba6fdc5113f2c25b8d3f123fcb5aa7efc667ba6dae4637",
+    "destination_sha256": "f8a58eec38ddf40dd94f9f8b955ec8d5b0e66a9c30969883fa73baa906bc7a02",
+    "legacy_source_unchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\core\\theme\\app_colors.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\core\\theme\\app_colors.dart",
+    "adapted": false,
+    "source_sha256": "8b62aff8d9a00f5a248fd71983b5c79c09e4f0ca49ddb1cb09fb7ad9da224dd3",
+    "destination_sha256": "8b62aff8d9a00f5a248fd71983b5c79c09e4f0ca49ddb1cb09fb7ad9da224dd3",
+    "legacy_source_unchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\core\\widgets\\entrance_transition.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\core\\widgets\\entrance_transition.dart",
+    "adapted": true,
+    "source_sha256": "2e63722582daa0ff1097ae28a372cbb50e4328467b38a3681bc42bd1973aba29",
+    "destination_sha256": "040fdb10e3bec70a8d28b0d110c917a42215483352b9aee339c12f50fb76afc7",
+    "legacy_source_unchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\features\\auth\\presentation\\widgets\\app_mark.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\features\\auth\\presentation\\widgets\\app_mark.dart",
+    "adapted": true,
+    "source_sha256": "c74af790c9abb30d4e8c325b2d97153e76d4586e7104b587e5a34ef3479300bc",
+    "destination_sha256": "b4207eda19c08e15b37e0ae1817274ab264c8caebdf0135e3bfecf4a59927563",
+    "legacy_source_unchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\features\\auth\\presentation\\widgets\\auth_header.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\features\\auth\\presentation\\widgets\\auth_header.dart",
+    "adapted": true,
+    "source_sha256": "92b0093d313dfa0c1a7f6704e7810f4e4f4a4c4268e0a2e74b4fdf35ba009ca0",
+    "destination_sha256": "9abe9b09f095d236e3dca76326b1382d9efadfab10905859bac878e7ea9a19dd",
+    "legacy_source_unchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\features\\auth\\presentation\\widgets\\primary_auth_button.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\features\\auth\\presentation\\widgets\\primary_auth_button.dart",
+    "adapted": true,
+    "source_sha256": "f44c37ad51f3a59c1555ec61aa9ef7e9d822fc4003e15eaef3893f42b04cd761",
+    "destination_sha256": "90ddfb9d32fff982660a0b17606ca47451eb0285f7c96ac76764196aa5fef617",
+    "legacy_source_unchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\features\\auth\\presentation\\widgets\\auth_divider.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\features\\auth\\presentation\\widgets\\auth_divider.dart",
+    "adapted": true,
+    "source_sha256": "77355a5b1095ac04f8c06fe020b0cbe3d072b7d9e3b9d84757c099283b021cea",
+    "destination_sha256": "e323ec1c515bd7c8ed5290940ac6216b3c840b7ea629b1611173fb816d164f11",
+    "legacy_source_unchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\features\\auth\\presentation\\widgets\\social_auth_button.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\features\\auth\\presentation\\widgets\\social_auth_button.dart",
+    "adapted": true,
+    "source_sha256": "df06790077f8d178a00df43fb5e8134160b72d0733210c00f213012d09f72544",
+    "destination_sha256": "333f953eb61004498262a69ea26d0524875ec59c511679b2374f87efb40bb5d7",
+    "legacy_source_unchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\features\\auth\\presentation\\widgets\\legal_text.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\features\\auth\\presentation\\widgets\\legal_text.dart",
+    "adapted": true,
+    "source_sha256": "acf6fe13e996fa22042b7e7babff2fe4a9467997bebc5c03028da78a816dc5db",
+    "destination_sha256": "74456d84d537288494a5c051d423c0b15881183d33abc3b3ab77d5a6857408b6",
+    "legacy_source_unchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\features\\auth\\presentation\\screens\\phone_login_screen.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\features\\auth\\presentation\\screens\\phone_login_screen.dart",
+    "adapted": true,
+    "source_sha256": "d1f997bca26aaa0b353cf8d6abdcc670a4c492e1ac96dfc4a7d576eb0b3fc3d0",
+    "destination_sha256": "382fa79009350733f47e9f4d6094d90ffd978c9d18e04dcd5dd49f87bca02c97",
+    "legacy_source_unchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\features\\auth\\presentation\\widgets\\phone_field.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\features\\auth\\presentation\\widgets\\phone_field.dart",
+    "adapted": true,
+    "source_sha256": "905015d261456eddda42541db54ebf34ac1d9b989da487d4ba579ed6df52be31",
+    "destination_sha256": "86d1ed9fd7b976f8435150f01bfdbbc439079bcb16c4a5f0b29bff02fc28d8c1",
+    "legacy_source_unchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\features\\auth\\presentation\\widgets\\auth_text_field.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\features\\auth\\presentation\\widgets\\auth_text_field.dart",
+    "adapted": true,
+    "source_sha256": "242ca6bce2e75536edcdf31a0c292cc6140b0534b35c0bf392a61809b7de173f",
+    "destination_sha256": "d2ee3711b33b4f4eb925c448f68c91020c2745244de244f785c3bd2f1163a242",
+    "legacy_source_unchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\features\\auth\\presentation\\widgets\\otp_modal.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\features\\auth\\presentation\\widgets\\otp_modal.dart",
+    "adapted": true,
+    "source_sha256": "663a2f21dc8bc92a30e93f60e187352a21242b1f9238bd62f8ec7cc5aa0d2e19",
+    "destination_sha256": "e9b564c63a3b02d17fec172ba6849e9f80b0b3838e29331a8d07edb0a59c4670",
+    "legacy_source_unchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\features\\auth\\presentation\\widgets\\animated_text_link.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\features\\auth\\presentation\\widgets\\animated_text_link.dart",
+    "adapted": true,
+    "source_sha256": "2559cd9a3a51aee92ba864e69a03b075bbd344e340c4b83000f7472d989b5e51",
+    "destination_sha256": "fc51f87f7d5b8dcef1f5d3e4d7735b8028c373f1b5d0ed920d416ac56fa0dcc9",
+    "legacy_source_unchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\features\\auth\\presentation\\screens\\email_login_screen.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\features\\auth\\presentation\\screens\\email_login_screen.dart",
+    "adapted": true,
+    "source_sha256": "b9af4affc9470981348ff0cba34a77c8098ec03fefa84fa6ae6ad16da86b335c",
+    "destination_sha256": "a0d9e90212823f17b15646c6728066bc75be50e897c384b26f6cfa671a4283e1",
+    "legacy_source_unchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\features\\auth\\presentation\\widgets\\password_field.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\features\\auth\\presentation\\widgets\\password_field.dart",
+    "adapted": true,
+    "source_sha256": "256cd8e1561ed230466c15a0086c1a40c5a08013d58938b4a7b7f7a3ef991366",
+    "destination_sha256": "13d9dde50d197b9864c23921a101fc338a19ea5d8d51b9dd17a28111b1ad11bd",
+    "legacy_source_unchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\features\\auth\\presentation\\screens\\reset_password_screen.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\features\\auth\\presentation\\screens\\reset_password_screen.dart",
+    "adapted": true,
+    "source_sha256": "6925e2560dd5ad6eaa6792271ffc0b1d86fc3fbdc9f11547db55b2b240e47d43",
+    "destination_sha256": "3551eacf90dda92e77f7f0c01fd607c9b29b829463927a584edbb68402998747",
+    "legacy_source_unchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\features\\auth\\presentation\\screens\\set_new_password_screen.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\features\\auth\\presentation\\screens\\set_new_password_screen.dart",
+    "adapted": true,
+    "source_sha256": "e59ed1e7065f1715581748f5119d5fd8aa87446747ea4d54232d0eacce1f5341",
+    "destination_sha256": "3dd6f899c7ffd5dd0e7337b40598c9105037fec1ecc07582f63c890b6e84f60b",
+    "legacy_source_unchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\features\\auth\\presentation\\screens\\splash_screen.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\features\\auth\\presentation\\screens\\splash_screen.dart",
+    "adapted": true,
+    "source_sha256": "eb1ab1f63b64468db0b1c40d3d3161e47b68da17d6dc3f072ce9f3cd377c0aee",
+    "destination_sha256": "3fb398bbcf68cf416f5c828b2217a9031fb6a21a897457b977398a836f229c23",
+    "legacy_source_unchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\features\\cart\\presentation\\providers\\cart_controller.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\features\\cart\\presentation\\providers\\cart_controller.dart",
+    "adapted": true,
+    "source_sha256": "a7bc40f018f2909bd5d0add9c0db4c150dc44f83863f51369effd10354336107",
+    "destination_sha256": "4732d91d65810bf779eec381da7af224697e5f3523a429e4cf6e829e9c3ef2fe",
+    "legacy_source_unchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\core\\commerce\\commerce_models.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\core\\commerce\\commerce_models.dart",
+    "adapted": true,
+    "source_sha256": "3afa3f857f34224505da77c5f1e741eb012a10f51c9d52b537db810868a218e8",
+    "destination_sha256": "c8ea8d3af612b879003c9df15f9ee63fcc295c08ff338ae6b58f93cf4bc0f649",
+    "legacy_source_unchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\core\\network\\auth_session.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\core\\network\\auth_session.dart",
+    "adapted": true,
+    "source_sha256": "30ecd198ac5ec203cdd9cb68aa045d4b21a7826878f84561dafc36d7e6560129",
+    "destination_sha256": "91b923597ae191694f467982acf433573da6979adf5469d8c18891694d688901",
+    "legacy_source_unchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\core\\network\\commerce_failure.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\core\\network\\commerce_failure.dart",
+    "adapted": true,
+    "source_sha256": "003d834d64cb3b99fafd0ab6eca78ee4ae5bdf27ee73367c9bbf6dad8a032d02",
+    "destination_sha256": "af90765c2ba76c2506f46574012d6bfa3401efdb6077627527c761565e24df5e",
+    "legacy_source_unchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\core\\network\\failures.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\core\\network\\failures.dart",
+    "adapted": true,
+    "source_sha256": "de27a8d5919bbf8a0ec5135326e442dea4dadc4106df774a130590362b020cf3",
+    "destination_sha256": "e5fdda0b07f911d93d983a311b6144c8140d974c1418235f4bd31218ee9927f8",
+    "legacy_source_unchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\features\\cart\\data\\models\\cart_model.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\features\\cart\\data\\models\\cart_model.dart",
+    "adapted": true,
+    "source_sha256": "abef09cf89c29f683bb056d1f186ac1ac29d2184bc1b2a5497b39226d0e91df9",
+    "destination_sha256": "e64e6cdd76aca03462347a45e2a82b08d981880252f838186178f90048a4ef46",
+    "legacy_source_unchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\features\\cart\\data\\models\\cart_operation.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\features\\cart\\data\\models\\cart_operation.dart",
+    "adapted": true,
+    "source_sha256": "ff451b7f986b36d1656c7577087cc23816e8b0580b446dc266bde9f1621a3e0d",
+    "destination_sha256": "3f6559378b1191b5b2496e30cdedb7ca8390ebb4290a77f4a59b0a3a6fe6b5bc",
+    "legacy_source_unchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\features\\cart\\data\\repositories\\cart_repository.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\features\\cart\\data\\repositories\\cart_repository.dart",
+    "adapted": true,
+    "source_sha256": "93cbff7ae9f66631ad9c065e24066512a5c622b45322397cc5b547b65ba665fa",
+    "destination_sha256": "8bca900a711e8da3b87c61598510fd8a83d90268de4e98bd5c2e0ad9d7d35209",
+    "legacy_source_unchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\core\\network\\dio_provider.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\core\\network\\dio_provider.dart",
+    "adapted": true,
+    "source_sha256": "ce3f27756d4ccc8dc1ab6ffbfe05ede566e10f5f5de3c9158bde71a08b9cdd5c",
+    "destination_sha256": "e9a4ef10ea24ea58ec455193f72f46d50b3b732945bca214506da6d17fc1cdd8",
+    "legacy_source_unchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\features\\home\\presentation\\screens\\home_screen.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\features\\home\\presentation\\screens\\home_screen.dart",
+    "adapted": true,
+    "source_sha256": "6f2428fb6b7a5f879082d698274b18d1d71522d18f01f95f6466550cf6e21579",
+    "destination_sha256": "31095b6c63a1d69b035f03d76ffa096c6c0c8c93796aa697353b6dbbf8f9e550",
+    "legacy_source_unchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\core\\models\\product_card_data.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\core\\models\\product_card_data.dart",
+    "adapted": true,
+    "source_sha256": "79a01915912f9f7d87f5912e5d80ff1b92b9b6240c78a042553d6c54fbd3684d",
+    "destination_sha256": "c12c89eb3e8e5ce752dd97db699b6db956ddfc3a2f8a209e5aa8028e6c95a6d8",
+    "legacy_source_unchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\features\\home\\data\\models\\product_model.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\features\\home\\data\\models\\product_model.dart",
+    "adapted": true,
+    "source_sha256": "1a3e4b594c6c9f3ae6e31bf2c1bfed584403a1d6cf35750fa12ba21e78e99bd7",
+    "destination_sha256": "b4b011e19b97b34b90b9f4f81b880402b26704ecce4f3385d11101058ac481a1",
+    "legacy_source_unchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\features\\home\\data\\models\\home_metadata.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\features\\home\\data\\models\\home_metadata.dart",
+    "adapted": true,
+    "source_sha256": "fa87b6360f025975dbb2e4add488a789db89c5b6770d62df652f197053816f8f",
+    "destination_sha256": "17348f80b28c11fd025f80e4dadda5db568145ace94d1ec2e5506c5975121149",
+    "legacy_source_unchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\features\\home\\data\\models\\home_metadata.freezed.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\features\\home\\data\\models\\home_metadata.freezed.dart",
+    "adapted": true,
+    "source_sha256": "8517d52fe5a6e0d0a15b02e257be168acfbc49455dc191d6caa6831d6d478297",
+    "destination_sha256": "740bc28ad0bfc28aff809e6a9c9bd499e99cc6255718caf51bd99d468b09fa88",
+    "legacy_source_unchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\features\\home\\data\\models\\home_metadata.g.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\features\\home\\data\\models\\home_metadata.g.dart",
+    "adapted": true,
+    "source_sha256": "9e381f1e2baebf188db3c85bb8145fca3b1c7e8bd2e8bcc8773d23e067fe1a23",
+    "destination_sha256": "845d6a26f0803bea48640c8805d1fe9b8bdd96ea221c5a3757c2a9daf176bbfd",
+    "legacy_source_unchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\features\\home\\data\\models\\product_model.freezed.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\features\\home\\data\\models\\product_model.freezed.dart",
+    "adapted": false,
+    "source_sha256": "b8bca66cbc10b76300d7b77a23b8797c1b3ec0e2ba734d3b7981afb59b2eb26d",
+    "destination_sha256": "b8bca66cbc10b76300d7b77a23b8797c1b3ec0e2ba734d3b7981afb59b2eb26d",
+    "legacy_source_unchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\features\\home\\data\\models\\product_model.g.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\features\\home\\data\\models\\product_model.g.dart",
+    "adapted": false,
+    "source_sha256": "7d184e531d338367195fd0f4919b5bb8f2c12ddd737b8ea7f51d2638fe03c814",
+    "destination_sha256": "7d184e531d338367195fd0f4919b5bb8f2c12ddd737b8ea7f51d2638fe03c814",
+    "legacy_source_unchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\core\\widgets\\app_search_bar.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\core\\widgets\\app_search_bar.dart",
+    "adapted": true,
+    "source_sha256": "526563bfcb1148c098b3f78a590b487a19740c57c94034a69e847433a89ae338",
+    "destination_sha256": "8888a02a5bbfea75aa4abd50d4094a6ff46474601ead30a49b6757913e06c175",
+    "legacy_source_unchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\core\\widgets\\product_card.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\core\\widgets\\product_card.dart",
+    "adapted": true,
+    "source_sha256": "ce285960179a3412871236d08ff334a1441651c98999be614b0ac7af5c6f626a",
+    "destination_sha256": "31948aae98fa0456e9d60d821dc826bb123294f81b180f472cded2d7f28d2704",
+    "legacy_source_unchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\core\\widgets\\press_effect.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\core\\widgets\\press_effect.dart",
+    "adapted": true,
+    "source_sha256": "38f628e8793a59bb27f1c04efdc24ba339e4f289eb722cb938b4686cf3900cc8",
+    "destination_sha256": "30d807153fa12821155311393139ce94b2f8335c0811d9d732addbe69d932c5f",
+    "legacy_source_unchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\core\\widgets\\data_provenance_badge.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\core\\widgets\\data_provenance_badge.dart",
+    "adapted": true,
+    "source_sha256": "2c141eb0e14cdbe834c55a8ad851bc4c1ea8872d52092e21a6958fc17bc2dd79",
+    "destination_sha256": "781f031ec4e26f976f9dbbdb2658129d9763745a9631fbb5d3a105282458145c",
+    "legacy_source_unchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\core\\widgets\\home_network_media.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\core\\widgets\\home_network_media.dart",
+    "adapted": true,
+    "source_sha256": "3cb8902d158a1f7dfa2c0bdf1488de491ff5059f071e1db318733a168e8d9cdb",
+    "destination_sha256": "16cee34fdf5c6cfc7766198359be09846160ec9d2bf700503182cc1abf35e393",
+    "legacy_source_unchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\core\\config\\app_config.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\core\\config\\app_config.dart",
+    "adapted": true,
+    "source_sha256": "387a514f3b0e84e2171502b395d459fc0dbac0cac9f362e82e7157ef53040456",
+    "destination_sha256": "6709f7129b52926f81cff1496d00164230868e4ac331f63de36d9967f3b4edbd",
+    "legacy_source_unchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\core\\widgets\\home_rating.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\core\\widgets\\home_rating.dart",
+    "adapted": true,
+    "source_sha256": "4b3a2c63c60ad3bd0fd217c1ad64fcec3c0e45e4e6ad195d67cfdc8c62179d1f",
+    "destination_sha256": "53a2efa79b517569b363b761a4b91b8f1df3e966b0fb9f1a6f771f3e81b73538",
+    "legacy_source_unchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\core\\config\\product_card_stock_preview.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\core\\config\\product_card_stock_preview.dart",
+    "adapted": true,
+    "source_sha256": "053078ccdad8dd75c7a5c96e47d9b7d1a8cb79280976ba6398b3cd42bbdef275",
+    "destination_sha256": "237deef22aafc416d78583079acd07fcbc9e15aa06689d29b440781897ebbe64",
+    "legacy_source_unchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\core\\utils\\distance_formatter.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\core\\utils\\distance_formatter.dart",
+    "adapted": true,
+    "source_sha256": "c573f8def835743df7b4cd6b8f3fc1e5f6d5108282a8089b59a2881b2ee8ed67",
+    "destination_sha256": "699ad34749fb8a310cbe300368af7b018464a7c24e289c9046e5e8e60af74f38",
+    "legacy_source_unchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\features\\wishlist\\presentation\\providers\\wishlist_provider.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\features\\wishlist\\presentation\\providers\\wishlist_provider.dart",
+    "adapted": true,
+    "source_sha256": "dc7e085e8f0a732be77456ba08aa50943aea4e5a55b97d91f23b04f96a59999c",
+    "destination_sha256": "be2a0e158f2bc166a258d8b1ede4535c5025fd8fc9ef45a64e3d72b49832b59a",
+    "legacy_source_unchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\core\\widgets\\store_card.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\core\\widgets\\store_card.dart",
+    "adapted": true,
+    "source_sha256": "e5bef3ca2dd1eab9814634f21cc8aa43200b1e536fcaa4d91d6088b7e66cfb8e",
+    "destination_sha256": "f596ae96819845d458b2f85613897416a65ea22c314673813e24a736743284f5",
+    "legacy_source_unchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\features\\home\\data\\models\\store_model.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\features\\home\\data\\models\\store_model.dart",
+    "adapted": true,
+    "source_sha256": "6d97a9da95fa3d4d6007f2eea71335bf7de97a30148b37ef79be6704f18cd26b",
+    "destination_sha256": "cdf30211b9ddd8a9225bcf79fd7f9f10ddc12cfce992658fc2bebcb0d70b4378",
+    "legacy_source_unchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\features\\home\\data\\models\\store_model.freezed.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\features\\home\\data\\models\\store_model.freezed.dart",
+    "adapted": true,
+    "source_sha256": "ec2b1c7ab9f6213ac9dc0f45cbaaad32fdeaf5a36fe4d20c3b66b92e3a22214e",
+    "destination_sha256": "e59e9f71650abf2aabaa955b50e25a02a1d1ab3f3779293fb809630c55255724",
+    "legacy_source_unchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\features\\home\\data\\models\\store_model.g.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\features\\home\\data\\models\\store_model.g.dart",
+    "adapted": true,
+    "source_sha256": "9611fe5058cf2fbc5eba30970a86962878a35b87139ab6f9791c392b715c221e",
+    "destination_sha256": "3fa36bdd35e8a7e70a19accec2a5edb429b944a61dedd1d9f4c0ed98d036d707",
+    "legacy_source_unchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\features\\home\\presentation\\providers\\home_controller.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\features\\home\\presentation\\providers\\home_controller.dart",
+    "adapted": true,
+    "source_sha256": "02273585651c373ec8575173a5ee74262ee0c2b668c7ab7e03029d30048a1386",
+    "destination_sha256": "e803189e1652263ad402e7a33ec55388e3043623eec43c49f5b35cd8abcd26b7",
+    "legacy_source_unchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\features\\home\\data\\repositories\\home_repository.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\features\\home\\data\\repositories\\home_repository.dart",
+    "adapted": true,
+    "source_sha256": "cd023463302c1d8447cc06c1fc3529e9226d4e956b3c24b0bad5230bb0ce0577",
+    "destination_sha256": "b226dd2d9f03074d2e060324393dae2de00da029fada2e66db1ad89cc18e9b11",
+    "legacy_source_unchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\features\\home\\data\\models\\home_data.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\features\\home\\data\\models\\home_data.dart",
+    "adapted": true,
+    "source_sha256": "aa14fda542ec0b4d70b24702c8510587915bb6300150baf606f5314b6b61c166",
+    "destination_sha256": "3e2c5611c5c559e6058aaee7abed81e632cb3c27984444c33f8aba0754046ae0",
+    "legacy_source_unchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\features\\home\\data\\models\\banner_model.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\features\\home\\data\\models\\banner_model.dart",
+    "adapted": true,
+    "source_sha256": "9882b89496e22059b053ce2052c441a11c51554f9693d6d5cc46fc91b6a6cae6",
+    "destination_sha256": "450938635807a629e5f14b0d99fa1a4ecc644a950bfffab84338c5f9e313adce",
+    "legacy_source_unchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\features\\home\\data\\models\\banner_model.freezed.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\features\\home\\data\\models\\banner_model.freezed.dart",
+    "adapted": true,
+    "source_sha256": "643da8d5154219cb80be10dc0ec4c62e36ae7dcb902f8b762d24500665f35a9c",
+    "destination_sha256": "20acf7806fea06663f9e1bd98e12049d9ef06d38b3d3e61cb17b784ad4cac0c7",
+    "legacy_source_unchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\features\\home\\data\\models\\banner_model.g.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\features\\home\\data\\models\\banner_model.g.dart",
+    "adapted": true,
+    "source_sha256": "5e3fd0ab4dfb6fe2e5c73268a705a29f8e0ba9ef67b5790d20f11f952a34e106",
+    "destination_sha256": "2b797005c6b939dca927a6ea84d4b045e62d097b286d6126254f1662819909e8",
+    "legacy_source_unchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\features\\home\\data\\models\\category_model.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\features\\home\\data\\models\\category_model.dart",
+    "adapted": true,
+    "source_sha256": "e07e3bbb52f17a3d9642fafef2bb8cfc0061b2076249fb5fb726aded5bd18ca0",
+    "destination_sha256": "97ee6c0b14c7244d757eebd96dd3ef0d2306188452573d412e69d15d2d491692",
+    "legacy_source_unchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\features\\home\\data\\models\\category_model.freezed.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\features\\home\\data\\models\\category_model.freezed.dart",
+    "adapted": true,
+    "source_sha256": "563a07c9d10933bd6729109cafa93b7feaeb8bdd53a240af64dd864ca5919402",
+    "destination_sha256": "57e3a25169136fabc09134d2a2c1fb6211ac85d7761420fa0d011b5fd0d07309",
+    "legacy_source_unchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\features\\home\\data\\models\\category_model.g.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\features\\home\\data\\models\\category_model.g.dart",
+    "adapted": true,
+    "source_sha256": "5f57f8eb69af7fa7a3e8d869e2f003b929ba10cbc883a84afa7097c8a46608c1",
+    "destination_sha256": "ff79ad2ec37b483335bd7e1195a449a7c28f3240aa9a45d162bba49eba0f5965",
+    "legacy_source_unchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\features\\home\\data\\models\\home_data.freezed.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\features\\home\\data\\models\\home_data.freezed.dart",
+    "adapted": true,
+    "source_sha256": "a037ce90a976923482f3f01d781b04dd622f7bef39922073345abd82506aa5c1",
+    "destination_sha256": "5afc62559d1a1959930a707f914addefd5955d724a194d6c38bca3e3f469cb9d",
+    "legacy_source_unchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\features\\home\\data\\models\\home_data.g.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\features\\home\\data\\models\\home_data.g.dart",
+    "adapted": true,
+    "source_sha256": "842455031342785ac49c8c6bcfa27888ddd5bf013c473d2be5fcf38a3e3f4221",
+    "destination_sha256": "23c97072e2adbb11e683b8f38a7669373952dfb2c23c88359df00bce4b78a348",
+    "legacy_source_unchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\features\\home\\presentation\\providers\\home_state.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\features\\home\\presentation\\providers\\home_state.dart",
+    "adapted": true,
+    "source_sha256": "9d84995cabe3cf7d885287cd6c13f0f2d7f848fac4fed7e6af8253743eb5a94f",
+    "destination_sha256": "46e0c31711eda0353a1b053384d90462b68ee71534fc9db863a20098c9f82ce1",
+    "legacy_source_unchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\features\\home\\presentation\\providers\\home_category_tabs.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\features\\home\\presentation\\providers\\home_category_tabs.dart",
+    "adapted": true,
+    "source_sha256": "6a65e951fafa77920e6d2962933acabf7f750aa67ea21e2a75153bc44f5321dd",
+    "destination_sha256": "aae7af89db23187fc593fdc9d30698a128d583a1a2f4c594757fabed377b0b22",
+    "legacy_source_unchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\features\\location\\presentation\\controllers\\location_controller.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\features\\location\\presentation\\controllers\\location_controller.dart",
+    "adapted": true,
+    "source_sha256": "297f02ab46d5e8524331e33ef0ac59a5ad467a08d16c7d2e3be04b76f420d4c0",
+    "destination_sha256": "66b3bfed75b7705a04b9da39ebb4c4c495b6631df0bcaef16e0147812a7c561a",
+    "legacy_source_unchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\features\\location\\data\\models\\location_model.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\features\\location\\data\\models\\location_model.dart",
+    "adapted": false,
+    "source_sha256": "d8d21b15b17f0375c039ea159bb978ce93b5001b387b09a54127abf4bd0b2158",
+    "destination_sha256": "d8d21b15b17f0375c039ea159bb978ce93b5001b387b09a54127abf4bd0b2158",
+    "legacy_source_unchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\features\\location\\data\\repositories\\location_repository.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\features\\location\\data\\repositories\\location_repository.dart",
+    "adapted": true,
+    "source_sha256": "f9df9094954ad43066c96e08b5f56d29ced2cabd5e5b05f9b3c8542ed79cbb79",
+    "destination_sha256": "04cac0cccdc2768fa4d66eb8b87052b2b2cb8b4525fbec483158129051490b2a",
+    "legacy_source_unchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\features\\location\\presentation\\controllers\\location_state.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\features\\location\\presentation\\controllers\\location_state.dart",
+    "adapted": true,
+    "source_sha256": "4b968d0172dcb5fe143a86890074fa867d81238548a07780ed526ef3c4cbccaa",
+    "destination_sha256": "7814969c2e60f78d52db97396236d68dc27fa37649be35a99896f459f0c75b0b",
+    "legacy_source_unchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\features\\home\\presentation\\widgets\\home_categories.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\features\\home\\presentation\\widgets\\home_categories.dart",
+    "adapted": true,
+    "source_sha256": "dafee692ca002d25ec5d9b4a45ef1363859d60c86485596d18044b054352bc1c",
+    "destination_sha256": "7c05e2a3a9c200b75f11a0d34ceb9df34c537bd6bdb16289bf9ff23a39106f55",
+    "legacy_source_unchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\core\\theme\\app_theme.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\core\\theme\\app_theme.dart",
+    "adapted": true,
+    "source_sha256": "17fcc732c7c3ed4300cf8eced7867b16dfb6dc6802af6f55dd14011b5fc2c4ed",
+    "destination_sha256": "5bbd52b06753d93f686c8fdaf1d83a0fe8d294e69dabb8fcf79a146ee7722bc2",
+    "legacy_source_unchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\features\\home\\presentation\\widgets\\home_category_icons.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\features\\home\\presentation\\widgets\\home_category_icons.dart",
+    "adapted": true,
+    "source_sha256": "7157cb218329cdc1b149e9e42ed5bdc1cff39836a6f885f04387c77d22a43bd6",
+    "destination_sha256": "47e81ccefa45107ed06501fe886df93ab59c09c0509fc386c528978781677a74",
+    "legacy_source_unchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\features\\home\\presentation\\widgets\\home_header.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\features\\home\\presentation\\widgets\\home_header.dart",
+    "adapted": true,
+    "source_sha256": "f512a4d638669453975ebda099d42b5d37d7f1b6831821736a469d1ee6b15090",
+    "destination_sha256": "852038f3329d1c299af28084f508be8adb872dc308ea9b0b8862f385f0d1df4d",
+    "legacy_source_unchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\features\\home\\presentation\\widgets\\home_hero.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\features\\home\\presentation\\widgets\\home_hero.dart",
+    "adapted": true,
+    "source_sha256": "ffa236037914b73c54ff65fdaf0183ac06995bbb41b77b23bd0a9f82bca9734a",
+    "destination_sha256": "46eac34d619193666e04b89359414538b67327dd1030eef1912f2d85c14ae8e6",
+    "legacy_source_unchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\features\\home\\presentation\\widgets\\home_content_transition.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\features\\home\\presentation\\widgets\\home_content_transition.dart",
+    "adapted": true,
+    "source_sha256": "8f128e543ffd9ae8824a845f295598fdd14d44d3f7fd4bbefa15d7765ba5ea53",
+    "destination_sha256": "c4179547425cab28c6821ad6d10bace8cec0cd0106f4418def8801d4b6643062",
+    "legacy_source_unchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\features\\home\\presentation\\screens\\main_screen.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\features\\home\\presentation\\screens\\main_screen.dart",
+    "adapted": true,
+    "source_sha256": "a69290ec8c5cf6a79fdabbd9f4c28c2422ffc5f411d4d974f3d3a75ccee18fc3",
+    "destination_sha256": "223d151f554bb09a4eaba6c09d49b27990bf23675fa5a71fc34d05a1583e0db4",
+    "legacy_source_unchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\features\\products\\presentation\\screens\\product_details_screen.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\features\\products\\presentation\\screens\\product_details_screen.dart",
+    "adapted": true,
+    "source_sha256": "053ec554221192809ff5b59e9e64100181ec5b3481a3d514e4fd7ce64227c1e1",
+    "destination_sha256": "3148457391bc640d81d106ba8c6cd6d222ccf0a4379cd1d0615349cda33aa777",
+    "legacy_source_unchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\features\\cart\\presentation\\widgets\\cart_recovery.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\features\\cart\\presentation\\widgets\\cart_recovery.dart",
+    "adapted": true,
+    "source_sha256": "e00a3e7ba66dd42ab93376cb6c2a72cb7edc3765cd1e2719accf7fd3fdd1636d",
+    "destination_sha256": "a5a858e33c769d342cbbf012476dce7654e078df258b681170b2bbae2e4a378c",
+    "legacy_source_unchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\features\\products\\presentation\\widgets\\product_details_style.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\features\\products\\presentation\\widgets\\product_details_style.dart",
+    "adapted": true,
+    "source_sha256": "dd2f47ad319f6fccc0211c0f6725876f56295cffc0bdee6ed6a42a1d9d561991",
+    "destination_sha256": "7d5762c5d6444082016febcbe33d0a5531f6241eefd5e5b3f8d6e2e1b1070f46",
+    "legacy_source_unchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\features\\products\\data\\models\\product_commerce.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\features\\products\\data\\models\\product_commerce.dart",
+    "adapted": true,
+    "source_sha256": "4bb5662edb0bea19d394dc642808d21c15d7cdbb157f1bed5f39bef77bb36223",
+    "destination_sha256": "be36876ab9d16f67f3818e83b245a84b432a8ecf548b0411a7408c5528fd33a3",
+    "legacy_source_unchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\features\\products\\presentation\\models\\product_selection.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\features\\products\\presentation\\models\\product_selection.dart",
+    "adapted": true,
+    "source_sha256": "e4c55ac236491dbe88c7b333245aed2cea7e4592bd42a6f8fcd86ce56dad3eb2",
+    "destination_sha256": "6b93292db69ce22988ff686c009e59fd0daaee02a8577ff534e3990d82793aa2",
+    "legacy_source_unchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\features\\products\\data\\models\\product_details_model.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\features\\products\\data\\models\\product_details_model.dart",
+    "adapted": true,
+    "source_sha256": "49dbbf8b0c551edb129ac989b7462e4b90f47a1a3d5e9c7f12424507b9d01391",
+    "destination_sha256": "46f55d47c773783bdf15f2aac0b933f5cd6f7553cfd34d030cd31da4de735bb8",
+    "legacy_source_unchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\features\\products\\presentation\\providers\\product_details_provider.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\features\\products\\presentation\\providers\\product_details_provider.dart",
+    "adapted": true,
+    "source_sha256": "813d2d547c1ece0ded50ca8cf07d32c8addc606dfd146d111b3ffaff27b10107",
+    "destination_sha256": "798d990a2632ac0902363cf85d57485b4676ef6d0d4292846c09b73324af1d1c",
+    "legacy_source_unchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\features\\products\\data\\repositories\\products_repository.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\features\\products\\data\\repositories\\products_repository.dart",
+    "adapted": true,
+    "source_sha256": "8c3d59205470dd0b7fb4e2f96bffabb8b3028799295ec9ef8cd632a69ff55fed",
+    "destination_sha256": "57266be5c78b4ada2ed8317f7351695f72c98dfca8a8e15440f67df1f82b6040",
+    "legacy_source_unchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\features\\products\\presentation\\widgets\\product_configuration.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\features\\products\\presentation\\widgets\\product_configuration.dart",
+    "adapted": true,
+    "source_sha256": "f01f4a4185c04b91eb51bf2a82df910363e72f53c8627807ac0ec2beb6fa91d3",
+    "destination_sha256": "2557fa906a6b173ec903303ff80369ccd52972b5da8f21851b6af9449c4cca42",
+    "legacy_source_unchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\features\\products\\presentation\\widgets\\product_description.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\features\\products\\presentation\\widgets\\product_description.dart",
+    "adapted": true,
+    "source_sha256": "7a5ad290b85761a8cfb8104a0a71b744613f0380b62d2e26e2a241838104a1da",
+    "destination_sha256": "13cd43eb6ff82dee9a8fa664a372ba40f426a952fdb941f87e9858a94f5075c1",
+    "legacy_source_unchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\features\\products\\presentation\\widgets\\product_gallery.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\features\\products\\presentation\\widgets\\product_gallery.dart",
+    "adapted": true,
+    "source_sha256": "55035605f41a09e22b3bd1d0363d24717cd3b7364a6bc075c372adaa72e8dab0",
+    "destination_sha256": "4063a884e0f9ed75a92b785f576c3f43adde5e71ae89e634de9351f119dab36b",
+    "legacy_source_unchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\features\\products\\presentation\\widgets\\wishlist_heart.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\features\\products\\presentation\\widgets\\wishlist_heart.dart",
+    "adapted": true,
+    "source_sha256": "d3171dd615fe04c30b1243d0a300a69d5ec3b34ccce798ad9cce8af9b6e183f8",
+    "destination_sha256": "9339f961f956888ab2f474bf7f2d56bee1179ce60571f9da624bb50c9a25b046",
+    "legacy_source_unchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\features\\products\\presentation\\widgets\\product_purchase_bar.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\features\\products\\presentation\\widgets\\product_purchase_bar.dart",
+    "adapted": true,
+    "source_sha256": "016d3d3b2fb267dca71e23f5f9f4df06a20cc92e8e74538b7af3e9c592528a62",
+    "destination_sha256": "e9406e2bfb77082c57745522d003182b1061109370d9666108622b306e0d114e",
+    "legacy_source_unchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\features\\products\\presentation\\widgets\\product_reviews_summary.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\features\\products\\presentation\\widgets\\product_reviews_summary.dart",
+    "adapted": true,
+    "source_sha256": "0db56bbf19fa3159aec92a62327ebea79b3bcc34a82224892d68ccc58f904606",
+    "destination_sha256": "f8d08280d0a2967dbe9a525398adf78ddbb4ef8b7efa85131fae89e964755585",
+    "legacy_source_unchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\features\\products\\presentation\\widgets\\product_summary.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\features\\products\\presentation\\widgets\\product_summary.dart",
+    "adapted": true,
+    "source_sha256": "310df050bd4d0d2e6574625bb7eb96384422c643e19c7f15a7ed2684e254e397",
+    "destination_sha256": "4c48c910d078ff603b91ee3a0bbf9850fc364e83dfcee2eb7bcf5ef9608148c1",
+    "legacy_source_unchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\features\\products\\presentation\\widgets\\product_store_information.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\features\\products\\presentation\\widgets\\product_store_information.dart",
+    "adapted": true,
+    "source_sha256": "211db6e992de4697723639ee5029e90910b9e76d71573394dce6dcb35c9f4f40",
+    "destination_sha256": "a1895385a678d6974d863b18c655ea7411cb1515da2f2968a0c93bba9edf7b9f",
+    "legacy_source_unchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\features\\search\\data\\repositories\\search_repository.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\features\\search\\data\\repositories\\search_repository.dart",
+    "adapted": true,
+    "source_sha256": "c609c83cc1782a331bffe29c2b36ed7de2736fd992404ff4b629f7658f4ddf2b",
+    "destination_sha256": "788b7e2e90fdb8274910ecd8b2b6844727569af02bb441ee3a08a63731cd70f1",
+    "legacy_source_unchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\features\\search\\data\\models\\search_page_model.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\features\\search\\data\\models\\search_page_model.dart",
+    "adapted": true,
+    "source_sha256": "835c2adfd81c96df3afda638b053236cbbdaa3576a4fe03a8ecb27dcf183be03",
+    "destination_sha256": "508b0ba36198b35da41835b784f9626444cb7b904347cf8490d6ee0b63c4ab12",
+    "legacy_source_unchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\features\\search\\data\\models\\search_product_model.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\features\\search\\data\\models\\search_product_model.dart",
+    "adapted": true,
+    "source_sha256": "a4d417c4e295a5170fb1a6987bfee9dc95d8d8bf273d4d8464141871698a5a77",
+    "destination_sha256": "255eb5dfc5256c5a587f0fd0900931202883767afbc78e823258eb112b5e3564",
+    "legacy_source_unchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\features\\search\\data\\models\\search_suggestion_model.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\features\\search\\data\\models\\search_suggestion_model.dart",
+    "adapted": true,
+    "source_sha256": "cf4251d2a9f44c206490f355f76a8f348fffdc283986066a225d0d7f2854fbc5",
+    "destination_sha256": "d6e0033c418cb22d38c1497176364d53f305b51566dbd6bd1d9a56b788fb2c3a",
+    "legacy_source_unchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\features\\search\\presentation\\screens\\search_screen.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\features\\search\\presentation\\screens\\search_screen.dart",
+    "adapted": true,
+    "source_sha256": "d435eb2023837b4cf081429438d22c6b42f2824eb75022124252f4a53722812b",
+    "destination_sha256": "c7b9d55195c90d24ca4e94a1d1565f27f5eaf6d1d4015ca97ff95119f2bea73e",
+    "legacy_source_unchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\features\\search\\presentation\\providers\\search_controller.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\features\\search\\presentation\\providers\\search_controller.dart",
+    "adapted": true,
+    "source_sha256": "298a42a7fa883fbc7f5f8d57f2fa4a29371b41acfd050132ff667b6d4da569f7",
+    "destination_sha256": "06d8c8081bd360905ff83528d807d3ef08f23362e4e860e512e0597466e9c522",
+    "legacy_source_unchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\features\\search\\data\\repositories\\recent_searches_repository.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\features\\search\\data\\repositories\\recent_searches_repository.dart",
+    "adapted": true,
+    "source_sha256": "f1b8bfb32fab8e0f7f240ddfc170539293eb5047a6363f4dc0b7f213518092ee",
+    "destination_sha256": "64d7d227a8ca7a13401265a3841564dfe400d88e1e2888222de085b13403a693",
+    "legacy_source_unchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\features\\search\\presentation\\providers\\search_state.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\features\\search\\presentation\\providers\\search_state.dart",
+    "adapted": true,
+    "source_sha256": "2e4948e42a1ef88139e648bc8a65592ddfa594a216c19eb480810c98154e04b6",
+    "destination_sha256": "c63e41c1cd5813a7ab5e621c09d354d0df43b0d9e747439dfc9b6f44c90fe657",
+    "legacy_source_unchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\features\\search\\presentation\\widgets\\recent_searches_view.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\features\\search\\presentation\\widgets\\recent_searches_view.dart",
+    "adapted": true,
+    "source_sha256": "952bf33ced1401c716b306b2a69c0cf54ecf64b2db587cb6e29fc1034c480c70",
+    "destination_sha256": "ed743ab5f7fd43948448efdc9fc649786d97242e54c68875205eb245efe886df",
+    "legacy_source_unchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\features\\search\\presentation\\widgets\\search_filter_sheet.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\features\\search\\presentation\\widgets\\search_filter_sheet.dart",
+    "adapted": true,
+    "source_sha256": "3d2e3aecaffe8f8ae19799fc0f69023ceece92d18c7ba33413ffc8b8dcbaeabd",
+    "destination_sha256": "54f6d9db662bdf8eac5f3a71a77bddb84567d5d3e25fba5c6ac555c1ae36fe1d",
+    "legacy_source_unchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\features\\search\\presentation\\providers\\search_price.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\features\\search\\presentation\\providers\\search_price.dart",
+    "adapted": true,
+    "source_sha256": "bb46896e151d63a8c744f35083ea51a04025cf097506d6bd907c0b3da1d2757d",
+    "destination_sha256": "16f58a6e5386d0a46b8634d4dc2586a949fd612614b4ca2f9ee24bc2b691407f",
+    "legacy_source_unchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\features\\search\\presentation\\widgets\\search_results_view.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\features\\search\\presentation\\widgets\\search_results_view.dart",
+    "adapted": true,
+    "source_sha256": "e7dcb17ec4ec2187160bc25571056a7ed60398850255f6e4ed6b9fca36228c72",
+    "destination_sha256": "9b4365ec3271a5a2202d754d3e3c8dfa71184037ddf1183e8e0fc7f9d8b3ce69",
+    "legacy_source_unchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\features\\search\\presentation\\widgets\\search_suggestions_view.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\features\\search\\presentation\\widgets\\search_suggestions_view.dart",
+    "adapted": true,
+    "source_sha256": "c990a03bca115cda750e5c346b8cf578753a58c5ceba8704c913b64488bc802a",
+    "destination_sha256": "67001228326ab7cf090ce4222b747e02c0c712fe4ed6f78a1e0aa7316ee56f30",
+    "legacy_source_unchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\features\\customer\\presentation\\providers\\customer_repositories.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\features\\customer\\presentation\\providers\\customer_repositories.dart",
+    "adapted": true,
+    "source_sha256": "3eb23a8b7d3ad6368e93d0c66a3543a981879ba78db8d676bc906b45ab01a56a",
+    "destination_sha256": "184c093518dac7fe746023b57c3751d7885098db72484395d488438ba85651be",
+    "legacy_source_unchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\features\\customer\\domain\\customer_repositories.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\features\\customer\\domain\\customer_repositories.dart",
+    "adapted": true,
+    "source_sha256": "54e36d22db04b0f67853ccbf5a4b4e9ad92b3ecf01a5d8256491deb03510d492",
+    "destination_sha256": "7b887bc9829a0d5bed4558cdaaf3b5bf050a73d855fad4a13bafa0388104a7c1",
+    "legacy_source_unchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\features\\customer\\domain\\customer_models.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\features\\customer\\domain\\customer_models.dart",
+    "adapted": true,
+    "source_sha256": "74e38f2fa974c23e2f5306e57453baf2bfe0ba8bd9d28f9913aec20a52fa01a5",
+    "destination_sha256": "8c0be47ee1fb33d3e0fee018d395ef55bd6b00c2ae552d2529432015b69b618c",
+    "legacy_source_unchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\core\\preview\\demo_session.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\core\\preview\\demo_session.dart",
+    "adapted": true,
+    "source_sha256": "85d9a877d84e6859c1e8671bbbd16fe77c4fbd1872cf859ae673ff2e2c6f4608",
+    "destination_sha256": "9effded1e7208b698ea123153b1e96f3051ea329ed284c397a8aeb691a8645de",
+    "legacy_source_unchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\core\\preview\\demo_catalog.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\core\\preview\\demo_catalog.dart",
+    "adapted": true,
+    "source_sha256": "5631b4e76e3ec41523dd513eb9247f1038e95083b5fa9d2346ab942f3752ad03",
+    "destination_sha256": "58bd72acc5faf2a57c883700a070bf116b194b507fe4234ea3d24d79a172d634",
+    "legacy_source_unchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\core\\preview\\preview_overrides.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\core\\preview\\preview_overrides.dart",
+    "adapted": true,
+    "source_sha256": "5bf3140fbae28e32b16035f8b8fca8ac05257b6bfc31e482655846c53ea6c0b1",
+    "destination_sha256": "9e09c072498ca15a5290f2dca3589c8a6664425b535b8a01971d8b19a191454e",
+    "legacy_source_unchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\core\\preview\\v2\\account_screens.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\core\\preview\\v2\\account_screens.dart",
+    "adapted": true,
+    "source_sha256": "13618a3cf89b089141915f5f7512c8999c707fffbf36753d525308642801fbef",
+    "destination_sha256": "1a2248160bd801ad39f96a86f429521a4382011f02774ea0a7d0a519b1928154",
+    "legacy_source_unchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\core\\preview\\v2\\preview_session.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\core\\preview\\v2\\preview_session.dart",
+    "adapted": true,
+    "source_sha256": "06b2de2af20a300e32173c4d11827be9727bea49bb327969279b0290e775e2a5",
+    "destination_sha256": "63e85276da572b6bc6abf859f1fce47082cf0ca0fcbff2e3e87d476b97c4d819",
+    "legacy_source_unchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\core\\preview\\v2\\preview_widgets.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\core\\preview\\v2\\preview_widgets.dart",
+    "adapted": true,
+    "source_sha256": "cc726d0e4296005fa893f3fdfa9093735f27869928a1195c2b918dc8f3b37904",
+    "destination_sha256": "0d9926158201c6663ab4da52527aa2e139ed840ab978b26487da6723b7a41e7e",
+    "legacy_source_unchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\core\\preview\\v2\\browse_screens.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\core\\preview\\v2\\browse_screens.dart",
+    "adapted": true,
+    "source_sha256": "ae61e8120913ac8fe9912ca1b3338d116e716958924389f865711fb4a01ee448",
+    "destination_sha256": "37e10aa50840cfc29c738cbdfab4749bd29981cdc8188f0aba8d104c18cfbbdb",
+    "legacy_source_unchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\core\\preview\\v2\\commerce_screens.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\core\\preview\\v2\\commerce_screens.dart",
+    "adapted": true,
+    "source_sha256": "61e54d8944a7017a3be7fd747d7054cb0682e1e526179acdd40c97f3c6124d95",
+    "destination_sha256": "317eba492dbd5beb740b19612db65fc7da2b699aeed9b9f16837d203048b04d7",
+    "legacy_source_unchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\core\\preview\\v2\\otp_preview_screen.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\core\\preview\\v2\\otp_preview_screen.dart",
+    "adapted": true,
+    "source_sha256": "f2b1ed02222d4b211f49f079523789dd7d6a00e09fe3fed7bd0a2aa32aaef5b7",
+    "destination_sha256": "f4cddbb982e16d8959e43f5a82467491ce7262225ea9bc86cdf868820d83930b",
+    "legacy_source_unchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\core\\preview\\v2\\stylist_screen.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\core\\preview\\v2\\stylist_screen.dart",
+    "adapted": false,
+    "source_sha256": "18228de416a0fa75a18d83407173fc5537d3e757e928a629779286bc2f468f8d",
+    "destination_sha256": "18228de416a0fa75a18d83407173fc5537d3e757e928a629779286bc2f468f8d",
+    "legacy_source_unchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\core\\preview\\v2\\local_customer_repositories.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\core\\preview\\v2\\local_customer_repositories.dart",
+    "adapted": true,
+    "source_sha256": "60bd3c711afd6760bf2f5e1189ab755f1ae24325f3ef8eabd5a11cecd6388747",
+    "destination_sha256": "4af74a0d55f804b745c1354af5a0befb420ac40c2a0357a1b51b72fbc031039c",
+    "legacy_source_unchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\features\\location\\presentation\\screens\\location_setup_screen.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\features\\location\\presentation\\screens\\location_setup_screen.dart",
+    "adapted": true,
+    "source_sha256": "507bff4ef64b8ac043eb216e0f84f3971d0114f05283a9494081fd4c7d091056",
+    "destination_sha256": "a7f9b05509ed8d90e75c7d789fd7316f86d254ad05815a0795e40327b4930306",
+    "legacy_source_unchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\features\\location\\presentation\\screens\\manual_location_screen.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\features\\location\\presentation\\screens\\manual_location_screen.dart",
+    "adapted": true,
+    "source_sha256": "0f89dbd1424a138c54efe3e95e72e9e0ae6ff6165a2b827f13f47759cb57a23a",
+    "destination_sha256": "89619bc7e61941dba9723d282f28674c466cbe11a5955004b843b1972020da20",
+    "legacy_source_unchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\features\\location\\presentation\\controllers\\location_search_controller.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\features\\location\\presentation\\controllers\\location_search_controller.dart",
+    "adapted": true,
+    "source_sha256": "84d16e2adaafac57cf96a379a39c4e19b93276388cdaf973416472bc7977cdce",
+    "destination_sha256": "538cb948ac6e39a0a742971df1485f0d5825406983601ec0b8003b6b9bcb5bf9",
+    "legacy_source_unchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\features\\location\\data\\repositories\\location_search_repository.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\features\\location\\data\\repositories\\location_search_repository.dart",
+    "adapted": true,
+    "source_sha256": "0b5be2a75f454222ca82e89109adc6e4f8de45b880d8d355238929dae32a016a",
+    "destination_sha256": "50110992d821806dfbe3addf2242fd87da9b22d328679164e3bfdda783f51bc3",
+    "legacy_source_unchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend\\lib\\features\\cart\\presentation\\screens\\cart_screen.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\features\\cart\\presentation\\screens\\cart_screen.dart",
+    "adapted": true,
+    "source_sha256": "2d1ec7915da2fcae3c25c45551978dfc8c0d376ae6e5642fb688b3c723cc6c38",
+    "destination_sha256": "0d2ca953956c0b5a1832ed776ecb2ef151a087a01e5509adfdd028410dffa785",
+    "legacy_source_unchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend\\lib\\features\\cart\\presentation\\widgets\\cart_quantity_control.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\features\\cart\\presentation\\widgets\\cart_quantity_control.dart",
+    "adapted": true,
+    "source_sha256": "5f11b07ea6b8f4b0c1f731b7922d2eff83271c278629e59f7f8c1cf552a5d004",
+    "destination_sha256": "11ad0c3a42edbac615f141d4af79386c5a9170e74ddaa05b2f05ca0aba925144",
+    "legacy_source_unchanged": true
+  },
+  {
+    "source": "C:\\Users\\Tharun\\WearNow-Development\\frontend-v2\\lib\\core\\utils\\discount_helper.dart",
+    "destination": "C:\\Users\\Tharun\\customer_app\\lib\\legacy\\core\\utils\\discount_helper.dart",
+    "source_sha256": "04f5e2049ef4442656f62aeab2533f2efc8945af32fa7f57daf58c671833dbf2",
+    "destination_sha256": "c571363b3ee4a5766382a6e5cc03a3f3e20f81d05b0a33e175ce2647e17f2198",
+    "adapted": true,
+    "legacy_source_unchanged": true
+  }
+]

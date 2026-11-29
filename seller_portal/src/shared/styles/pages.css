@@ -1,0 +1,143 @@
+/* ---------- Application ---------- */
+.steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+  display: grid;
+  gap: var(--s-4);
+}
+
+.steps__item {
+  counter-increment: step;
+  position: relative;
+  padding-left: 44px;
+}
+
+.steps__item::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--c-primary-soft);
+  color: var(--c-primary);
+  font-weight: 700;
+  font-size: var(--fs-sm);
+}
+
+.steps__title {
+  font-weight: 600;
+}
+
+.steps__detail {
+  color: var(--c-muted-strong);
+}
+
+/* ---------- Store list ---------- */
+.store-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--s-3);
+}
+
+.store-card {
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+  padding: var(--s-4);
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-panel);
+  color: var(--c-text);
+  text-decoration: none;
+  box-shadow: var(--shadow-panel);
+}
+
+.store-card:hover {
+  border-color: var(--c-accent);
+}
+
+.store-card__initial {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: var(--c-primary);
+  color: var(--c-surface);
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+}
+
+.store-card__body {
+  flex: 1;
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.store-card__name {
+  font-family: var(--font-display);
+  font-size: var(--fs-lg);
+  font-weight: 560;
+}
+
+.store-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2);
+  color: var(--c-muted-strong);
+  font-size: var(--fs-sm);
+}
+
+/* ---------- Placeholders ---------- */
+.placeholder-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: var(--s-4);
+  align-items: start;
+}
+
+.plain-list {
+  margin: 0;
+  padding-left: 1.2em;
+  display: grid;
+  gap: var(--s-2);
+}
+
+.contract-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--s-3);
+}
+
+.contract-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px var(--s-2);
+}
+
+.contract-list code {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--c-primary-strong);
+  overflow-wrap: anywhere;
+}
+
+.contract-list__purpose {
+  flex-basis: 100%;
+  color: var(--c-muted-strong);
+  font-size: var(--fs-sm);
+}

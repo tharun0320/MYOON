@@ -1,0 +1,15 @@
+# MYOON Checkout — Home Delivery Only
+
+7 November 2026. Owner-authorized frontend correction; supersedes pickup and address-default decisions in the preceding Checkout UI report.
+
+Checkout has a fixed Home Delivery card with a Turquoise truck, no fulfilment radio buttons, and no pickup instructions or payment branches. The shared historical fulfilment enum and legacy capability field remain for compatibility; customer Checkout capabilities reject pickup, draft defaults to delivery, stale pickup selection is ignored, review rejects pickup, and pickup quotes cannot produce a payable total.
+
+Saved addresses remain first with Add/Edit/Cancel and existing validation. A sole valid saved address is selected after loading unless a valid draft selection already exists. Multiple valid saved addresses require a choice unless one was already selected. Auto-selection does not interrupt an open Add/Edit form. The existing AddressType model supplies optional Home/Work/Other chips, without schema changes.
+
+Online and COD are labelled preview examples and retain independent capability checks. Live server carts show only a payment-availability explanation, and Place Order remains disabled. No order or payment is created; unknown fees/taxes remain pending and a total requires a complete matching delivery quote.
+
+Task files: checkout_models.dart, checkout_capability_repository.dart, checkout_draft_provider.dart, checkout_screen.dart, checkout_sections.dart, checkout_address_section.dart, checkout_skeleton.dart; Checkout screen/policy tests, saved-address regression, Cart screen Checkout-navigation assertion, integration_test/checkout_test.dart and test_driver/checkout_driver.dart. Existing uncommitted Checkout redesign and unrelated distance/screenshots were preserved; baseline copies and patch are under artifacts/checkout_delivery/baseline and pre_task.patch.
+
+Verification: flutter analyze --no-pub clean; full flutter test --no-pub 917 passed, 0 failed. Focused Checkout/address/Cart-navigation run 28 passed before the final extra assertions; all are included in the final full run. Pixel 8 existing Checkout integration journey 1 scenario passed, 0 failed (runner counter +2 includes teardown). Ten screenshots were captured; delivery/address and payment/summary images were visually inspected. Widget tests cover 320 dp at 2x text, keyboard, reduced motion, quotes, independent stores, address Add/Edit/Cancel and Work label saving. The initial full run found one offscreen item-price assertion in Cart-to-Checkout; it now scrolls to the item before checking the unchanged price. No assertion was removed to mask a defect. Evidence: artifacts/checkout_delivery; Pixel 8 screenshots: docs/screenshots/myoon_checkout_delivery_only.
+
+Real Home Delivery still requires customer address persistence, verified service coverage/COD eligibility, trustworthy quotes with fee/tax validity, atomic stock revalidation/order creation and payment integration. None is implemented or authorized by this correction. No hosted database changes, migrations, frozen-screen edits, phone interaction, commit or push.

@@ -1,0 +1,35 @@
+name: myoon-local-postgres
+
+services:
+  db:
+    image: public.ecr.aws/supabase/postgres@sha256:c141fd17ac6a76c4323e90b3aee8ff1a23d2e89e547c2b963cfadc309c079cc2
+    pull_policy: never
+    container_name: myoon-local-postgres
+    restart: "no"
+    network_mode: none
+    # Preserve the image's config directory; disable TCP altogether.
+    command: ["postgres", "-D", "/etc/postgresql", "-c", "listen_addresses=", "-c", "unix_socket_directories=/var/run/postgresql"]
+    environment:
+      PGDATA: /var/lib/postgresql/data
+      POSTGRES_USER: supabase_admin
+      POSTGRES_DB: postgres
+      POSTGRES_PASSWORD_FILE: /run/secrets/local_postgres_password
+    secrets:
+      - local_postgres_password
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "/var/run/postgresql", "-U", "supabase_admin", "-d", "postgres"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 30s
+    stop_grace_period: 60s
+
+volumes:
+  pgdata:
+    name: myoon_local_postgres_data
+
+secrets:
+  local_postgres_password:
+    file: C:/Users/Tharun/MYOON-Private-Recovery/postgres-local.password
